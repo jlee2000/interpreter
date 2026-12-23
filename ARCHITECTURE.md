@@ -124,6 +124,7 @@ Both stores (`src/features/settings/stores.ts`, `src/features/history/store.ts`)
   - everything cross-origin, every non-GET request and every WebSocket: not handled at all. Gemini traffic never touches the worker.
   - `install` precaches the shell and calls `skipWaiting`; `activate` deletes older caches named `interpreter-shell-*` (other sites share the `github.io` origin, so nothing else is touched) and claims clients.
 - **Registration** (`src/app/pwa.ts`): production builds only, `updateViaCache: 'none'`, `update()` on load and whenever the page becomes visible. When a new worker takes control, the shell shows "A new version is ready" with a Reload button. It never reloads by itself, because a conversation may be running.
+- **Chunks.** The build emits the app's own code plus two vendor chunks, `gemini-sdk` (about 435 kB, 81 kB gzipped) and `react`, split in `vite.config.ts`. Vendor chunk names change only when the library does, so an app deploy leaves them cached. All of them are precached by the service worker.
 - **Icons** are generated once with `npm run icons` (`scripts/gen-icons.ts`, Playwright rendering an SVG) and committed. The build needs no browser.
 - **Demo mode** (`src/app/demo/`): in-memory stores, a canned `GeminiService`, and a scripted engine that follows the same event protocol as the real ones. No network, no microphone, no storage.
 
