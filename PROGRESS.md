@@ -68,7 +68,11 @@ Run started 2026-12-22 (evening, local time).
 - [x] AT-3H: 15 held-out reply inputs in 3 registers. 44 of 45 equivalent, 44 of 45 register-correct.
 - [x] AT-J: judge controls. 48 of 48 wrong answers rejected, 30 of 30 right answers accepted.
 
-### AT-5, the one full run on the final Live code (2026-12-23, about 01:00)
+### Final sweep (2026-12-23, about 01:35), `npm run verify` on commit 48e1d2d
+
+AT-1 PASS 20/20, exact checks 48/48. AT-2 PASS 12/12 screenshots, characters 99.9%, translations 77/78. AT-3 PASS 43/45 equivalent, 44/45 register. AT-4 PASS 51/51 on language, transcript and translation. AT-5 FAIL: right session 40/41, translations 45/58 (77.6%, bar 85%), dialogues 3/3, silence 2/2, first output median 4.97 s and p90 15.10 s over 44 plays (1 unanswered), 10.2-minute run ended connected, forced close recovered in 3.57, 0.80 and 0.73 s. AT-6 PASS 23/23. AT-7 PASS 15/15. AT-8 PASS 32/32. AT-9 PASS, 1,081 unit tests, 0 findings. Held-out: AT-1H, AT-3H and AT-J rerun and merged.
+
+### AT-5, the full run before the default-engine change (2026-12-23, about 01:00)
 
 FAIL. Right session 37 of 41; translations 40 of 58 (69%, bar 85%); dialogues 3 of 3; silence 1 of 2; first output median 5.32 s and p90 20.45 s over all 44 plays (3 unanswered; answered only: median 5.28 s, p90 8.55 s); the 10.2-minute run ended connected; forced close recovered in 3.47 s, 0.22 s and 0.19 s (bar 5 s each). Consequence: the default engine is now Standard (D-022). Because the defaults lived in a file that is part of AT-5's cache key, the final sweep streams AT-5 once more.
 
