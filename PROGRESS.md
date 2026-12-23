@@ -68,6 +68,10 @@ Run started 2026-12-22 (evening, local time).
 - [x] AT-3H: 15 held-out reply inputs in 3 registers. 44 of 45 equivalent, 44 of 45 register-correct.
 - [x] AT-J: judge controls. 48 of 48 wrong answers rejected, 30 of 30 right answers accepted.
 
+### Preliminary sweep (2026-12-23, about 00:15), before the Live audit fixes
+
+AT-1 PASS 20/20; AT-2 PASS 12/12 screenshots, 99.9% characters, 77/78 translations; AT-3 PASS 43/45 and 44/45; AT-4 PASS 51/51 on all three checks; AT-6 PASS 23/23; AT-8 PASS 32/32, 24 screenshots, repository clean afterwards; AT-9 PASS, 1,062 unit tests, 0 findings. AT-5 and AT-7 wait for the last Live changes; AT-10 runs after the final deploy.
+
 ## Milestone 2: Text mode (AT-1, AT-2, AT-3)
 
 ## Milestone 3: Conversation, Standard engine (AT-4, AT-6)
@@ -86,6 +90,7 @@ Run started 2026-12-22 (evening, local time).
 |---|---|---|---|
 | 2 | 1 | AT-3 first run: back-translation equivalence 38 of 45, below the 90% bar (facts and speech acts drifting in replies) | Gemini builder: reply rules and a `keep` working field |
 | 2 | 2 | Test integrity: three example renderings in the translation prompt were near-copies of AT-1 reference answers, written after reading the fixtures (the builder reported it) | orchestrator: replaced with a general rule, reran AT-1 (20/20). A held-out set is planned for Milestone 6. |
+| 6 | 2 | Independent audit of the Live engine (`verification/audit/live-audit.md`): 4 major (L-01 the AT-5 runner could not catch a wrong-session answer or an invented row during silence; L-02 a network outage of about 1.4 s ended the run; L-03 the engine spoke over a speaker who talked for more than 15 s; L-04 the saved AT-5 evidence predated the current code), 4 minor, 4 notes. No key leak, no half-duplex leak in 8 two-way scenarios, no listener or socket left after 60 start/stop cycles | Live builder, offline round; then one full AT-5 run by the orchestrator |
 | 6 | 1 | Independent code audit (`verification/audit/code-audit.md`): 2 major (A-01 deleted history reappears; A-02 no deadline on Gemini requests), 6 minor (A-03 speech guard opens the gate early; A-04 dead microphone after lock shows no error; A-05 Listen mode ungated, by decision D-008; A-06 no notice when no voice exists; A-07 history write failures only logged; A-08 gaps in the hygiene scan), 6 notes | A-01: conversation and text builders. A-02: Gemini builder (transport deadline) and audio builder (per-utterance deadline). A-03, A-04, A-06, A-12: audio builder. A-08, A-13, A-14, build notice, error wording, strict character accuracy: orchestrator. AT-8 screenshot determinism: shell builder. AT-7 flow 6: end-to-end builder. |
 | 5 | 2 | AT-8 screenshots changed on every run (clock, random demo delays, unfinished back-translations), dirtying the repository; and the update banner would have appeared on a page that was already the new build | shell builder: pinned clock, seeded demo, waits by test ID; build-id handshake with the new service worker |
 | 5 | 1 | AT-8: Explain sheet text intruded into the home-indicator inset (shared `.sheet` style reserved the inset as padding inside a scroll container) | orchestrator, one-line CSS fix proposed by the shell builder |
