@@ -130,12 +130,12 @@ Live engine:     frames → coordinator → one or two Live sessions (each has o
                  → transcripts stream into a row → 24 kHz audio → PcmPlayer (gate closed while it plays, plus the tail)
 ```
 
-### The Live engine (`src/live/`, built)
+### The Live engine (`src/live/`)
 
 | File | Role |
 |---|---|
 | `session.ts`, `protocol.ts` | One Live translation session over a plain WebSocket (D-019): the setup message, audio frames out, typed events in (opened, input transcript, output transcript, audio, goAway, closed). The same code runs in the browser and in Node 22, which is how AT-5 exercises it. The key exists only in the socket URL and is scrubbed from every event and error. |
-| `coordinator.ts`, `rows.ts` | Runs one session (Listen) or two (two-way: one per target language) on the same audio, builds rows, forwards translated audio, and handles reconnection. No DOM. |
+| `coordinator.ts`, `rows.ts` | Runs one session (Listen: target is the home language) or two (two-way: one per target language) on the same microphone stream, builds rows, forwards translated audio, and handles reconnection. A session produces no translation for speech already in its target language. No DOM. |
 | `engine.ts`, `playback.ts` | `createLiveEngine`: the `ConversationEngine` over the coordinator and the injected audio parts. |
 | `activity.ts`, `trim.ts`, `text.ts`, `pcm.ts`, `clock.ts`, `errors.ts` | A speech-activity meter, silence trimming, removal of the spaces the model puts between CJK words, base64 and PCM helpers, an injectable clock, close-code mapping. |
 
@@ -153,7 +153,7 @@ What the Live model does, and how the code answers it (measured, see `docs/gemin
 
 `scripts/live/replay.ts` feeds a recorded run (server messages with timestamps, audio replaced by its length and level) back through the coordinator offline, so row-building can be changed without streaming again.
 
-### The Standard engine (`src/engines/standard/engine.ts`, built)
+### The Standard engine (`src/engines/standard/engine.ts`)
 
 - Every dependency is injected, so the same engine runs in Node: AT-4 pushes the audio fixtures through it with a fake microphone and the real Gemini service.
 - Utterances are handled strictly in order. Status is `translating` while a call is in flight and `speaking` only while speech is really playing. The microphone stays open while a call is in flight.
@@ -163,9 +163,7 @@ What the Live model does, and how the code answers it (measured, see `docs/gemin
 - In Listen mode only partner-to-home rows are produced and the microphone is not gated (D-008).
 - `stop()` releases the microphone and flushes the player before it returns its promise, aborts the call in flight, and emits nothing afterwards.
 
-Two-way mode on the Live engine runs two sessions on the same microphone stream, one targeting the partner language and one targeting English; a session stays silent for speech already in its target language. Listen mode runs one session targeting English.
-
-### The conversation controller (built)
+### The conversation controller
 
 `src/features/conversation/controller.ts` is plain TypeScript with no React; the screen reads it through `useSyncExternalStore`.
 
@@ -195,7 +193,7 @@ The screen (`src/features/text/`) is thin React over plain TypeScript controller
 | What | Where | Notes |
 |---|---|---|
 | API key | `localStorage['interpreter.apiKey']` | This browser only. Trimmed on save, never logged, shown masked (first 4 and last 4 characters). |
-| Settings | `localStorage['interpreter.settings.v1']` | JSON, merged over the defaults in `src/config/languages.ts` and validated field by field; an unknown value falls back to the default. |
+| Settings | `localStorage['interpreter.settings.v1']` | JSON, merged over the defaults in `src/config/defaults.ts` and validated field by field; an unknown value falls back to the default. |
 | History | IndexedDB database `interpreter`, object store `sessions` keyed by `id`, index `updatedAt`, version 1 | One record per session with its rows or results. Export as Markdown. Delete one or all. |
 | App shell | Cache Storage (service worker) | Built files only. API calls are never cached. |
 
@@ -249,3 +247,7 @@ The shapes of all manifests are in `tests/lib/types.ts`.
 - Never use `vh` for heights; the shell uses `dvh` and safe-area insets.
 - Do not add a runtime dependency that loads from a CDN. Everything is bundled.
 - A change to a model ID or API parameter starts in `docs/gemini-notes.md`.
+- Half-duplex means the app is deaf while it speaks and for half a second after. Anything a person says in that window is not heard. That is the price of never translating its own voice.
+- The Live engine is billed for every minute a session is open, speech or no speech, and two-way mode opens two.
+- The cached AT-5 result is keyed on every file under `src/live/` and `scripts/live/`, on `tests/at/at5.ts`, and on `src/contracts.ts`, `src/core/messages.ts` and `src/config/languages.ts`. Editing any of them means the next `npm run verify` streams for about 12 minutes.
+- Do not write prompt examples from the test fixtures. The held-out set (`npm run verify -- --heldout`) exists to catch prompts that only fit the data they were tuned on, and it stays honest only if no prompt is changed in response to it.
