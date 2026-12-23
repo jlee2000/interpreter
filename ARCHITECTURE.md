@@ -58,6 +58,29 @@ A static single-page app: Vite, React and TypeScript, no backend. The browser ta
 - **Trade-off, accepted on purpose:** Google recommends ephemeral tokens minted by a server for client apps. This app has no server and exactly one user, so the long-lived key sits on the device. Anyone with access to the unlocked phone's browser storage could read it. The mitigation is on the Google side: restrict the key to the Generative Language API and set a budget.
 - **Never:** printed, logged, committed, or sent to any other host. `no-console` lint rules allow only `console.warn` and `console.error`, and error details are scrubbed before display.
 
+## The Gemini layer (`src/gemini/`)
+
+| File | Role |
+|---|---|
+| `models.ts` | The only place model IDs live: `gemini-4-live-translate`, `gemini-3.5-flash-lite` for text and audio, `gemini-helium` for screenshots and the test judge, API version `v1beta`, thinking level per role. Each ID cites its section of `docs/gemini-notes.md`. |
+| `transport.ts` | `createSdkTransport`: one `GoogleGenAI` client; maps a `GenerateRequest` to `generateContent` with `responseJsonSchema` for structured output. Runs unchanged in the browser and in Node. |
+| `errors.ts` | `toGeminiError`: turns anything thrown into a `GeminiError` kind (table below) and scrubs the key from messages and causes. |
+| `prompts.ts` | Every prompt, as a function of the two `LanguageConfig`s. No prompt names a language. Each rule states its reason. |
+| `schemas.ts`, `validate.ts` | The JSON Schema for each call and the hand-written check of each response; a response that does not fit throws `bad-response`. |
+| `service.ts` | `createGeminiService`: the ten methods of the `GeminiService` contract, one structured call each. |
+| `encoding.ts` | base64 without `Buffer`, for the browser. |
+
+Behaviour worth knowing:
+
+- **Retries.** The transport retries once after 1 s for a network error or HTTP 5xx, and once for a 429 (the API's retry hint capped at 8 s, otherwise 2 s). It honours an abort signal, including while waiting. Nothing else is retried.
+- **Offline.** If `navigator.onLine` is false the transport rejects with `offline` without calling.
+- **Error kinds.** 400 with `API_KEY_INVALID`, 401, 403 → `bad-key`. 402, 400 `FAILED_PRECONDITION`, and a 429 about a daily, billing or spend limit → `quota`. Other 429 → `rate-limit`. 404 → `model-unavailable`. 5xx and failed fetches → `network`. Blocked prompt or a safety finish → `blocked`. Empty text or a response that fails validation → `bad-response`.
+- **Working fields.** Translation calls ask the model to state the writer's intent first, and reply calls to list what must be kept; these fields are dropped before the result is returned. They are what keeps slang and indirect refusals from being translated literally, and facts from being lost.
+- **No call when there is nothing to do.** Empty input returns an empty result; `reading` returns `''` when the partner language has no reading system.
+- **Back-translation** receives the partner-language text and the language configs only.
+- **Speech.** `translateUtterance` sends the WAV inline as `audio/wav`. No intelligible speech returns `isSpeech: false`; the engine then shows no row.
+- **Output caps.** About 16k tokens for Read, 2k for replies, 4k for a gloss. Temperature is left at the model default.
+
 ## Data flow: conversation (*planned*)
 
 ```

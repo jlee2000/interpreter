@@ -356,6 +356,16 @@ export const THINKING = {
 
 Why: Flash-Lite is the docs' pick for translation and JSON extraction, was fastest in every probe (1.0 to 1.6 s warm), and returned `none` for silence where Helium hallucinated. Helium at LOW read the screenshot exactly and gave the tone notes the Read view needs (Flash-Lite gave none); at 6 to 7.5 s it is slower, so if AT-2 passes on Flash-Lite, switching `vision` to `gemini-3.5-flash-lite` is a one-line change. Helium for the judge keeps grading on a different, stronger model than the one being graded. All four are available on the free tier as well [C]. Neon and Carbon are not needed.
 
+## Observations from the build (2026-12-22)
+
+Added by the orchestrator from the builders' reports; each is something seen in real calls, not read in the docs.
+
+- Temperature: the docs pages read here give no guidance for these models. The service leaves it unset (model default). The test judge sets 0.
+- `maxOutputTokens: 1` on `gemini-3.5-flash-lite` returned no text at all (the key test then looked like a bad response). The key test uses 16. Whether `maxOutputTokens` counts thinking tokens is not stated and not confirmed.
+- A real HTTP 429 body was never seen during the build. The split between `rate-limit` and `quota` in `src/gemini/errors.ts` follows the documented error table (structured per-day or per-minute quota violations first, then message text) and is unverified against a live 429.
+- A working field that the model fills before its answer (`intent` for translation, `keep` for replies) and that the service then drops raised translation and reply accuracy on `gemini-3.5-flash-lite` enough to pass AT-1 and AT-3 without a slower model.
+- Typical latency, network included: `readText` 0.7 to 1.3 s (1.6 to 2.6 s for a 6 to 7 message thread); `readScreenshots` 5.8 to 6.7 s per screenshot; `writeReply` 0.5 to 1 s; `backTranslate` 0.45 to 0.95 s; `reading` 2.6 s; `explain` 0.85 s; `translateUtterance` 1.3 to 3.1 s; key test 3.6 s.
+
 ## Contradictions with WORK_ORDER.md
 
 1. **Model ID.** Section 7 names `gemini-3.5-live-translate-preview`. The live page and model pages now name `gemini-4-live-translate` (stable) and call 3.5 previous-generation. Both connect with this key. (Already recorded as D-002.)

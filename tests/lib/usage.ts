@@ -16,6 +16,8 @@ export type UsageRecord =
       at: string;
       model: string;
       cached: boolean;
+      /** True for an attempt that reached the API and failed (it still counts as a request). */
+      failed?: boolean;
       inputTokens?: number;
       outputTokens?: number;
       /** The acceptance test or script that made the call. */

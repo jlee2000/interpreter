@@ -69,6 +69,18 @@ export function createCachedTransport(inner: GeminiTransport): GeminiTransport {
           return response;
         } catch (error) {
           if (!(error instanceof GeminiError)) throw error;
+          // An attempt that failed after reaching the API still used a request: log it,
+          // so the usage report does not undercount. Offline and aborted calls never left.
+          if (error.kind !== 'offline' && error.kind !== 'aborted' && error.kind !== 'no-key') {
+            recordUsage({
+              kind: 'generate',
+              at: new Date().toISOString(),
+              model: request.model,
+              cached: false,
+              failed: true,
+              source: currentSource,
+            });
+          }
           if (error.kind === 'quota') {
             quotaExhausted = error.message;
             throw new QuotaExhaustedError(error.message);
