@@ -123,3 +123,9 @@ Choices made during the unattended run, each with what, why and the alternative.
 - **What:** a row closes after 1.5 s without new text (3.5 s if its translation looks unfinished) or when the other session opens one, and still accepts a late translation tail for 10 s. A session that goes quiet for 30 s with its socket open is replaced. Reconnection starts at once, races a second attempt after 1 s, allows 7 s per attempt, and gives up after three rounds.
 - **Why:** the model sends no end-of-turn signal, lets translated audio trail its text by up to 13 s, sometimes falls tens of seconds behind, and in one 10-minute run stopped translating for over two minutes without closing. Each number is the smallest that kept the recorded runs correct when replayed offline.
 - **Alternative:** wait for the audio before closing a row. Rejected: it merged the next utterance into the row.
+
+## D-021: two things tried for Live quality and not adopted
+
+- **What:** (1) No system instruction is sent to the Live model. (2) When a translation is cut short, the next text from that session is not moved back into the earlier row.
+- **Why:** both were measured. (1) An instruction asking for complete, faithful translation of everything said was accepted by the API, but in a same-schedule A/B it made each session also write text in the other language, broke two control sentences that had passed, and slowed first output. (2) Replayed over two recorded 10-minute runs, moving text back fixed no segment and made five worse, because when the model drops the end of a sentence the "tail" that arrives next is really the start of the following translation. Waiting longer (20 s) for a late tail did help: two segments fixed, none worse, and that is kept.
+- **Alternative:** ship either change untested. Rejected.

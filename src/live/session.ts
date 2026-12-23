@@ -48,6 +48,8 @@ export interface LiveSessionConfig {
   trace?: (message: unknown) => void;
   /** Turns an inline audio part into samples. The replay tool overrides it. */
   audioDecoder?: Parameters<typeof parseServerMessage>[1];
+  /** Optional guidance for the translation, sent in the setup message. */
+  systemInstruction?: string;
 }
 
 export interface LiveSession {
@@ -154,7 +156,7 @@ export function openLiveSession(config: LiveSessionConfig): LiveSession {
     ws.onopen = () => {
       if (finished) return;
       try {
-        ws.send(JSON.stringify(setupMessage(config.model, config.targetLanguage)));
+        ws.send(JSON.stringify(setupMessage(config.model, config.targetLanguage, config.systemInstruction)));
       } catch {
         // the close event follows
       }

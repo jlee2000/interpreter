@@ -14,8 +14,15 @@ export function liveUrl(apiKey: string, apiVersion: string, host: string = LIVE_
   return `wss://${host}${path}?key=${encodeURIComponent(apiKey)}`;
 }
 
-/** The first message on the socket. `model` is the bare ID from the model config. */
-export function setupMessage(model: string, targetLanguage: LanguageCode): Record<string, unknown> {
+/**
+ * The first message on the socket. `model` is the bare ID from the model config.
+ * `systemInstruction`, when given, goes directly under `setup` as `{ parts: [{ text }] }`
+ * (docs/gemini-notes.md 1.1 and 1.3). The app sends none: in an A/B experiment
+ * (scripts/live/instruction-probe.ts) an instruction to "translate everything" made each
+ * session also emit text in the other language, broke two control fixtures and slowed the
+ * first output, and the targets it seemed to fix were fixed just as well without it.
+ */
+export function setupMessage(model: string, targetLanguage: LanguageCode, systemInstruction?: string): Record<string, unknown> {
   return {
     setup: {
       model: model.startsWith('models/') ? model : `models/${model}`,
@@ -25,6 +32,7 @@ export function setupMessage(model: string, targetLanguage: LanguageCode): Recor
         responseModalities: ['AUDIO'],
         translationConfig: { targetLanguageCode: targetLanguage, echoTargetLanguage: false },
       },
+      ...(systemInstruction ? { systemInstruction: { parts: [{ text: systemInstruction }] } } : {}),
     },
   };
 }

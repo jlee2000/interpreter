@@ -23,7 +23,12 @@
  *   merged the next utterance into the row.
  * - A row that no longer takes speech still takes the late tail of its translation (a lagging
  *   session delivers it seconds later); it is finalized (`final: true`) once that has been quiet
- *   for a while too, or when the session opens its next row. An upper bound ends any row.
+ *   for a while too: 10 s, or 20 s while its translation has not reached a sentence end (a tail
+ *   was measured 15.5 s late). Once the session's next row has opened, later output goes to
+ *   the new row: in the recordings the model more often drops a tail than delivers it after
+ *   the next utterance began, and sending the next sentence to the old row stole the new
+ *   row's first sentence (tried and measured: 5 segments worse, none better). An upper bound
+ *   ends any row.
  * - Translated audio with no open row is the tail of the session's last row: a session's audio
  *   is one sequential stream that trails its text, measured by up to 13 s.
  */
@@ -37,6 +42,8 @@ export interface RowTimings {
   awaitTranslationMs: number;
   /** A row that takes no new speech is finalized once its translation has been quiet this long. */
   tailMs: number;
+  /** The same, while its translation has not reached a sentence end. */
+  unfinishedTailMs: number;
   /** Source text this soon after a seal still belongs to the sealed row. */
   sealContinuationMs: number;
   /** No row stays open longer than this. */
@@ -55,6 +62,7 @@ export const DEFAULT_ROW_TIMINGS: RowTimings = {
   quietMs: 1500,
   awaitTranslationMs: 3500,
   tailMs: 10000,
+  unfinishedTailMs: 20000,
   sealContinuationMs: 4000,
   maxRowMs: 45000,
   softMaxRowMs: 20000,
@@ -64,6 +72,10 @@ export const DEFAULT_ROW_TIMINGS: RowTimings = {
 };
 
 const SENTENCE_END = /[.?!。？！…」』)"'”]$/u;
+
+/** True while a translation has text but has not reached the end of a sentence. */
+const unfinishedTranslation = (row: { rawTranslation: string }) =>
+  row.rawTranslation.trim() !== '' && !SENTENCE_END.test(row.rawTranslation.trimEnd());
 
 export interface SlotSpec {
   /** The session's target language. */
@@ -184,7 +196,6 @@ export class RowTracker {
     let row = slot.current;
     const sealedLongAgo = row?.sealedAt != null && now - row.sealedAt > this.timings.sealContinuationMs;
     if (!row || slot.ownSinceSource || sealedLongAgo || row.speechClosedAt !== null) {
-      if (row) this.close(row, now);
       row = this.open(slot, now);
       row.at = this.firstHeard(slot, language, text, now);
     }
@@ -212,9 +223,9 @@ export class RowTracker {
   audio(target: LanguageCode, durationMs: number, now: number): { id: string; at: number } | null {
     const slot = this.slot(target);
     if (!slot || now < slot.rejectingUntil) return null;
-    let row = slot.current;
     // The audio of a session is one sequential stream that trails its text: with no open row,
     // speech audio is the tail of the last one.
+    let row = slot.current;
     if (!row && slot.last?.closedAt != null && now - slot.last.closedAt <= this.timings.lateAudioMs) {
       row = slot.last;
     }
@@ -236,8 +247,9 @@ export class RowTracker {
         this.close(row, now);
         continue;
       }
+      const tailWait = unfinishedTranslation(row) ? this.timings.unfinishedTailMs : this.timings.tailMs;
       if (row.speechClosedAt !== null) {
-        if (now - row.lastTextAt >= this.timings.tailMs) this.close(row, now);
+        if (now - row.lastTextAt >= tailWait) this.close(row, now);
         continue;
       }
       // The translation looks unfinished while the source is ahead of it or it has not reached
@@ -261,7 +273,7 @@ export class RowTracker {
         continue;
       }
       row.speechClosedAt = now;
-      if (now - row.lastTextAt >= this.timings.tailMs) this.close(row, now);
+      if (now - row.lastTextAt >= tailWait) this.close(row, now);
     }
   }
 

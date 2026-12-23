@@ -173,7 +173,9 @@ export function replay(entries: RecordingEntry[], options: ReplayOptions): Repla
     home: options.home,
     partner: options.partner,
     clock,
-    timings: { attemptTimeoutMs: 60_000, raceAfterMs: 60_000, ...options.timings },
+    // A replay cannot open a real replacement session, so the stall watchdog is off: the
+    // recorded stream simply continues in the session it came from.
+    timings: { attemptTimeoutMs: 60_000, raceAfterMs: 60_000, stallMs: Number.POSITIVE_INFINITY, ...options.timings },
     connect: (target) =>
       openLiveSession({
         apiKey: 'replay-not-a-key',

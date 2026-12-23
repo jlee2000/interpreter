@@ -82,6 +82,8 @@ export interface LiveRunOptions {
   WebSocketImpl?: SocketConstructor;
   /** JSON-lines recording of every server message and frame level. */
   recordTo?: string;
+  /** Sent in every session's setup message (experiment). */
+  systemInstruction?: string;
   log?: (line: string) => void;
 }
 
@@ -152,6 +154,7 @@ export async function runLive(options: LiveRunOptions, scenario: (run: LiveRun) 
         apiVersion: options.apiVersion,
         targetLanguage: target,
         ...(options.WebSocketImpl ? { WebSocketImpl: options.WebSocketImpl } : {}),
+        ...(options.systemInstruction ? { systemInstruction: options.systemInstruction } : {}),
         trace: (message) => record({ kind: 'recv', target, sid, msg: sanitizeMessage(message) }),
       });
       session.onEvent((event) => {

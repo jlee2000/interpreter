@@ -31,6 +31,12 @@ describe('Live protocol', () => {
     expect((setupMessage('models/x', 'en').setup as { model: string }).model).toBe('models/x');
   });
 
+  it('puts an optional system instruction directly under setup', () => {
+    const setup = setupMessage('gemini-4-live-translate', 'en', 'Keep numbers exact.').setup as Record<string, unknown>;
+    expect(setup.systemInstruction).toEqual({ parts: [{ text: 'Keep numbers exact.' }] });
+    expect('systemInstruction' in (setupMessage('m', 'en').setup as Record<string, unknown>)).toBe(false);
+  });
+
   it('sends 16 kHz PCM16 frames as realtimeInput audio', () => {
     const frame = new Int16Array([0, 1, -1, 32767, -32768]);
     const message = JSON.parse(audioMessage(frame)) as { realtimeInput: { audio: { data: string; mimeType: string } } };

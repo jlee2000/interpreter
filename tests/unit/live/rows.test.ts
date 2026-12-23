@@ -221,3 +221,140 @@ describe('row rules', () => {
     expect(latest().map((row) => `${row.sourceLanguage}->${row.targetLanguage}`)).toEqual(['ja->en']);
   });
 });
+
+/**
+ * Real delta sequences from the second 10-minute AT-5 run (tests/.cache/live/, run 2), in
+ * milliseconds from the start of streaming: [t, session target, in|out, languageCode, text].
+ */
+type Delta = [number, string, 'in' | 'out', string, string];
+
+function play(deltas: Delta[], until: number) {
+  const events: ConversationRow[] = [];
+  const rows = new RowTracker({
+    slots: [
+      { target: 'ja', assumedSource: 'en', accepts: (l) => l === 'en' },
+      { target: 'en', assumedSource: 'ja', accepts: (l) => l !== 'en' },
+    ],
+    onRow: (row) => events.push(row),
+  });
+  let t = deltas[0]![0];
+  for (const [at, target, kind, language, text] of deltas) {
+    for (; t < at; t += 250) rows.tick(t);
+    if (kind === 'in') rows.input(target, text, language, at);
+    else rows.output(target, text, at);
+  }
+  for (; t <= until; t += 250) rows.tick(t);
+  const byId = new Map<string, ConversationRow>();
+  for (const row of events) byId.set(row.id, row);
+  return [...byId.values()];
+}
+
+describe('translation tails, from a real run', () => {
+  // dialogue-1 turn 5 ("かしこまりました。すぐにお持ちします。"): the session sent " away." 15.5 s
+  // after "...bring it right", before the next utterance. It belongs to the unfinished row,
+  // which therefore waits up to 20 s instead of 10 s.
+  const lateTail: Delta[] = [
+    [443883, "en", "in", "ja", "かしこまり まし た 。 すぐ"],
+    [443884, "en", "out", "en", " Understood."],
+    [444804, "en", "in", "ja", "に お 持ち し ます 。"],
+    [445160, "en", "out", "en", " I'll bring it right"],
+    [452102, "ja", "in", "en", " Excuse"],
+    [452416, "ja", "out", "ja", "すみません、"],
+    [452524, "ja", "in", "en", " me, do you know"],
+    [452914, "ja", "in", "en", " how to get to"],
+    [453288, "ja", "in", "en", " Shibuya station from"],
+    [453608, "ja", "in", "en", " here?"],
+    [453747, "ja", "out", "ja", "ここから"],
+    [453954, "ja", "out", "ja", "渋谷駅への"],
+    [453984, "ja", "in", "ja", "渋谷 駅"],
+    [454536, "ja", "in", "ja", "です ね 。 この"],
+    [456213, "ja", "in", "ja", "道 を まっすぐ"],
+    [457114, "ja", "in", "ja", "行っ て"],
+    [458014, "ja", "in", "ja", "2 つ 目 の"],
+    [459312, "ja", "in", "ja", "信号 を 右 に"],
+    [460643, "en", "out", "en", " away."],
+    [460643, "ja", "in", "ja", "曲がっ て ください 。"],
+    [462811, "ja", "in", "en", " Is it far? Can"],
+    [463238, "ja", "out", "ja", "遠いですか?"],
+    [465698, "ja", "in", "en", " I walk there?"],
+    [465905, "ja", "out", "ja", "歩いて"],
+    [466393, "ja", "out", "ja", "行けますか?"],
+    [466427, "ja", "in", "ja", "歩い て 10 分"],
+    [466764, "ja", "in", "ja", "くらい な の で"],
+    [467013, "en", "in", "en", " Excuse"],
+    [467113, "ja", "in", "ja", "大丈夫 だ と"],
+    [467463, "en", "in", "en", " me, do you know"],
+    [467495, "ja", "in", "ja", "思い ます よ 。"],
+    [467867, "en", "in", "en", " how to get to"],
+    [468321, "en", "in", "en", " Shibuya station from"],
+    [468770, "en", "in", "en", " here?"],
+    [469549, "en", "in", "ja", "渋谷 駅"],
+    [469549, "ja", "in", "en", " Great. Thank you"],
+    [469552, "en", "out", "en", " Shibuya Station,"],
+    [469978, "en", "in", "ja", "です ね 。 この"],
+    [469979, "ja", "out", "ja", "良かったです。"],
+    [469980, "en", "out", "en", " right?"],
+    [470419, "en", "in", "ja", "道 を まっすぐ"],
+    [470465, "en", "in", "ja", "行っ て"],
+  ];
+
+  it('a late tail joins its unfinished row instead of becoming a stray row', () => {
+    const rows = play(lateTail, 500_000).filter((row) => row.targetLanguage === 'en');
+    expect(rows.map((row) => row.translation)).toEqual(["Understood. I'll bring it right away.", 'Shibuya Station, right?']);
+    expect(rows[0]?.original).toBe('かしこまりました。すぐにお持ちします。');
+    expect(rows[1]?.original).toBe('渋谷駅ですね。この道をまっすぐ行って');
+    expect(rows.every((row) => row.final)).toBe(true);
+  });
+
+  // dialogue-3 turn 4 ("That sounds fun! ... should I bring anything?"): the model never sent
+  // the end of "何か持って"; the session's next output is the next utterance's translation and
+  // must stay with that utterance (giving it to the old row was tried and made 5 segments worse).
+  const droppedTail: Delta[] = [
+    [405448, "ja", "in", "ja", "ない ?"],
+    [405808, "ja", "in", "en", " That sounds"],
+    [406148, "ja", "out", "ja", "それは"],
+    [406198, "ja", "in", "en", " fun. What time"],
+    [406402, "ja", "out", "ja", "楽しそうですね。"],
+    [406585, "ja", "in", "en", " should I come?"],
+    [406900, "ja", "out", "ja", "何時に"],
+    [406913, "ja", "in", "en", " And should I bring"],
+    [407137, "ja", "out", "ja", "行けばいいですか?"],
+    [407276, "ja", "in", "en", " anything?"],
+    [407663, "ja", "out", "ja", "何か持って"],
+    [407673, "ja", "in", "ja", "お 昼 の"],
+    [408069, "ja", "in", "ja", "12 時 頃 に"],
+    [408425, "ja", "in", "ja", "来 て くれれ ば いい"],
+    [408711, "en", "in", "ja", "週末"],
+    [408812, "ja", "in", "ja", "よ 。 飲み物"],
+    [408882, "en", "out", "en", " The weekend"],
+    [409124, "en", "in", "ja", "って 何 か"],
+    [409489, "ja", "in", "ja", "だけ 持っ て き て 。"],
+    [409913, "en", "in", "ja", "予定 ある ?"],
+    [409917, "en", "out", "en", " Do you have any plans?"],
+    [409918, "en", "in", "en", " Not"],
+    [410354, "en", "in", "en", " really. I was just"],
+    [410741, "en", "in", "en", " going to stay home"],
+    [412016, "en", "in", "en", " and clean."],
+    [412017, "en", "in", "en", " Why?"],
+    [412018, "ja", "in", "en", " Okay, I'll"],
+    [412018, "ja", "out", "ja", "わかりました、"],
+    [412067, "ja", "in", "en", " bring some"],
+    [412478, "ja", "out", "ja", "何か"],
+    [412479, "en", "in", "ja", "友達 と バーベキュー"],
+    [412957, "en", "out", "en", " I'm having"],
+    [412958, "en", "in", "ja", "する ん だ けど"],
+    [412982, "ja", "in", "en", " drinks. See you on"],
+    [413357, "ja", "out", "ja", "飲み物を持って行きます。"],
+    [413357, "en", "out", "en", " a barbecue"],
+    [413364, "en", "in", "ja", "一緒 に 来"],
+  ];
+
+  it('when the model drops a tail, the next utterance keeps its first sentence', () => {
+    const rows = play(droppedTail, 450_000).filter((row) => row.targetLanguage === 'ja');
+    expect(rows.map((row) => row.translation)).toEqual([
+      'それは楽しそうですね。何時に行けばいいですか?何か持って',
+      'わかりました、何か飲み物を持って行きます。',
+    ]);
+    expect(rows[1]?.original).toBe("Okay, I'll bring some drinks. See you on");
+  });
+});
