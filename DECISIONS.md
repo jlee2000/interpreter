@@ -103,3 +103,10 @@ Choices made during the unattended run, each with what, why and the alternative.
 - **What:** two extra result rows, AT-1H and AT-3H, run the AT-1 and AT-3 checks (same judge, rubrics and bars) on 20 messages and 15 reply inputs written by an author who was not allowed to see the prompts, after the prompts were finished. No prompt is changed in response to them.
 - **Why:** the prompts were developed against the AT-1 and AT-3 fixtures, and the builder reported that some prompt examples had been written after reading them (three were near-copies of AT-1 reference answers; the orchestrator removed those and AT-1 still passed 20 of 20). A score on the development set says little about new messages. The held-out rows are the honest estimate.
 - **Alternative:** report AT-1 and AT-3 alone. Rejected: the report would overstate what was proven.
+
+## D-018: the end-to-end microphone is faked inside the page
+
+- **What:** AT-7 and AT-10 replace `getUserMedia` in the page with a Web Audio stream of the fixture WAV. The work order asked for Chromium's fake microphone fed from WAV files (`--use-file-for-fake-audio-capture`).
+- **Why:** on this Mac, Chromium's audio capture never delivers a stream to the page: `getUserMedia({ audio })` stays pending with or without a WAV file, with every combination of audio-processing constraints, in headless shell and full Chromium, inside and outside the sandbox. Video capture and audio output work. A macOS microphone permission prompt for the test browser may be the cause and may still be on screen. The in-page fake delivers the same audio to the same code: everything after `getUserMedia` is the app's real pipeline.
+- **What this does not test:** the browser's own `getUserMedia` constraints (echo cancellation, noise suppression) and its permission flow. Those are covered by unit tests with fake `mediaDevices` and remain on the phone checklist.
+- **Alternative:** `E2E_MIC=chromium` runs the suite on Chromium's file-fed capture. It fails within 10 seconds on this machine with a clear message.

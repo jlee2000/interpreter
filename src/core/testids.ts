@@ -17,13 +17,13 @@ export const TID = {
   noKeyGoSettings: 'no-key-go-settings', // button inside it
 
   // Conversation
-  convStart: 'conv-start', // the one large start/stop control; aria-pressed="true" while running
+  convStart: 'conv-start', // the one large start/stop control; aria-pressed="true" while running; data-status is the EngineStatus
   convStatus: 'conv-status', // text: Idle, Starting, Listening, Translating, Speaking, Reconnecting
   convModeTwoWay: 'conv-mode-two-way', // aria-pressed
   convModeListen: 'conv-mode-listen',
   convEngineBadge: 'conv-engine-badge', // text contains "Live" or "Standard"; data-engine="live|standard"
   convFallbackBanner: 'conv-fallback-banner', // shown after automatic fallback to Standard
-  convError: 'conv-error', // error banner; data-kind is the EngineErrorKind
+  convError: 'conv-error', // error banner; data-kind is the EngineErrorKind; data-gemini-error or data-mic-error holds the specific kind
   convNotice: 'conv-notice', // non-fatal notice
   convSpeechToggle: 'conv-speech-toggle', // aria-pressed
   convDirectionAuto: 'conv-direction-auto', // aria-pressed

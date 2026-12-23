@@ -52,10 +52,11 @@ Run started 2026-12-22 (evening, local time).
 | Text screens | `src/features/text/` | done, 101 unit tests, committed |
 | Conversation screen | `src/features/conversation/` | done, 76 unit tests, committed |
 
-| End-to-end tests | `tests/e2e/at7/`, `tests/e2e/at10/`, `tests/e2e/lib/` | running (writes specs now, full run after integration) |
+| End-to-end tests | `tests/e2e/at7/`, `tests/e2e/at10/`, `tests/e2e/lib/` | done: AT-7 15 of 15 on two full local runs (13 Gemini requests and about 146 s of Live sockets per run), AT-10 smoke 3 of 3 against the deployed build. Deviation: in-page fake microphone (D-018). Committed. |
 
 ### Boundary notes for the report
 
+- The end-to-end builder ran one diagnostic Playwright test outside the command sandbox (inside the project folder) while investigating why Chromium's audio capture hangs. A macOS microphone permission prompt for the test browser may have appeared on screen.
 - The conversation builder put a backup copy of its own `controller.ts` in the session scratch directory during mutation checks and deleted it. Outside the project folder; own code only.
 - The audio fixture builder listed `~/Library/Speech/Voices` once (read-only, to look for voices) and wrote two temporary hash files to the session scratch directory, then deleted them. Both are outside the project folder. Nothing was changed outside the project.
 
