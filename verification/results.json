@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T07:02:58.624Z",
+  "generatedAt": "2026-12-23T07:06:31.282Z",
   "command": "npm run verify -- --only AT-9",
   "results": [
     {
@@ -457,7 +457,7 @@
       "id": "AT-9",
       "title": "Build hygiene",
       "status": "PASS",
-      "summary": "typecheck ok, lint ok, unit tests ok (1081 passed), build ok with 0 warnings; 0 key or personal-information findings across 14 dist files, 471 tracked files and 34 commits.",
+      "summary": "typecheck ok, lint ok, unit tests ok (1081 passed), build ok with 0 warnings; 0 key or personal-information findings across 14 dist files, 472 tracked files and 35 commits.",
       "metrics": {
         "typecheck": "ok",
         "lint": "ok",
@@ -467,8 +467,8 @@
         "buildWarnings": 0,
         "personalTermsChecked": 4,
         "distFiles": 14,
-        "trackedFiles": 471,
-        "commitsScanned": 34,
+        "trackedFiles": 472,
+        "commitsScanned": 35,
         "secretOrPersonalFindings": 0
       },
       "failures": [],
@@ -479,8 +479,8 @@
         "verification/at9/build.log",
         "verification/at9/scan.json"
       ],
-      "startedAt": "2026-12-23T07:02:50.692Z",
-      "durationMs": 7932
+      "startedAt": "2026-12-23T07:06:23.393Z",
+      "durationMs": 7888
     },
     {
       "id": "AT-10",
