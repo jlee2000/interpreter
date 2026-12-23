@@ -222,10 +222,12 @@ describe('Live engine: speech output', () => {
     await advance(context.clock, 500);
     context.server.latest('en')?.output('Hello.', 'en');
     context.server.latest('en')?.audio(tone(6000, 9000));
-    await advance(context.clock, 14_000);
+    await advance(context.clock, 30_000, 250);
+    expect(context.player.played).toHaveLength(0); // a long speaker is not talked over at 15 s (audit L-03)
+    await advance(context.clock, 29_000, 250);
     expect(context.player.played).toHaveLength(0);
-    await advance(context.clock, 1500);
-    expect(context.player.played).toHaveLength(1);
+    await advance(context.clock, 1500, 250);
+    expect(context.player.played).toHaveLength(1); // the 60 s bound only stops audio piling up
   });
 
   it('two-way: rows play in the order they began, and chunks for the playing row are appended', async () => {
@@ -290,15 +292,57 @@ describe('Live engine: frames', () => {
     const t0 = context.clock.now();
     context.mic.feed(context.clock, () => tone(1600, 3000), (t) => t > t0 + 1000 && t < t0 + 3000);
     await advance(context.clock, 4000);
-    const frames = context.server.latest('ja')!.frames;
+    const frames = context.server.latest('ja')!.frames.filter((f) => f.t > t0);
     const gaps = frames.slice(1).map((f, i) => f.t - frames[i]!.t);
-    expect(Math.max(...gaps)).toBeLessThanOrEqual(250);
-    const stalled = frames.filter((f) => f.t > t0 + 1300 && f.t < t0 + 2900);
+    // Silence starts about 500 ms after the last real frame, then flows every 100 ms.
+    expect(Math.max(...gaps)).toBeLessThanOrEqual(600);
+    const stalled = frames.filter((f) => f.t > t0 + 1600 && f.t < t0 + 2900);
     expect(stalled.length).toBeGreaterThanOrEqual(12);
     expect(stalled.every((f) => f.zero)).toBe(true);
+    expect(frames.filter((f) => f.t > t0 + 3000).every((f) => !f.zero)).toBe(true); // real frames take over at once
     context.gate.setPlaying('pcm', true);
     context.mic.emit(tone(1600, 3000));
     expect(context.server.latest('ja')!.frames.pop()?.zero).toBe(true);
+  });
+
+  it('late microphone frames are never padded with silence (audit L-07)', async () => {
+    for (const lateMs of [180, 300, 450]) {
+      const context = await startEngine(make());
+      const t0 = context.clock.now();
+      // Frames due every 100 ms; those due during a busy stretch arrive together at its end.
+      for (let k = 0; k < 12; k++) {
+        const due = t0 + 100 * (k + 1);
+        const blockEnd = t0 + 550 + lateMs;
+        const at = due > t0 + 550 && due < blockEnd ? blockEnd + k : due;
+        context.clock.setTimeout(() => context.mic.emit(tone(1600, 3000)), at - context.clock.now());
+      }
+      await advance(context.clock, 1400, 10);
+      const sent = context.server.latest('ja')!.frames.filter((f) => f.t > t0 && f.t <= t0 + 1300);
+      expect(sent.map((f) => (f.zero ? 'Z' : 'R')).join(''), `held ${lateMs} ms`).toBe('RRRRRRRRRRRR');
+      await context.engine.stop();
+    }
+  });
+
+  it('stop() clears the microphone-start deadline (audit L-12a)', async () => {
+    const context = make();
+    const timers: Array<{ ms: number; cleared: boolean; id: unknown }> = [];
+    const setTimeout = context.clock.setTimeout.bind(context.clock);
+    const clearTimeout = context.clock.clearTimeout.bind(context.clock);
+    context.clock.setTimeout = (callback, ms) => {
+      const id = setTimeout(callback, ms);
+      timers.push({ ms, cleared: false, id });
+      return id;
+    };
+    context.clock.clearTimeout = (id) => {
+      for (const timer of timers) if (timer.id === id) timer.cleared = true;
+      clearTimeout(id);
+    };
+    context.mic.start = () => new Promise<void>(() => undefined); // never settles
+    void context.engine.start(options());
+    await advance(context.clock, 300);
+    await context.engine.stop();
+    const deadline = timers.find((t) => t.ms === 30_000);
+    expect(deadline?.cleared).toBe(true);
   });
 
   it('endTurn is a no-op and setDirection routes frames', async () => {

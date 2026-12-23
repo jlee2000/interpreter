@@ -5,7 +5,9 @@
  * arrives while the person is still talking. Captions stream at once, but the audio is held
  * and played only once nobody has spoken for a moment; rows play in the order they began,
  * and chunks for the row being played are appended while it plays. If the talk never
- * pauses, playback starts anyway after a bound.
+ * pauses, playback starts anyway after 60 s: the bound only stops audio piling up for ever
+ * (captions keep streaming meanwhile). It used to be 15 s, which spoke over, and so silenced,
+ * a quarter of every utterance longer than 20 s (audit L-03).
  *
  * Listen mode (decision D-008): play at once.
  */
@@ -21,7 +23,7 @@ export interface PlaybackOptions {
   quietFor: () => number;
   /** Silence needed before held audio plays. */
   quietMs?: number;
-  /** Held audio plays after this long even if the talk has not paused. */
+  /** Held audio plays after this long even if the talk has not paused (default 60 s). */
   maxHoldMs?: number;
   /** Called whenever `isPlaying` changes, before the first chunk of a row is enqueued. */
   onChange?: () => void;
@@ -45,7 +47,7 @@ export class PlaybackScheduler {
   constructor(options: PlaybackOptions) {
     this.options = options;
     this.quietMs = options.quietMs ?? 600;
-    this.maxHoldMs = options.maxHoldMs ?? 15000;
+    this.maxHoldMs = options.maxHoldMs ?? 60000;
   }
 
   /** Rows waiting to be spoken, for tests. */

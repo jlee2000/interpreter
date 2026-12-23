@@ -1,11 +1,33 @@
 import { describe, expect, it } from 'vitest';
 import type { ConversationMode, Direction } from '../../../src/contracts';
 import { ManualClock } from '../../../src/live/clock';
-import { Coordinator, type CoordinatorEvent, type CoordinatorTimings } from '../../../src/live/coordinator';
+import { Coordinator, type CoordinatorEvent, type CoordinatorTimings, type NetworkStatus } from '../../../src/live/coordinator';
 import { openLiveSession } from '../../../src/live/session';
 import { FAKE_KEY, FakeServer, flushMicrotasks, tone } from './fakes';
 
-function make(options: { mode?: ConversationMode; direction?: Direction; timings?: Partial<CoordinatorTimings> } = {}) {
+/** A device network signal the test controls. */
+class FakeNetwork implements NetworkStatus {
+  online = true;
+  private listeners = new Set<() => void>();
+  isOnline(): boolean {
+    return this.online;
+  }
+  onOnline(listener: () => void) {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+  set(online: boolean): void {
+    this.online = online;
+    if (online) for (const listener of [...this.listeners]) listener();
+  }
+  get listening(): number {
+    return this.listeners.size;
+  }
+}
+
+function make(
+  options: { mode?: ConversationMode; direction?: Direction; timings?: Partial<CoordinatorTimings>; network?: NetworkStatus } = {},
+) {
   const clock = new ManualClock();
   const server = new FakeServer(clock);
   const coordinator = new Coordinator({
@@ -15,6 +37,7 @@ function make(options: { mode?: ConversationMode; direction?: Direction; timings
     partner: 'ja',
     clock,
     ...(options.timings ? { timings: options.timings } : {}),
+    ...(options.network ? { network: options.network } : {}),
     connect: (target) =>
       openLiveSession({ apiKey: FAKE_KEY, model: 'gemini-4-live-translate', apiVersion: 'v1beta', targetLanguage: target, WebSocketImpl: server.Impl }),
   });
@@ -142,22 +165,78 @@ describe('coordinator: reconnection', () => {
     expect(context.of('fatal')).toEqual([]);
   });
 
-  it('gives up with live-unavailable after three failed attempts in a row, with short backoff', async () => {
-    const context = make();
-    let attempts = 0;
+  it('three failed rounds while online still end the run with live-unavailable, spaced at once, 2 s and 5 s', async () => {
+    const context = make({ network: new FakeNetwork() });
     context.server.onConnect = (socket) => {
-      if (socket.url && ++attempts > 0) context.clock.setTimeout(() => socket.drop(1006), 10);
+      context.clock.setTimeout(() => socket.drop(1006), 10);
       return true;
     };
     void context.coordinator.start();
-    context.clock.advance(5000);
+    context.clock.advance(6900);
+    expect(context.of('fatal')).toEqual([]); // the third round has not started yet
+    context.clock.advance(1000);
     const fatal = context.of('fatal');
     expect(fatal).toHaveLength(1);
     expect(fatal[0]?.error.kind).toBe('live-unavailable');
     expect(fatal[0]?.error.detail).toMatch(/3 failed connection attempts/);
     expect(context.server.sockets.length).toBeLessThanOrEqual(6); // 3 per session, then stop
-    const trace = context.of('trace').map((e) => e.trace);
-    expect(trace.filter((t) => t.what === 'retry-wait').map((t) => t.ms)).toContain(300);
+    const waits = context.of('trace').filter((e) => e.trace.what === 'retry-wait' && e.trace.target === 'ja').map((e) => e.trace.ms);
+    expect(waits).toEqual([2000, 5000]);
+  });
+
+  /** A healthy run, then the network drops: both sockets close and new ones fail at once until it is back. */
+  async function outage(network: FakeNetwork | undefined, outageMs: number, reportOffline: boolean) {
+    const context = await started(make(network ? { network } : {}));
+    let up = false;
+    context.server.onConnect = (socket) => {
+      if (up) return false; // normal handshake
+      context.clock.setTimeout(() => socket.drop(1006), 20);
+      return true;
+    };
+    if (reportOffline) network?.set(false);
+    for (const socket of context.server.sockets) if (socket.readyState === 1) socket.drop(1006);
+    const socketsAtDrop = context.server.sockets.length;
+    for (let t = 0; t < outageMs; t += 100) context.clock.advance(100);
+    up = true;
+    if (reportOffline) network?.set(true);
+    for (let t = 0; t < 20_000 && context.coordinator.state !== 'listening' && context.of('fatal').length === 0; t += 100) {
+      context.clock.advance(100);
+    }
+    return { context, attemptsDuringOutage: context.server.sockets.length - socketsAtDrop };
+  }
+
+  it('a 3 s outage recovers (the device never says it is offline)', async () => {
+    const { context } = await outage(new FakeNetwork(), 3000, false);
+    expect(context.of('fatal')).toEqual([]);
+    expect(context.coordinator.state).toBe('listening');
+    expect(context.of('state').map((e) => e.state)).toContain('reconnecting');
+  });
+
+  it('a 10 s outage reported as offline spends no attempts and recovers when the device is back online', async () => {
+    const network = new FakeNetwork();
+    const { context } = await outage(network, 10_000, true);
+    expect(context.of('fatal')).toEqual([]);
+    expect(context.coordinator.state).toBe('listening');
+    const trace = context.of('trace').map((e) => e.trace.what);
+    expect(trace).toContain('offline');
+    expect(trace).toContain('online');
+    expect(trace.filter((what) => what === 'retry-wait')).toEqual([]); // no failed round was counted
+    expect(network.listening).toBe(0);
+  });
+
+  it('30 s offline ends the run with live-unavailable', async () => {
+    const network = new FakeNetwork();
+    const context = await started(make({ network }));
+    network.set(false);
+    for (const socket of context.server.sockets) if (socket.readyState === 1) socket.drop(1006);
+    const sockets = context.server.sockets.length;
+    context.clock.advance(29_000);
+    expect(context.of('fatal')).toEqual([]);
+    expect(context.coordinator.state).toBe('reconnecting');
+    expect(context.server.sockets.length).toBe(sockets); // nothing tried while offline
+    context.clock.advance(1500);
+    const fatal = context.of('fatal');
+    expect(fatal[0]?.error).toMatchObject({ kind: 'live-unavailable', message: 'You are offline. Live translation needs an internet connection.' });
   });
 
   it('a bad key (1007) is fatal at once: gemini bad-key, no retry', async () => {
@@ -206,6 +285,23 @@ describe('coordinator: reconnection', () => {
     expect(slow.every((s) => s.readyState === 3)).toBe(true);
     expect(context.server.open('en')).toHaveLength(1);
     expect(context.server.open('ja')).toHaveLength(1);
+  });
+
+  it('during a swap the old and the new session trim their audio separately', async () => {
+    const context = await started(make());
+    const old = context.server.latest('en')!;
+    old.output('Late words.', 'en');
+    old.audio(tone(6000, 8000)); // the old session is mid-phrase...
+    old.audio(tone(6000, 0)); // ...with a pause pending in its trimmer
+    old.push({ goAway: { timeLeft: '50s' } });
+    context.clock.advance(100);
+    const replacement = context.server.latest('en')!;
+    expect(replacement).not.toBe(old);
+    replacement.output('New words.', 'en');
+    replacement.audio(tone(6000, 7000));
+    const audio = context.of('audio').map((a) => a.samples[0]);
+    // The new session's first phrase starts with its own speech, not the old session's pause.
+    expect(audio).toEqual([8000, 7000]);
   });
 
   it('on goAway opens the replacement before the old session ends, then retires the old one', async () => {

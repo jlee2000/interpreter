@@ -19,11 +19,11 @@
  * The key comes from ctx.apiKey() and goes only into the session URL.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { relative, resolve } from 'node:path';
+import { dirname, relative, resolve, sep } from 'node:path';
 import type { EngineError } from '../../src/contracts';
 import { HOME_LANGUAGE } from '../../src/config/languages';
 import type { SocketConstructor } from '../../src/live/session';
-import { evaluate, type PlayResult } from '../../scripts/live/evaluate';
+import { evaluate, lastAnswerPerSession, latencyStats, type PlayResult } from '../../scripts/live/evaluate';
 import { runLive, silenceItem, type LiveRun, type RunLog, type StreamItem } from '../../scripts/live/harness';
 import { END_TAIL_MS, firstPass, GAP_MS, MAIN_RUN_MS, RECONNECT_CYCLES, repeats, SCHEDULE_VERSION } from '../../scripts/live/schedule';
 import { loadAudioManifest, makeResult, percentile, readFixture, wavSamples, type AtContext } from '../lib/at';
@@ -53,18 +53,50 @@ interface CachedRun {
   socket: string;
 }
 
-function filesUnder(dir: string): string[] {
-  return readdirSync(dir)
-    .flatMap((name) => {
-      const path = resolve(dir, name);
-      return statSync(path).isDirectory() ? filesUnder(path) : [path];
-    })
-    .sort();
+/**
+ * The code an AT-5 run executes: this file and every module it reaches through relative
+ * imports that lives in scripts/live/ or src/ (so src/live/ and what it imports from outside
+ * its directory: the contracts, the shared wording, the language config). The test harness
+ * libraries in tests/lib/ (cache, judge, environment) do not change what is streamed.
+ */
+export function runCode(entry = resolve(ROOT, 'tests', 'at', 'at5.ts')): string[] {
+  const keep = (file: string) =>
+    file === entry || file.startsWith(resolve(ROOT, 'scripts', 'live') + sep) || file.startsWith(resolve(ROOT, 'src') + sep);
+  const seen = new Set<string>();
+  const visit = (file: string) => {
+    if (seen.has(file) || !keep(file)) return;
+    seen.add(file);
+    const text = readFileSync(file, 'utf8');
+    for (const match of text.matchAll(/(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
+      const base = resolve(dirname(file), match[1]!);
+      const target = [base, `${base}.ts`, `${base}.tsx`, resolve(base, 'index.ts')].find((candidate) => {
+        try {
+          return statSync(candidate).isFile();
+        } catch {
+          return false;
+        }
+      });
+      if (target) visit(target);
+    }
+  };
+  visit(entry);
+  return [...seen].sort();
 }
 
-/** The cache key: what was streamed, to which model, through which code. */
+function filesUnder(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = resolve(dir, name);
+    return statSync(path).isDirectory() ? filesUnder(path) : [path];
+  });
+}
+
+/**
+ * The cache key: what was streamed, to which model, through which code: every file in
+ * src/live/ plus everything the run reaches (`runCode`), so a changed scenario, measurement or
+ * imported module never reuses an old run (audit L-08).
+ */
 function cacheKey(manifest: AudioManifest, model: string, apiVersion: string): string {
-  const code = [...filesUnder(resolve(ROOT, 'src', 'live')), ...['harness.ts', 'recording.ts', 'schedule.ts'].map((f) => resolve(ROOT, 'scripts', 'live', f))];
+  const code = [...new Set([...filesUnder(resolve(ROOT, 'src', 'live')), ...runCode()])].sort();
   return hashOf({
     version: SCHEDULE_VERSION,
     model,
@@ -339,25 +371,23 @@ async function judgeOutcome(ctx: AtContext, startedAt: number, manifest: AudioMa
     });
   }
 
-  // ---------- latency ----------
+  // ---------- latency: unanswered plays count as no output (audit L-06) ----------
   const latencies = plays
     .filter((p) => p.fixture.kind !== 'silence')
     .map((p) => ({ fixture: p.fixture.id, play: p.play.index, ms: p.firstOutputMs }));
-  const measured = latencies.map((l) => l.ms).filter((ms): ms is number => ms !== null);
-  const median = percentile(measured, 50);
-  const p90 = percentile(measured, 90);
+  const latency = latencyStats(plays);
 
-  // ---------- ten minutes, connected ----------
+  // ---------- ten minutes, connected: every session answered its last fixture (audit L-05) ----------
   const streamedMs = Math.max(0, ...main.plays.map((p) => p.endT));
-  const lastSpoken = [...plays].reverse().find((p) => p.fixture.kind !== 'silence');
-  const lastTranslated = Boolean(lastSpoken?.segments.every((s) => s.answered));
+  const lastPerSession = lastAnswerPerSession(plays);
+  const everySessionAnswered = lastPerSession.length > 0 && lastPerSession.every((l) => l.answered);
   const drops = main.traces.filter((t) => t.what === 'closed' && t.attempt === undefined);
-  const tenMinutesOk = !main.fatal && streamedMs >= MAIN_RUN_MS && main.endState === 'listening' && lastTranslated;
+  const tenMinutesOk = !main.fatal && streamedMs >= MAIN_RUN_MS && main.endState === 'listening' && everySessionAnswered;
   if (!tenMinutesOk) {
     failures.push({
       input: '10-minute run',
-      expected: `at least ${MAIN_RUN_MS / 60000} min streamed, both sessions open at the end, last fixture translated`,
-      actual: `${(streamedMs / 60000).toFixed(2)} min, end state ${main.endState}, last fixture ${lastSpoken?.fixture.id ?? '-'} translated ${lastTranslated}${main.fatal ? `, fatal ${describeError(main.fatal)}` : ''}`,
+      expected: `at least ${MAIN_RUN_MS / 60000} min streamed, both sessions open at the end, and each session answered the last fixture played in its direction`,
+      actual: `${(streamedMs / 60000).toFixed(2)} min, end state ${main.endState}; ${lastPerSession.map((l) => `${l.target}-target session ${l.answered ? 'answered' : 'did NOT answer'} ${l.fixture} (play ${l.play})`).join(', ') || 'no fixture'}${main.fatal ? `, fatal ${describeError(main.fatal)}` : ''}`,
       reason: 'connection',
     });
   }
@@ -424,7 +454,7 @@ async function judgeOutcome(ctx: AtContext, startedAt: number, manifest: AudioMa
   }
   const evidence = [
     ctx.writeEvidence('fixtures.json', plays.map(playView)),
-    ctx.writeEvidence('latency.json', { medianMs: median, p90Ms: p90, perFixture: latencies }),
+    ctx.writeEvidence('latency.json', { ...latency, noOutputCountsAsInfinite: true, perFixture: latencies }),
     ctx.writeEvidence('reconnect.json', {
       socket: outcome.reconnectSocket,
       bar: `${RECOVERY_BAR_MS} ms, applied to every attempt`,
@@ -456,12 +486,13 @@ async function judgeOutcome(ctx: AtContext, startedAt: number, manifest: AudioMa
   const translationOk = translationPct >= TRANSLATION_BAR;
   const ok = outcome.main !== null && sessionOk && dialoguesOk && silenceOk && translationOk && tenMinutesOk && everyRecovered;
   const fmt = (ms: number) => (Number.isFinite(ms) ? `${(ms / 1000).toFixed(2)} s` : 'n/a');
+  const fmtOut = (ms: number | null) => (ms === null ? 'no output' : fmt(ms));
   const summary = [
     `right session ${single.length - wrongSession.length}/${single.length}`,
     `translations ${passed}/${judged} (${translationPct}%, bar ${TRANSLATION_BAR}%)`,
     `dialogues ${dialogues.filter((d) => d.dialogue?.ok).length}/${dialogues.length}`,
     `silence ${silences.filter((s) => s.silence?.ok).length}/${silences.length}`,
-    `first output median ${fmt(median)}, p90 ${fmt(p90)}`,
+    `first output median ${fmtOut(latency.medianMs)}, p90 ${fmtOut(latency.p90Ms)} over all ${latency.plays} plays (${latency.unanswered} unanswered; answered only: median ${fmtOut(latency.answeredMedianMs)}, p90 ${fmtOut(latency.answeredP90Ms)})`,
     `${(streamedMs / 60000).toFixed(1)} min run ${tenMinutesOk ? 'ended connected' : 'did NOT end connected'}`,
     `forced close recovered in ${recoveries.map((ms) => (ms === null ? 'never' : fmt(ms))).join(', ')} (median ${fmt(recoveryMedian)}, worst ${fmt(recoveryWorst)}, bar 5 s each)`,
   ].join('; ');
@@ -482,11 +513,16 @@ async function judgeOutcome(ctx: AtContext, startedAt: number, manifest: AudioMa
       dialogues: dialogues.length,
       silenceOk: silences.filter((s) => s.silence?.ok).length,
       silences: silences.length,
-      firstOutputMedianMs: median,
-      firstOutputP90Ms: p90,
+      firstOutputMedianMs: latency.medianMs ?? 'no output',
+      firstOutputP90Ms: latency.p90Ms ?? 'no output',
+      unansweredPlays: latency.unanswered,
+      spokenPlays: latency.plays,
+      firstOutputMedianAnsweredMs: latency.answeredMedianMs ?? 'no output',
+      firstOutputP90AnsweredMs: latency.answeredP90Ms ?? 'no output',
       streamedMinutes: Math.round(streamedMs / 600) / 100,
-      endedConnected: main.endState === 'listening',
-      lastFixtureTranslated: lastTranslated,
+      endedConnected: tenMinutesOk,
+      endStateListening: main.endState === 'listening',
+      lastAnswerPerSession: lastPerSession.map((l) => `${l.target}:${l.fixture}#${l.play}:${l.answered ? 'answered' : 'unanswered'}`).join(', '),
       unexpectedDrops: drops.length,
       recoveryMedianMs: recoveryMedian,
       recoveryWorstMs: recoveryWorst,

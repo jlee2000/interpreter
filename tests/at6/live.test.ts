@@ -236,13 +236,19 @@ describe('AT-6 half-duplex, Live engine', () => {
     const s = scenario({ stall: [12_000, 14_500] });
     const t0 = await converse(s);
     const windows = playbackWindows(s.player, 0);
+    const stallFrom = t0 + 12_000;
     for (const socket of s.server.sockets.filter((x) => x.target)) {
       const frames = socket.frames.filter((f) => f.t >= t0);
-      const gaps = frames.slice(1).map((f, i) => f.t - frames[i]!.t);
-      expect(Math.max(...gaps)).toBeLessThanOrEqual(250);
+      const gaps = frames.slice(1).map((f, i) => ({ at: frames[i]!.t, gap: f.t - frames[i]!.t }));
+      // While the microphone delivers (playback included), a frame every 100 ms: no gap over 250 ms.
+      const outsideStall = gaps.filter(({ at }) => at < stallFrom - 100 || at > stallFrom + 700);
+      expect(Math.max(...outsideStall.map((g) => g.gap))).toBeLessThanOrEqual(250);
+      // When it stalls, silence starts within about 600 ms (not sooner, so jitter never puts
+      // silence inside a word: audit L-07) and then flows every 100 ms.
+      expect(Math.max(...gaps.map((g) => g.gap))).toBeLessThanOrEqual(600);
       const duringPlayback = frames.filter((f) => windows.some(([from, to]) => f.t > from && f.t < to));
       expect(duringPlayback.length).toBeGreaterThan(20);
-      const duringStall = frames.filter((f) => f.t > t0 + 12_300 && f.t < t0 + 14_400);
+      const duringStall = frames.filter((f) => f.t > t0 + 12_700 && f.t < t0 + 14_400);
       expect(duringStall.length).toBeGreaterThanOrEqual(15);
       expect(duringStall.every((f) => f.zero)).toBe(true);
     }

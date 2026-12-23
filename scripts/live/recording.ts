@@ -65,6 +65,36 @@ export function loadRecording(path: string): RecordingEntry[] {
   return entries.sort((a, b) => a.t - b.t);
 }
 
+/**
+ * What was played when, in ms from the recording's `t0` mark: from the `play-start` and
+ * `play-end` marks the harness writes, or, for older recordings, by counting frames against
+ * the schedule that was streamed (`items`: what was queued, in order, and its length in frames).
+ */
+export function playsFromRecording(
+  entries: RecordingEntry[],
+  items?: Array<{ id: string; frames: number }>,
+): Array<{ index: number; id: string; startT: number; endT: number }> {
+  const t0 = (entries.find((e) => e.kind === 'mark' && e.event === 't0') as { t: number } | undefined)?.t ?? 0;
+  const marked = entries.filter((e): e is Extract<RecordingEntry, { kind: 'mark' }> => e.kind === 'mark' && e.event === 'play-start');
+  if (marked.length > 0) {
+    return marked.map((start) => {
+      const end = entries.find((e) => e.kind === 'mark' && e.event === 'play-end' && e.index === start.index) as { endT?: number } | undefined;
+      return { index: Number(start.index), id: String(start.id), startT: Number(start.startT), endT: Number(end?.endT ?? start.startT) };
+    });
+  }
+  if (!items) return [];
+  const frames = entries.filter((e) => e.kind === 'frame' && e.t >= t0).map((e) => e.t - t0);
+  const out: Array<{ index: number; id: string; startT: number; endT: number }> = [];
+  let k = 0;
+  items.forEach((item, index) => {
+    const startT = frames[k];
+    const last = frames[k + item.frames - 1];
+    if (startT !== undefined && last !== undefined) out.push({ index, id: item.id, startT, endT: last + 100 });
+    k += item.frames;
+  });
+  return out;
+}
+
 /** Rebuild a sanitized audio part: the right length, with its recorded peak in it. */
 function replayAudio(inline: Record<string, unknown>): Int16Array | null {
   const bytes = Number(inline.bytes ?? 0);

@@ -25,6 +25,7 @@ import { judge } from '../../tests/lib/judge';
 import { createNodeGemini } from '../../tests/lib/nodeGemini';
 import { recordUsage } from '../../tests/lib/usage';
 import { evaluate } from './evaluate';
+import { CONTROLS, gapAfter, ORDER, TARGETS } from './instruction-schedule';
 import { runLive, silenceItem, type RunLog } from './harness';
 
 /** The instruction under test, built from the language configuration (no language named in code). */
@@ -37,11 +38,7 @@ function translationInstruction(home: LanguageConfig, other: LanguageConfig): st
   ].join(' ');
 }
 
-/** Fixtures that failed in AT-5 for model reasons, then three that passed, as controls. */
-const TARGETS = ['ja-question', 'ja-date-time', 'ja-casual', 'ja-plans', 'en-interjection'];
-const CONTROLS = ['ja-greeting', 'en-question', 'en-numbers-price'];
-const ORDER = ['ja-greeting', 'en-question', 'ja-question', 'en-interjection', 'ja-date-time', 'en-numbers-price', 'ja-casual', 'ja-plans'];
-const GAP_MS = 5000;
+
 
 const key = getApiKey();
 if (!key) {
@@ -77,7 +74,7 @@ async function stream(variant: 'with' | 'without'): Promise<RunLog> {
       for (const id of ORDER) {
         const f = fixture(id);
         void run.play({ id, samples: wavSamples(readFixture(`audio/${f.file}`)) });
-        await run.play(silenceItem(GAP_MS + (f.language === previous ? 1000 : 0)));
+        await run.play(silenceItem(gapAfter(f.language, previous)));
         previous = f.language;
         if (run.log.fatal) return;
       }

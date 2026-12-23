@@ -245,11 +245,15 @@ export async function runLive(options: LiveRunOptions, scenario: (run: LiveRun) 
       const next = queue.shift();
       const frame = next?.frame ?? silence;
       const t = rel();
-      if (next?.start) next.start.startT = t;
+      if (next?.start) {
+        next.start.startT = t;
+        record({ kind: 'mark', event: 'play-start', id: next.start.id, index: next.start.index, startT: t });
+      }
       coordinator.pushFrame(frame);
       record({ kind: 'frame', rms: Math.round(rmsOf(frame)) });
       if (next?.end) {
         next.end.play.endT = t + 100;
+        record({ kind: 'mark', event: 'play-end', id: next.end.play.id, index: next.end.play.index, endT: t + 100 });
         next.end.done();
       }
       n++;

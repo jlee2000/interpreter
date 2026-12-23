@@ -30,7 +30,8 @@
  *   row's first sentence (tried and measured: 5 segments worse, none better). An upper bound
  *   ends any row.
  * - Translated audio with no open row is the tail of the session's last row: a session's audio
- *   is one sequential stream that trails its text, measured by up to 13 s.
+ *   is one sequential stream that trails its text, measured by up to 13 s. Audio that belongs
+ *   to no visible row is dropped.
  */
 import type { ConversationRow, LanguageCode } from '../contracts';
 import { appendDelta, cleanTranscript, hasWords, primaryLanguage } from './text';
@@ -104,8 +105,6 @@ interface RowState {
   lastSourceAt: number;
   lastTranslationAt: number;
   lastTextAt: number;
-  /** End of the last translated audio tagged with this row. */
-  lastAudioAt: number;
   sealedAt: number | null;
   /** When the row stopped taking new speech (it still takes its translation tail). */
   speechClosedAt: number | null;
@@ -220,17 +219,17 @@ export class RowTracker {
    * Translated audio with speech in it arrived for this session. Returns the row it belongs
    * to, or null when it should be dropped.
    */
-  audio(target: LanguageCode, durationMs: number, now: number): { id: string; at: number } | null {
+  audio(target: LanguageCode, now: number): { id: string; at: number } | null {
     const slot = this.slot(target);
     if (!slot || now < slot.rejectingUntil) return null;
-    // The audio of a session is one sequential stream that trails its text: with no open row,
-    // speech audio is the tail of the last one.
-    let row = slot.current;
+    // The audio of a session is one sequential stream that trails its text: with no visible open
+    // row, speech audio is the tail of the last one. Audio that belongs to no visible row is not
+    // played: the user would hear something the screen never shows.
+    let row = slot.current?.emitted ? slot.current : null;
     if (!row && slot.last?.closedAt != null && now - slot.last.closedAt <= this.timings.lateAudioMs) {
       row = slot.last;
     }
-    row ??= this.open(slot, now);
-    row.lastAudioAt = now + durationMs;
+    if (!row) return null;
     return { id: row.id, at: row.at };
   }
 
@@ -256,8 +255,7 @@ export class RowTracker {
       // the end of a sentence: wait longer for its tail.
       const unfinished = row.lastSourceAt > row.lastTranslationAt || !SENTENCE_END.test(row.rawTranslation.trimEnd());
       const quiet = unfinished ? this.timings.awaitTranslationMs : this.timings.quietMs;
-      // An audio-only row (no text yet) lives as long as its audio keeps coming.
-      let lastActivity = row.emitted ? row.lastTextAt : Math.max(row.lastTextAt, row.lastAudioAt);
+      let lastActivity = row.lastTextAt;
       if (
         local &&
         row.emitted &&
@@ -349,7 +347,6 @@ export class RowTracker {
       lastSourceAt: 0,
       lastTranslationAt: 0,
       lastTextAt: now,
-      lastAudioAt: 0,
       sealedAt: null,
       speechClosedAt: null,
       emitted: false,

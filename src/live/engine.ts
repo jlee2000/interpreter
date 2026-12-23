@@ -19,7 +19,13 @@ import type {
 } from '../contracts';
 import { ActivityMeter } from './activity';
 import { every, systemClock, type Clock } from './clock';
-import { Coordinator, type CoordinatorEvent, type CoordinatorTimings, type CoordinatorTrace } from './coordinator';
+import {
+  Coordinator,
+  type CoordinatorEvent,
+  type CoordinatorTimings,
+  type CoordinatorTrace,
+  type NetworkStatus,
+} from './coordinator';
 import { MIC_ERROR_TEXT } from '../core/messages';
 import { MESSAGES, micEngineError } from './errors';
 import { FRAME_MS, FRAME_SAMPLES, zeroFrame } from './pcm';
@@ -37,8 +43,14 @@ export interface LiveEngineInternals {
   playbackQuietMs?: number;
   /** Held translations play after this long even without a pause. */
   playbackMaxHoldMs?: number;
-  /** With no microphone frame for this long, zero frames keep the sessions fed. */
+  /**
+   * With no microphone frame for this long, zero frames keep the sessions fed (every 100 ms,
+   * until real frames resume). Long enough that ordinary delivery jitter never puts silence
+   * inside a word; short enough that the end of an utterance still gets translated (notes E5).
+   */
   stallMs?: number;
+  /** The device's network signal; `null` for none. Defaults to `navigator.onLine` and the `online` event where they exist. */
+  network?: NetworkStatus | null;
   /**
    * With no microphone frame for this long the microphone is taken to be dead (screen locked,
    * app in the background, audio context suspended): the run ends with a `mic` error.
@@ -54,7 +66,7 @@ type Phase = 'new' | 'starting' | 'running' | 'stopping' | 'stopped';
 
 export function createLiveEngineWith(deps: EngineDeps, internals: LiveEngineInternals = {}): ConversationEngine {
   const clock = internals.clock ?? systemClock;
-  const stallMs = internals.stallMs ?? 200;
+  const stallMs = internals.stallMs ?? 500;
   const micDeadMs = internals.micDeadMs ?? 5000;
   const micStartTimeoutMs = internals.micStartTimeoutMs ?? 30000;
   const scrub = (text: string) => scrubSecret(text, deps.apiKey);
@@ -72,6 +84,7 @@ export function createLiveEngineWith(deps: EngineDeps, internals: LiveEngineInte
   let stopKeepalive: (() => void) | null = null;
   let unsubscribeCoordinator: (() => void) | null = null;
   let lastSentAt = 0;
+  let micTimer: unknown = null;
   /** Last real microphone frame, or when the microphone started; null until then. */
   let lastMicFrameAt: number | null = null;
   let stalled = false;
@@ -142,6 +155,8 @@ export function createLiveEngineWith(deps: EngineDeps, internals: LiveEngineInte
   /** Release everything, synchronously. Rows still open are finalized (their events go out). */
   const teardown = () => {
     phase = 'stopping';
+    if (micTimer !== null) clock.clearTimeout(micTimer);
+    micTimer = null;
     for (const unsubscribe of unsubscribers.splice(0)) {
       try {
         unsubscribe();
@@ -271,6 +286,7 @@ export function createLiveEngineWith(deps: EngineDeps, internals: LiveEngineInte
       return;
     }
 
+    const network = internals.network === undefined ? browserNetwork() : internals.network;
     coordinator = new Coordinator({
       mode: options.mode,
       direction,
@@ -279,6 +295,7 @@ export function createLiveEngineWith(deps: EngineDeps, internals: LiveEngineInte
       connect: createSession,
       clock,
       ...(internals.timings ? { timings: internals.timings } : {}),
+      ...(network ? { network } : {}),
     });
     unsubscribeCoordinator = coordinator.onEvent(onCoordinatorEvent);
     const ready = coordinator.start();
@@ -286,7 +303,6 @@ export function createLiveEngineWith(deps: EngineDeps, internals: LiveEngineInte
     stopKeepalive = every(clock, 50, keepalive);
 
     // Nothing waits for ever: a microphone that never answers ends the run too.
-    let micTimer: unknown = null;
     const micDeadline = new Promise<never>((_, reject) => {
       micTimer = clock.setTimeout(
         () => reject(new Error(`The microphone did not start within ${micStartTimeoutMs} ms`)),
@@ -300,7 +316,8 @@ export function createLiveEngineWith(deps: EngineDeps, internals: LiveEngineInte
       fail(micEngineError(error, scrub));
       return;
     } finally {
-      clock.clearTimeout(micTimer);
+      if (micTimer !== null) clock.clearTimeout(micTimer);
+      micTimer = null;
     }
     if (phase !== 'starting') return;
     lastMicFrameAt ??= clock.now();
@@ -346,6 +363,20 @@ export function createLiveEngineWith(deps: EngineDeps, internals: LiveEngineInte
       if (phase === 'stopped') return () => undefined;
       listeners.add(listener);
       return () => listeners.delete(listener);
+    },
+  };
+}
+
+/** The browser's network signal, where it exists (not in Node). */
+function browserNetwork(): NetworkStatus | undefined {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined' || typeof navigator.onLine !== 'boolean') {
+    return undefined;
+  }
+  return {
+    isOnline: () => navigator.onLine !== false,
+    onOnline(listener) {
+      window.addEventListener('online', listener);
+      return () => window.removeEventListener('online', listener);
     },
   };
 }

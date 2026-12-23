@@ -13,7 +13,7 @@ import { classifyClose, MESSAGES } from './errors';
 import { zeroFrame } from './pcm';
 import { RowTracker, type RowTimings } from './rows';
 import type { LiveSession, LiveSessionEvent } from './session';
-import { durationMs, PhraseTrimmer } from './trim';
+import { PhraseTrimmer } from './trim';
 import { primaryLanguage } from './text';
 
 export type SessionFactory = (target: LanguageCode) => LiveSession;
@@ -23,10 +23,16 @@ export interface CoordinatorTimings {
   raceAfterMs: number;
   /** An attempt that has not completed setup by then has failed. */
   attemptTimeoutMs: number;
-  /** Wait before connection round n+1 after n failed rounds (index n). The first round never waits. */
+  /**
+   * Wait before connection round n+1 after n failed rounds (index n). The first round never
+   * waits. With the network up but unusable (every socket failing at once), the three rounds
+   * span about 7 s; with sockets that hang until their deadline, about 30 s.
+   */
   backoffMs: number[];
-  /** This many failed rounds in a row end the run with `live-unavailable`. */
+  /** This many failed rounds in a row (while the device reports itself online) end the run with `live-unavailable`. */
   maxFailures: number;
+  /** While the device reports itself offline no attempts are spent; after this long offline the run ends. */
+  offlineGiveUpMs: number;
   /** A session that stays up this long resets the failure count. */
   healthyAfterMs: number;
   /** After a goAway swap, the old session gets silence this long so its last translation finishes. */
@@ -45,8 +51,9 @@ export interface CoordinatorTimings {
 export const DEFAULT_COORDINATOR_TIMINGS: CoordinatorTimings = {
   raceAfterMs: 1000,
   attemptTimeoutMs: 7000,
-  backoffMs: [0, 300, 1000],
+  backoffMs: [0, 2000, 5000],
   maxFailures: 3,
+  offlineGiveUpMs: 30000,
   healthyAfterMs: 10000,
   drainMs: 4000,
   stallMs: 30000,
@@ -59,7 +66,19 @@ export type CoordinatorState = 'connecting' | 'listening' | 'reconnecting' | 'st
 /** Lifecycle facts for logs and the acceptance test. Never holds the key. */
 export interface CoordinatorTrace {
   target: LanguageCode;
-  what: 'attempt' | 'race' | 'ready' | 'closed' | 'goAway' | 'stalled' | 'retry-wait' | 'gave-up' | 'drained' | 'killed';
+  what:
+    | 'attempt'
+    | 'race'
+    | 'ready'
+    | 'closed'
+    | 'goAway'
+    | 'stalled'
+    | 'retry-wait'
+    | 'offline'
+    | 'online'
+    | 'gave-up'
+    | 'drained'
+    | 'killed';
   attempt?: number;
   ms?: number;
   code?: number;
@@ -76,6 +95,14 @@ export type CoordinatorEvent =
   | { type: 'notice'; message: string }
   | { type: 'trace'; trace: CoordinatorTrace };
 
+/** Whether the device says it has a network (`navigator.onLine` and the `online` event in a browser). */
+export interface NetworkStatus {
+  /** False only while the device reports itself offline. */
+  isOnline(): boolean;
+  /** Called when the device reports itself online again. */
+  onOnline(listener: () => void): Unsubscribe;
+}
+
 export interface CoordinatorOptions {
   mode: ConversationMode;
   direction: Direction;
@@ -84,6 +111,8 @@ export interface CoordinatorOptions {
   connect: SessionFactory;
   clock?: Clock;
   timings?: Partial<CoordinatorTimings>;
+  /** Absent where the platform has no such signal (Node): then the device counts as online. */
+  network?: NetworkStatus;
 }
 
 interface Attempt {
@@ -109,7 +138,9 @@ interface Slot {
   failures: number;
   lastFailure: string;
   attemptCount: number;
-  draining: Array<{ session: LiveSession; unsubscribe: Unsubscribe; timer: unknown }>;
+  /** A replaced session draining on silence; it keeps its own trimmer so the two audio streams never mix. */
+  draining: Array<{ session: LiveSession; unsubscribe: Unsubscribe; timer: unknown; trimmer: PhraseTrimmer }>;
+  /** Trims the active session's audio. */
   trimmer: PhraseTrimmer;
   /** The slot lost its session unexpectedly and has not recovered yet. */
   lost: boolean;
@@ -119,6 +150,9 @@ export class Coordinator {
   private readonly clock: Clock;
   private readonly timings: CoordinatorTimings;
   private readonly connect: SessionFactory;
+  private readonly network: NetworkStatus | undefined;
+  /** Slots waiting for the device to come back online, since when, and the give-up timer. */
+  private offline: { since: number; timer: unknown; unsubscribe: Unsubscribe; slots: Set<Slot> } | null = null;
   private readonly mode: ConversationMode;
   private readonly home: LanguageCode;
   private readonly partner: LanguageCode;
@@ -140,6 +174,7 @@ export class Coordinator {
     this.clock = options.clock ?? systemClock;
     this.timings = { ...DEFAULT_COORDINATOR_TIMINGS, ...options.timings };
     this.connect = options.connect;
+    this.network = options.network;
     this.mode = options.mode;
     this.home = options.home;
     this.partner = options.partner;
@@ -201,6 +236,7 @@ export class Coordinator {
         const now = this.clock.now();
         this.rows.tick(now, this.localSpeech);
         this.watchForStalls(now);
+        if (this.offline && this.network?.isOnline()) this.networkBack(); // in case the event was missed
       });
       for (const slot of this.slots) this.beginRound(slot);
     }
@@ -289,11 +325,57 @@ export class Coordinator {
 
   // ---------- connections ----------
 
+  private isOffline(): boolean {
+    return this.network !== undefined && !this.network.isOnline();
+  }
+
+  /**
+   * The device says it is offline: spend no attempts, show `reconnecting`, and try again when
+   * it is back online. A phone changing networks drops for a few seconds all the time.
+   */
+  private waitForNetwork(slot: Slot): void {
+    if (this.finished || !this.network) return;
+    if (!this.offline) {
+      const since = this.clock.now();
+      this.offline = {
+        since,
+        slots: new Set(),
+        unsubscribe: this.network.onOnline(() => this.networkBack()),
+        timer: this.clock.setTimeout(() => {
+          this.fail({
+            kind: 'live-unavailable',
+            message: MESSAGES.offline,
+            detail: `The device reported itself offline for ${this.timings.offlineGiveUpMs} ms`,
+          });
+        }, this.timings.offlineGiveUpMs),
+      };
+    }
+    if (!this.offline.slots.has(slot)) this.trace({ target: slot.target, what: 'offline' });
+    this.offline.slots.add(slot);
+    this.updateState();
+  }
+
+  private networkBack(): void {
+    const offline = this.offline;
+    if (!offline || this.finished) return;
+    this.offline = null;
+    this.clock.clearTimeout(offline.timer);
+    offline.unsubscribe();
+    for (const slot of offline.slots) {
+      this.trace({ target: slot.target, what: 'online', ms: this.clock.now() - offline.since });
+      this.beginRound(slot);
+    }
+  }
+
   private beginRound(slot: Slot): void {
     if (this.finished || slot.round) return;
     if (slot.retryTimer !== null) {
       this.clock.clearTimeout(slot.retryTimer);
       slot.retryTimer = null;
+    }
+    if (this.isOffline()) {
+      this.waitForNetwork(slot);
+      return;
     }
     slot.round = { attempts: [], raceTimer: null };
     const round = slot.round;
@@ -376,6 +458,11 @@ export class Coordinator {
   private roundFailed(slot: Slot): void {
     if (slot.round?.raceTimer != null) this.clock.clearTimeout(slot.round.raceTimer);
     slot.round = null;
+    // A failure while the device says it is offline tells us nothing about the service.
+    if (this.isOffline()) {
+      this.waitForNetwork(slot);
+      return;
+    }
     slot.failures += 1;
     if (slot.failures >= this.timings.maxFailures) {
       this.trace({ target: slot.target, what: 'gave-up', reason: slot.lastFailure });
@@ -421,15 +508,18 @@ export class Coordinator {
     const session = attempt.session;
     slot.activeUnsubscribe = session.onEvent((event) => this.onSessionEvent(slot, session, event));
     if (old && oldUnsubscribe) {
-      // goAway swap: the old session gets silence for a while so its last translation finishes.
+      // goAway or stall swap: the old session gets silence for a while so its last translation
+      // finishes. It keeps its trimmer; the new session starts with a fresh one.
       const entry = {
         session: old,
         unsubscribe: oldUnsubscribe,
         timer: null as unknown,
+        trimmer: slot.trimmer,
       };
       entry.timer = this.clock.setTimeout(() => this.retire(slot, entry), this.timings.drainMs);
       slot.draining.push(entry);
     }
+    slot.trimmer = new PhraseTrimmer();
     if (slot.healthyTimer !== null) this.clock.clearTimeout(slot.healthyTimer);
     slot.healthyTimer = this.clock.setTimeout(() => {
       slot.healthyTimer = null;
@@ -461,10 +551,11 @@ export class Coordinator {
       case 'progress':
         break;
       case 'audio': {
-        const chunks = slot.trimmer.push(event.samples);
+        const trimmer = session === slot.active ? slot.trimmer : slot.draining.find((d) => d.session === session)?.trimmer;
+        if (!trimmer) break;
+        const chunks = trimmer.push(event.samples);
         if (chunks.length === 0) break;
-        const total = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
-        const row = this.rows.audio(slot.target, durationMs(total), now);
+        const row = this.rows.audio(slot.target, now);
         if (!row) break;
         for (const samples of chunks) {
           this.emit({ type: 'audio', rowId: row.id, rowAt: row.at, target: slot.target, samples });
@@ -506,8 +597,8 @@ export class Coordinator {
     }
     slot.lastFailure = `session closed with code ${event.code}${event.reason ? `: ${event.reason}` : ''}`;
     // A session that dies soon after setup counts as a failed attempt, so a server that
-    // accepts and drops at once cannot keep the app reconnecting for ever.
-    if (slot.healthyTimer !== null) {
+    // accepts and drops at once cannot keep the app reconnecting for ever (not while offline).
+    if (slot.healthyTimer !== null && !this.isOffline()) {
       slot.failures += 1;
       if (slot.failures >= this.timings.maxFailures) {
         this.trace({ target: slot.target, what: 'gave-up', reason: slot.lastFailure });
@@ -565,6 +656,11 @@ export class Coordinator {
     this.finished = true;
     this.stopTick?.();
     this.stopTick = null;
+    if (this.offline) {
+      this.clock.clearTimeout(this.offline.timer);
+      this.offline.unsubscribe();
+      this.offline = null;
+    }
     for (const slot of this.slots) {
       for (const timer of [slot.retryTimer, slot.healthyTimer, slot.round?.raceTimer]) {
         if (timer != null) this.clock.clearTimeout(timer);

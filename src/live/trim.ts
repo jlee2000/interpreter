@@ -48,5 +48,3 @@ export class PhraseTrimmer {
     this.pendingMs = 0;
   }
 }
-
-export const durationMs = (samples: number, sampleRate = OUTPUT_SAMPLE_RATE): number => (samples / sampleRate) * 1000;

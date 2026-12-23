@@ -126,14 +126,14 @@ describe('row rules', () => {
     rows.tick(20_000); // final
     const id = latest()[0]?.id;
     expect(latest()[0]?.final).toBe(true);
-    expect(rows.audio('en', 250, 33_000)?.id).toBe(id); // 13 s after the row closed, as measured
+    expect(rows.audio('en', 33_000)?.id).toBe(id); // 13 s after the row closed, as measured
   });
 
   it('ignores own-language transcripts and text without words, and never emits rows for silence', () => {
     const { rows, events } = tracker();
     rows.input('en', ' Hello there.', 'en', 1000); // the other session translates this
     rows.input('ja', '。', 'en', 1100);
-    rows.audio('ja', 250, 1200); // audio alone does not make a row appear
+    expect(rows.audio('ja', 1200)).toBeNull(); // audio that belongs to no visible row is not played
     rows.tick(20000);
     expect(events).toEqual([]);
   });
