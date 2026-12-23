@@ -111,3 +111,15 @@ Choices made during the unattended run, each with what, why and the alternative.
 - **Why:** on this Mac, Chromium's audio capture never delivers a stream to the page: `getUserMedia({ audio })` stays pending with or without a WAV file, with every combination of audio-processing constraints, in headless shell and full Chromium, inside and outside the sandbox. Video capture and audio output work. A macOS microphone permission prompt for the test browser may be the cause and may still be on screen. The in-page fake delivers the same audio to the same code: everything after `getUserMedia` is the app's real pipeline.
 - **What this does not test:** the browser's own `getUserMedia` constraints (echo cancellation, noise suppression) and its permission flow. Those are covered by unit tests with fake `mediaDevices` and remain on the phone checklist.
 - **Alternative:** `E2E_MIC=chromium` runs the suite on Chromium's file-fed capture. It fails within 10 seconds on this machine with a clear message.
+
+## D-019: the Live engine talks to the API over a plain WebSocket, not the SDK
+
+- **What:** `src/live/session.ts` is a hand-written client on the standard WebSocket API. The SDK is used for every non-streaming call.
+- **Why:** the Live protocol is small (one setup message, audio frames, a few message kinds); the same code runs in browsers and in Node 22, so AT-5 tests the code path the phone uses; close codes and reasons reach the coordinator directly, and the bad-key, unavailable and retry decisions depend on them. The SDK's Live path had not been run in a browser and failed with its default API version in preflight (D-004).
+- **Alternative:** `ai.live.connect` with `v1beta`. It works in Node. Rejected for Live because it was unverified in Safari and puts a layer between the close codes and the coordinator. The work order allows a raw WebSocket where the SDK does not work.
+
+## D-020: how the Live engine draws rows and survives bad sessions
+
+- **What:** a row closes after 1.5 s without new text (3.5 s if its translation looks unfinished) or when the other session opens one, and still accepts a late translation tail for 10 s. A session that goes quiet for 30 s with its socket open is replaced. Reconnection starts at once, races a second attempt after 1 s, allows 7 s per attempt, and gives up after three rounds.
+- **Why:** the model sends no end-of-turn signal, lets translated audio trail its text by up to 13 s, sometimes falls tens of seconds behind, and in one 10-minute run stopped translating for over two minutes without closing. Each number is the smallest that kept the recorded runs correct when replayed offline.
+- **Alternative:** wait for the audio before closing a row. Rejected: it merged the next utterance into the row.

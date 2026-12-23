@@ -121,6 +121,27 @@ Live engine:     frames → coordinator → one or two Live sessions (each has o
                  → transcripts stream into a row → 24 kHz audio → PcmPlayer (gate closed while it plays, plus the tail)
 ```
 
+### The Live engine (`src/live/`, built)
+
+| File | Role |
+|---|---|
+| `session.ts`, `protocol.ts` | One Live translation session over a plain WebSocket (D-019): the setup message, audio frames out, typed events in (opened, input transcript, output transcript, audio, goAway, closed). The same code runs in the browser and in Node 22, which is how AT-5 exercises it. The key exists only in the socket URL and is scrubbed from every event and error. |
+| `coordinator.ts`, `rows.ts` | Runs one session (Listen) or two (two-way: one per target language) on the same audio, builds rows, forwards translated audio, and handles reconnection. No DOM. |
+| `engine.ts`, `playback.ts` | `createLiveEngine`: the `ConversationEngine` over the coordinator and the injected audio parts. |
+| `activity.ts`, `trim.ts`, `text.ts`, `pcm.ts`, `clock.ts`, `errors.ts` | A speech-activity meter, silence trimming, removal of the spaces the model puts between CJK words, base64 and PCM helpers, an injectable clock, close-code mapping. |
+
+What the Live model does, and how the code answers it (measured, see `docs/gemini-notes.md`):
+
+- **A session never stops sending audio.** It streams silence when it has nothing to say. Translated audio is recognised by its energy, never by its arrival.
+- **A session never signals the end of a turn.** The coordinator opens a row at the first text and closes it after 1.5 s without new text (3.5 s if the translation looks unfinished), or when the other session opens a row. A closed row still accepts the tail of its translation for 10 s.
+- **Both sessions transcribe everything.** In the session targeting X, transcripts in any other language are the source of that session's row; transcripts in X are ignored, because the other session translates them.
+- **If the client stops sending frames, the sentence in progress is never finished.** The engine therefore never stops sending: real frames, or zero-filled frames while the half-duplex gate is closed or the microphone stalls (D-006).
+- **Translation is simultaneous.** In two-way mode the captions stream at once, but the translated audio is held until the speaker has paused for 600 ms (15 s at most), then played with the gate closed (D-007). In Listen mode it plays at once and nothing is gated (D-008).
+- **Sessions can fail quietly.** A socket that closes unexpectedly is reconnected at once, with a second attempt raced after 1 s and 7 s allowed per attempt; three failed rounds end the run with `live-unavailable`, which the controller turns into the fallback to Standard. A session that sends no transcripts and no bookkeeping messages for 30 s while its socket stays open is replaced the same way as one that announced `goAway`. A bad key (close 1007) ends the run as `bad-key` with no retry.
+- **A dead microphone ends the run.** No frames for 5 s, or a microphone error, gives an `error` event of kind `mic`.
+
+`scripts/live/replay.ts` feeds a recorded run (server messages with timestamps, audio replaced by its length and level) back through the coordinator offline, so row-building can be changed without streaming again.
+
 ### The Standard engine (`src/engines/standard/engine.ts`, built)
 
 - Every dependency is injected, so the same engine runs in Node: AT-4 pushes the audio fixtures through it with a fake microphone and the real Gemini service.
