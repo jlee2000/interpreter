@@ -143,13 +143,8 @@ export default defineConfig({
         // library changes, so a deploy of app code leaves them in the phone's cache.
         codeSplitting: {
           groups: [
-            {
-              name(moduleId: string) {
-                if (/node_modules[\\/]@google[\\/]genai[\\/]/.test(moduleId)) return 'gemini-sdk';
-                if (/node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(moduleId)) return 'react';
-                return null;
-              },
-            },
+            { name: 'gemini-sdk', test: /node_modules[\\/]@google[\\/]genai[\\/]/ },
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
           ],
         },
       },

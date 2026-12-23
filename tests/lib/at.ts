@@ -162,9 +162,12 @@ export function bestSimilarity(actual: string, expected: string, variants: strin
   return Math.max(...[expected, ...variants].map((candidate) => similarity(actual, candidate)));
 }
 
-/** Character accuracy for OCR-style checks: whitespace-insensitive, punctuation kept. */
+/**
+ * Character accuracy for OCR-style checks. Strict: only whitespace is ignored. Punctuation,
+ * full-width versus half-width forms and emoji all count as characters that must match.
+ */
 export function characterAccuracy(actual: string, expected: string): number {
-  const squash = (text: string) => text.normalize('NFKC').replace(/\s+/g, '');
+  const squash = (text: string) => text.replace(/\s+/g, '');
   const x = squash(actual);
   const y = squash(expected);
   const longest = Math.max(Array.from(x).length, Array.from(y).length);

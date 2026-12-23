@@ -19,11 +19,12 @@ export const GEMINI_ERROR_TEXT: Record<GeminiErrorKind, string> = {
 
 export const MIC_ERROR_TEXT: Record<MicErrorKind, string> = {
   'permission-denied':
-    'Microphone access was refused. Allow the microphone for this site (on iPhone: Settings, Apps, Safari, Microphone, or the "aA" menu in the address bar), then tap Start again.',
+    'Microphone access was refused. Allow the microphone for this site in the browser settings (on iPhone: Settings, Apps, Safari, Microphone), then tap Start again.',
   'no-device': 'No microphone was found on this device.',
   'insecure-context': 'The microphone only works on a secure (https) page.',
   unsupported: 'This browser cannot capture audio the way this app needs. Use a current version of Safari or Chrome.',
-  interrupted: 'The microphone was taken by something else, such as a call. Tap Start to continue.',
+  interrupted: 'The microphone stopped, because of a call, another app or the screen locking. Tap Start to continue.',
+  'app-updated': 'The app was updated while this page was open. Reload the page, then tap Start.',
   unknown: 'The microphone could not be started. Tap Start to try again.',
 };
 

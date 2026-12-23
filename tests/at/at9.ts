@@ -21,8 +21,8 @@ const TITLE = 'Build hygiene';
 const KEY_SHAPE = /AIza[0-9A-Za-z_-]{35}/g;
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
 const ALLOWED_EMAIL_DOMAINS = ['users.noreply.github.com', 'example.com', 'example.org', 'example.net'];
-/** Things that look like an email address but are package specifiers or asset names. */
-const NOT_AN_EMAIL = /@\d|\.(png|jpg|jpeg|svg|webp|js|ts|css)$/i;
+/** Things that look like an email address but are package specifiers (`name@1.2.3`) or asset names. */
+const NOT_AN_EMAIL = /@\d+\.\d+(\.\d+)?([-+][\w.]+)?$|\.(png|jpg|jpeg|svg|webp|js|ts|css)$/i;
 const BINARY_EXTENSIONS = /\.(png|jpg|jpeg|webp|gif|ico|wav|aiff|mp3|woff2?|ttf|otf|wasm|zip|gz|pdf)$/i;
 /** Lockfiles are full of scoped package names and hashes; they are scanned for the key only. */
 const KEY_ONLY_FILES = /(^|\/)package-lock\.json$/;
@@ -177,7 +177,23 @@ export async function run(ctx: AtContext): Promise<AtResult> {
       if (counts) metrics.unitTestsPassed = Number(counts[2]);
     }
     if (step.name === 'build' && result.code === 0) {
-      const warnings = result.output.split('\n').filter((line) => /\bwarn(ing)?s?\b|\(!\)/i.test(line));
+      // A clean build prints only these kinds of line. Anything else (a warning, a notice,
+      // a deprecation) counts against "build is clean", whatever word it uses.
+      const expected = [
+        /^$/,
+        /^> /, // npm's echo of the script
+        /^vite v[\d.]+ building /,
+        /^transforming\.\.\.$/,
+        /^✓ \d+ modules transformed\.$/,
+        /^rendering chunks\.\.\.$/,
+        /^computing gzip size\.\.\.$/,
+        /^dist\/\S+\s+[\d.,]+ kB( │ gzip:\s+[\d.,]+ kB)?$/,
+        /^✓ built in [\d.]+ ?(ms|s)$/,
+      ];
+      const warnings = result.output
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => !expected.some((pattern) => pattern.test(line)));
       metrics.buildWarnings = warnings.length;
       if (warnings.length > 0) {
         failures.push({ input: 'build', expected: 'no warnings', actual: `${warnings.length} warning line(s)`, reason: warnings.slice(0, 10).join('\n') });

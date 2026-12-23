@@ -24,7 +24,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
+      # Nothing is deployed unless the code typechecks, lints, builds and passes its unit tests.
+      # Tests that call the Gemini API or need a browser run locally through `npm run verify`.
+      - run: npm run typecheck
+      - run: npm run lint
       - run: npm run build
+      - run: npx vitest run
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

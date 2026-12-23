@@ -98,7 +98,8 @@ export type MicErrorKind =
   | 'no-device'
   | 'insecure-context' // not HTTPS
   | 'unsupported' // no getUserMedia or no AudioWorklet
-  | 'interrupted' // the system took the microphone away (call, another app, route change)
+  | 'interrupted' // the system took the microphone away (call, another app, route change, screen lock)
+  | 'app-updated' // the capture code could not be loaded because a newer build replaced this one
   | 'unknown';
 
 export class MicError extends Error {

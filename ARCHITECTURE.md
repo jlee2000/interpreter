@@ -56,6 +56,7 @@ A static single-page app: Vite, React and TypeScript, no backend. The browser ta
 - **In the app:** the user pastes the key in Settings. It is stored in `localStorage` in that browser only, shown masked, and sent only to `generativelanguage.googleapis.com` (as an SDK header for normal calls, and as the `key` query parameter of the Live WebSocket URL, which is how the API authenticates a browser socket).
 - **In tests:** `GEMINI_API_KEY` is read from the git-ignored `.env` by Node scripts using dotenv. It has no `VITE_` prefix, so Vite never bundles it. The end-to-end test puts it into the test browser's `localStorage`; traces, videos and screenshots are disabled for that project so no artefact can hold it.
 - **Trade-off, accepted on purpose:** Google recommends ephemeral tokens minted by a server for client apps. This app has no server and exactly one user, so the long-lived key sits on the device. Anyone with access to the unlocked phone's browser storage could read it. The mitigation is on the Google side: restrict the key to the Generative Language API and set a budget.
+- **One unavoidable exposure:** the Live WebSocket URL carries the key as its `key` query parameter, because that is how the API authenticates a browser socket. If the browser itself logs a failed connection, that console line contains the URL. The app never logs it, and scrubs it from every error it surfaces.
 - **Never:** printed, logged, committed, or sent to any other host. `no-console` lint rules allow only `console.warn` and `console.error`, and error details are scrubbed before display.
 
 ## The Gemini layer (`src/gemini/`)
@@ -194,7 +195,7 @@ The shapes of all manifests are in `tests/lib/types.ts`.
 ## Build, deploy and tests
 
 - `npm run build` typechecks and builds to `dist/` with base path `/interpreter/` (`vite.config.ts`).
-- `.github/workflows/deploy.yml` builds on every push to `main` and deploys `dist/` to GitHub Pages.
+- `.github/workflows/deploy.yml` runs on every push to `main`: typecheck, lint, build, unit tests, then deploy `dist/` to GitHub Pages. A failing step stops the deploy, so the site keeps serving the last build that passed. Tests that need the Gemini API or a browser are not run there; they run locally through `npm run verify`.
 - `npm run verify` (`scripts/verify.ts`) runs AT-1 to AT-9 one after another and writes `verification/results.json`, `verification/results.md` and `verification/usage.json`. `npm run verify -- --only AT-4,AT-6` reruns some and merges them in. `npm run verify:deployed` runs AT-10 against the live site. `npm run verify -- --heldout` runs three extra checks that are not in the work order: AT-1H and AT-3H, the AT-1 and AT-3 checks on fixtures the prompts were never developed against (D-017), and AT-J, which gives the judge 78 answers whose correctness is known in advance and requires it to fail the wrong ones.
 - Each acceptance test is a module `tests/at/atN.ts` exporting `run(ctx)`. `tests/lib/at.ts` gives it the app's own `GeminiService` on a cached transport, a judge, and an evidence writer.
 - Real API responses are cached under `tests/.cache/` (git-ignored), keyed by a hash of the request, so reruns cost nothing. `VERIFY_FRESH=1` ignores the cache. `tests/.cache/usage.jsonl` logs every real call for the usage report.
