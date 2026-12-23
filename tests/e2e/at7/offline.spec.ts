@@ -40,7 +40,7 @@ test('AT-7.9 A clear offline state: banner, offline errors instead of spinners, 
   const error = screen(page, 'conversation').getByTestId(TID.convError);
   await expect(error, 'Start shows an error').toBeVisible();
   await expect(error, 'the error is a Gemini error (EngineErrorKind)').toHaveAttribute('data-kind', 'gemini');
-  await expect(error).toContainText(GEMINI_ERROR_TEXT.offline);
+  await expect(error, 'the specific kind is offline').toHaveAttribute('data-gemini-error', 'offline');
   await expect(startButton(page), 'the control stays idle').toHaveAttribute('aria-pressed', 'false');
   await expect(statusText(page)).toHaveText(STATUS_TEXT.idle);
   expect((await probeState(page)).captures, 'the microphone was not opened').toHaveLength(0);

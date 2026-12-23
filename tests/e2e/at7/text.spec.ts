@@ -70,7 +70,24 @@ test('AT-7.5 Read from a screenshot: the messages come back in order, on the rig
   log(`AT-7.5: ${messages.length} bubbles from ${shot.file}`);
 });
 
-test('AT-7.6 Reply with copy: a Japanese reply in the chosen register, an independent English back-translation, and Copy', async ({
+/**
+ * A sentence that ends in a です/ます form, optionally followed by a sentence-final particle.
+ * Checked on sentence endings only, after trailing punctuation, symbols and emoji are removed.
+ */
+const POLITE_ENDING = /(です|でした|でしょう|ます|ました|ません|ませんか|ましょう|ございます)(よね|よ|ね|か|かね|わ|な)?$/u;
+const TRAILING = /[\p{P}\p{S}\p{Z}\p{M}\p{Extended_Pictographic}\sー]+$/u; // ー: a drawn-out ending, ですー
+
+function politeEndings(text: string): string[] {
+  return text
+    .split(/[。．.！!？?\n]+/u)
+    .map((sentence) => sentence.replace(TRAILING, '').trim())
+    .filter((sentence) => POLITE_ENDING.test(sentence));
+}
+
+// Register quality is graded properly, by a judge with a rubric, in AT-3. AT-7.6 makes one exact
+// check that the chosen register reached the reply: Casual means no sentence ends in です/ます.
+// The back-translation's independence (it sees only the Japanese) is also checked in AT-3.
+test('AT-7.6 Reply with copy: a casual Japanese reply with no です/ます endings, an English back-translation, and Copy', async ({
   launch,
 }) => {
   const { page } = await launch();
@@ -91,6 +108,7 @@ test('AT-7.6 Reply with copy: a Japanese reply in the chosen register, an indepe
   const replyText = screen.getByTestId(TID.replyText);
   const reply = (await replyText.textContent()) ?? '';
   expect(looksJapanese(reply), `the reply is in Japanese script (${describeScript(reply)}): "${reply}"`).toBe(true);
+  expect(politeEndings(reply), `the casual reply ends no sentence in a です/ます form: "${reply}"`).toEqual([]);
 
   const back = screen.getByTestId(TID.replyBackTranslation);
   try {

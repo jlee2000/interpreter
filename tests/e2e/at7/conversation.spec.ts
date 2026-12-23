@@ -29,6 +29,12 @@ import { describeScript, looksJapanese, mostlyEnglish } from '../lib/text';
 /**
  * AT-7 flows 1, 2, 3 and 10, and a conversation kept in History.
  *
+ * The bars here are deliberately loose: a row's original needs a similarity of only 0.6 to the
+ * fixture text (AT-4 asks 0.85), and up to two rows per utterance are accepted. Accuracy is
+ * measured by AT-4 (Standard engine) and AT-5 (Live engine); AT-7 proves the wiring end to end:
+ * the microphone reaches the engine, rows appear in the right direction, the right engine runs,
+ * and the controls behave.
+ *
  * Each test builds its own microphone file: leading silence long enough for the engine to be
  * listening (lib/audio.ts), the fixture speech, gaps, trailing silence. Waits are on rows and
  * status; the only fixed waits let audio play out. Rows are compared loosely with the fixture
