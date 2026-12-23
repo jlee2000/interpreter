@@ -1,2 +1,2 @@
 /** Standard engine: VAD utterances, one multimodal call each, browser speech output. */
-export { createStandardEngine, type StandardEngineOptions } from './engine';
+export { createStandardEngine, TIMEOUT_NOTICE, UTTERANCE_TIMEOUT_MS, type StandardEngineOptions } from './engine';

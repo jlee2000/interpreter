@@ -140,7 +140,9 @@ export async function driveFixture(
       apiKey: '',
       models,
     },
-    engineOptions,
+    // The test transport backs off for up to 90 s on HTTP 429; the app's 20 s deadline per
+    // utterance (unit-tested) must not turn that into a skipped segment here.
+    { utteranceTimeoutMs: FIXTURE_TIMEOUT_MS, ...engineOptions },
   );
   let status = 'idle';
   let ended = false;

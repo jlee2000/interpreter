@@ -167,6 +167,7 @@ export function hostFor(context: FakeContext | null): AudioContextHost & { creat
 
 export class FakeTrack extends FakeEventTarget {
   stopped = false;
+  muted = false;
   readonly kind = 'audio';
   stop() {
     this.stopped = true;
@@ -174,6 +175,20 @@ export class FakeTrack extends FakeEventTarget {
   /** The system ended the track. */
   end() {
     this.dispatch('ended');
+  }
+  /** The system muted or unmuted the track (a call, Siri, the screen locking). */
+  setMuted(muted: boolean) {
+    this.muted = muted;
+    this.dispatch(muted ? 'mute' : 'unmute');
+  }
+}
+
+/** The part of `document` the microphone and the wake lock watch. */
+export class FakeDocument extends FakeEventTarget {
+  visibilityState: 'visible' | 'hidden' = 'visible';
+  setVisible(visible: boolean) {
+    this.visibilityState = visible ? 'visible' : 'hidden';
+    this.dispatch('visibilitychange');
   }
 }
 

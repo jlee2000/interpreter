@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConversationEngine, ConversationRow, EngineEvent, GeminiErrorKind, UtteranceTranslation } from '../../../src/contracts';
 import { GeminiError, MicError } from '../../../src/contracts';
-import { createStandardEngine } from '../../../src/engines/standard';
+import { createStandardEngine, TIMEOUT_NOTICE, UTTERANCE_TIMEOUT_MS } from '../../../src/engines/standard';
 import { MIC_ERROR_TEXT, GEMINI_ERROR_TEXT } from '../../../src/core/messages';
 import { pcmOfWav, concatPcm, framesOf, silence, speechLike } from '../audio/helpers/signals';
 import { deferred, harness, HOME, PARTNER, startOptions, type Harness } from './fakes';
@@ -508,5 +508,147 @@ describe('half-duplex wiring', () => {
     h.gate.setPlaying('speech', true);
     engine.endTurn();
     expect(h.gemini.calls).toHaveLength(0);
+  });
+});
+
+describe('A-06: no voice for the language about to be spoken', () => {
+  const NO_JAPANESE = `No ${PARTNER.name} voice is installed on this device, so translations are shown but not spoken.`;
+
+  it('says so once per run and language, only when a translation is ready to be spoken', async () => {
+    h.speech.voices = new Set(['en-US']);
+    h.speech.audible = false;
+    const answers = [
+      { isSpeech: true, detectedLanguage: 'en', transcript: 'Hello', translation: 'こんにちは' },
+      { isSpeech: true, detectedLanguage: 'en', transcript: 'Thanks', translation: 'ありがとう' },
+      { isSpeech: true, detectedLanguage: 'ja', transcript: 'はい', translation: 'Yes' },
+    ];
+    h.gemini.respond = (_c, i) => answers[i] ?? answers[0]!;
+    build();
+    await engine.start(startOptions());
+    // Voices load asynchronously: nothing is said before there is something to speak.
+    expect(notices()).toEqual([]);
+    say(1, 1);
+    await settle();
+    say(1, 2);
+    await settle();
+    say(1, 3);
+    await settle();
+    expect(rows()).toHaveLength(3);
+    expect(notices()).toEqual([NO_JAPANESE]);
+  });
+
+  it('says nothing when the voice has loaded by the time the first translation is spoken', async () => {
+    h.speech.voices = new Set();
+    h.speech.audible = false;
+    build();
+    await engine.start(startOptions());
+    h.speech.voices = new Set(['en-US', 'ja-JP']); // voiceschanged arrived
+    say();
+    await settle();
+    expect(rows()).toHaveLength(1);
+    expect(notices()).toEqual([]);
+  });
+
+  it('says nothing when speech output is off', async () => {
+    h.speech.voices = new Set();
+    build();
+    await engine.start(startOptions({ speechOutput: false }));
+    say();
+    await settle();
+    expect(notices()).toEqual([]);
+  });
+
+  it('tells Listen mode about the home language voice, and tells a new run again', async () => {
+    h.speech.voices = new Set(['ja-JP']);
+    h.speech.audible = false;
+    h.gemini.respond = () => ({ isSpeech: true, detectedLanguage: 'ja', transcript: 'まもなく', translation: 'Arriving shortly' });
+    build();
+    await engine.start(startOptions({ mode: 'listen' }));
+    say(1, 1);
+    await settle();
+    const noEnglish = `No ${HOME.name} voice is installed on this device, so translations are shown but not spoken.`;
+    expect(notices()).toEqual([noEnglish]);
+    await engine.stop();
+    await engine.start(startOptions({ mode: 'listen' }));
+    say(1, 2);
+    await settle();
+    expect(notices()).toEqual([noEnglish, noEnglish]);
+  });
+});
+
+describe('A-02: a stalled request', () => {
+  it('is skipped after 20 s with a notice, its call aborted, and the next utterance goes ahead', async () => {
+    let calls = 0;
+    h.gemini.respond = () => {
+      calls++;
+      if (calls === 1) return new Promise<UtteranceTranslation>(() => undefined); // never answers
+      return { isSpeech: true, detectedLanguage: 'en', transcript: 'Second', translation: '二番目' };
+    };
+    h.speech.audible = false;
+    build();
+    await engine.start(startOptions());
+    say(1, 1);
+    say(1, 2); // queued behind the stalled one
+    expect(h.gemini.calls).toHaveLength(1);
+    const signal = h.gemini.calls[0]?.options.signal;
+    await vi.advanceTimersByTimeAsync(UTTERANCE_TIMEOUT_MS - 1);
+    expect(notices()).toEqual([]);
+    expect(statuses().at(-1)).toBe('translating');
+    await vi.advanceTimersByTimeAsync(1);
+    expect(notices()).toEqual([TIMEOUT_NOTICE]);
+    expect(signal?.aborted).toBe(true);
+    expect(errors()).toEqual([]);
+    expect(h.gemini.calls).toHaveLength(2);
+    await settle();
+    expect(rows().map((r) => r.original)).toEqual(['Second']);
+    expect(statuses().at(-1)).toBe('listening');
+  });
+
+  it('an answer just inside the deadline still gives a row', async () => {
+    const answer = deferred<UtteranceTranslation>();
+    h.gemini.respond = () => answer.promise;
+    h.speech.audible = false;
+    build();
+    await engine.start(startOptions());
+    say();
+    await vi.advanceTimersByTimeAsync(UTTERANCE_TIMEOUT_MS - 100);
+    answer.resolve({ isSpeech: true, detectedLanguage: 'en', transcript: 'Slow', translation: '遅い' });
+    await settle();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(rows()).toHaveLength(1);
+    expect(notices()).toEqual([]);
+  });
+
+  it('a late answer after the deadline changes nothing', async () => {
+    const answer = deferred<UtteranceTranslation>();
+    h.gemini.respond = () => answer.promise;
+    build();
+    await engine.start(startOptions());
+    say();
+    await vi.advanceTimersByTimeAsync(UTTERANCE_TIMEOUT_MS);
+    answer.resolve({ isSpeech: true, detectedLanguage: 'en', transcript: 'Too late', translation: '遅すぎ' });
+    await settle();
+    expect(rows()).toHaveLength(0);
+    expect(notices()).toEqual([TIMEOUT_NOTICE]);
+  });
+
+  it('takes its deadline from the options', async () => {
+    h.gemini.respond = () => new Promise<UtteranceTranslation>(() => undefined);
+    build({ utteranceTimeoutMs: 5000 });
+    await engine.start(startOptions());
+    say();
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(notices()).toEqual([TIMEOUT_NOTICE]);
+  });
+
+  it('stop during a stalled request ends at once, with no notice', async () => {
+    h.gemini.respond = () => new Promise<UtteranceTranslation>(() => undefined);
+    build();
+    await engine.start(startOptions());
+    say();
+    await engine.stop();
+    await vi.advanceTimersByTimeAsync(UTTERANCE_TIMEOUT_MS * 2);
+    expect(notices()).toEqual([]);
+    expect(statuses().at(-1)).toBe('stopped');
   });
 });

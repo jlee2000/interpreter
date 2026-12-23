@@ -32,6 +32,10 @@ import { GEMINI_ERROR_TEXT, MIC_ERROR_TEXT } from '../../core/messages';
  * speech to the gate (D-008): Listen only ever produces partner-to-home rows and speaks the
  * home language, so its own speech cannot loop, and gating would cut holes in the captions.
  *
+ * Each utterance has its own 20 s deadline: a request that stalls is skipped with a notice and
+ * the next utterance goes ahead. When a translation is about to be spoken and the device has no
+ * voice for its language, one notice per run and language says so.
+ *
  * Runs: `start()` begins a run and `stop()` ends it; an `error` event also ends it. A run
  * that has ended emits nothing more. `stop()` and the error path release the shared
  * microphone and flush the shared player synchronously, so the next engine, started in the
@@ -47,9 +51,16 @@ export interface StandardEngineOptions {
   now?: () => number;
   /** Row ids. Default random. */
   newId?: () => string;
+  /**
+   * The longest one utterance may stay with the model before it is skipped (A-02).
+   * Default 20000 ms: a warm call takes 1 to 2 s, a cold one up to about 10 s.
+   */
+  utteranceTimeoutMs?: number;
 }
 
 const UTTERANCE_RATE = 16000;
+export const UTTERANCE_TIMEOUT_MS = 20_000;
+export const TIMEOUT_NOTICE = 'That one took too long and was skipped.';
 
 /** One call failed; the engine keeps listening. */
 const TRANSIENT: ReadonlySet<GeminiErrorKind> = new Set(['network', 'rate-limit', 'bad-response', 'blocked', 'unknown']);
@@ -83,6 +94,8 @@ interface Run {
   /** Listen: speech is chained so captions never wait for it. */
   speechChain: Promise<void>;
   discarding: boolean;
+  /** Languages already told "no voice" in this run (A-06). */
+  noVoiceNoticed: Set<string>;
   started: Promise<void>;
 }
 
@@ -107,6 +120,7 @@ export function createStandardEngine(deps: EngineDeps, engineOptions: StandardEn
   const makeVad = engineOptions.createVad ?? createVadSegmenter;
   const now = engineOptions.now ?? (() => Date.now());
   const newId = engineOptions.newId ?? defaultId;
+  const utteranceTimeoutMs = engineOptions.utteranceTimeoutMs ?? UTTERANCE_TIMEOUT_MS;
   let run: Run | null = null;
 
   const emit = (r: Run, event: EngineEvent) => {
@@ -213,31 +227,77 @@ export function createStandardEngine(deps: EngineDeps, engineOptions: StandardEn
 
   const speakFor = (r: Run, row: ConversationRow): Promise<void> => {
     const target = primaryTag(row.targetLanguage) === primaryTag(r.options.home.code) ? r.options.home : r.options.partner;
+    // A-06: asked only now, when a translation is ready to be spoken, because voices load
+    // asynchronously. Once per run and language.
+    if (!deps.speech.hasVoice(target.speechLocale) && !r.noVoiceNoticed.has(target.code)) {
+      r.noVoiceNoticed.add(target.code);
+      emit(r, {
+        type: 'notice',
+        message: `No ${target.name} voice is installed on this device, so translations are shown but not spoken.`,
+      });
+    }
     return deps.speech.speak(row.translation, target.speechLocale).catch(() => undefined);
   };
+
+  type Outcome =
+    | { kind: 'result'; result: UtteranceTranslation }
+    | { kind: 'error'; error: unknown }
+    | { kind: 'timeout' }
+    | { kind: 'aborted' };
+
+  /**
+   * One call with its own deadline (A-02). The deadline does not depend on the service
+   * honouring the abort signal: a request that never answers is skipped all the same.
+   */
+  const ask = (wav: Uint8Array, item: Pending, r: Run, controller: AbortController): Promise<Outcome> =>
+    new Promise<Outcome>((resolve) => {
+      let settled = false;
+      const done = (outcome: Outcome) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        controller.signal.removeEventListener('abort', onAbort);
+        resolve(outcome);
+      };
+      const onAbort = () => done({ kind: 'aborted' });
+      const timer = setTimeout(() => {
+        done({ kind: 'timeout' });
+        controller.abort();
+      }, utteranceTimeoutMs);
+      controller.signal.addEventListener('abort', onAbort);
+      let call: Promise<UtteranceTranslation>;
+      try {
+        call = deps.gemini.translateUtterance(wav, {
+          partner: r.options.partner,
+          direction: item.direction,
+          withReading: false,
+          signal: controller.signal,
+        });
+      } catch (error) {
+        call = Promise.reject(error);
+      }
+      call.then(
+        (result) => done({ kind: 'result', result }),
+        (error: unknown) => done({ kind: 'error', error }),
+      );
+    });
 
   const handle = async (r: Run, item: Pending): Promise<void> => {
     const controller = new AbortController();
     r.inFlight = controller;
     refreshStatus(r);
-    let result: UtteranceTranslation;
-    try {
-      const wav = encodeWav(item.pcm, UTTERANCE_RATE);
-      result = await deps.gemini.translateUtterance(wav, {
-        partner: r.options.partner,
-        direction: item.direction,
-        withReading: false,
-        signal: controller.signal,
-      });
-    } catch (error) {
-      if (r.inFlight === controller) r.inFlight = null;
-      if (!r.active) return;
-      callFailed(r, error);
+    const outcome = await ask(encodeWav(item.pcm, UTTERANCE_RATE), item, r, controller);
+    if (r.inFlight === controller) r.inFlight = null;
+    if (!r.active || outcome.kind === 'aborted') return;
+    if (outcome.kind === 'timeout') {
+      emit(r, { type: 'notice', message: TIMEOUT_NOTICE });
       return;
     }
-    if (r.inFlight === controller) r.inFlight = null;
-    if (!r.active) return;
-    const row = toRow(r, result, item);
+    if (outcome.kind === 'error') {
+      callFailed(r, outcome.error);
+      return;
+    }
+    const row = toRow(r, outcome.result, item);
     if (!row) return;
     emit(r, { type: 'row', row });
     if (!r.speechOutput || !row.translation) return;
@@ -303,6 +363,7 @@ export function createStandardEngine(deps: EngineDeps, engineOptions: StandardEn
         speakingOwn: false,
         speechChain: Promise.resolve(),
         discarding: false,
+        noVoiceNoticed: new Set(),
         started: Promise.resolve(),
       };
       run = r;

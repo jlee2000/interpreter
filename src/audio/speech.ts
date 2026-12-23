@@ -15,7 +15,9 @@ import { createEmitter } from './emitter';
  *   utterance. Every `speak()` has three guards: a start timeout, a poll that notices the
  *   engine went quiet without an `end`, and a watchdog scaled to the text length. Whatever
  *   happens, the promise resolves and `speaking` goes back to false: the half-duplex gate
- *   depends on it. A queue found busy with something that is not ours is cancelled first,
+ *   depends on it. `speaking` goes false only after a real `end`/`error` event or after
+ *   cancelling the engine, never on a guess alone, so the gate cannot open while the app is
+ *   still audible. A queue found busy with something that is not ours is cancelled first,
  *   and the new utterance starts a moment after the cancel.
  * - Utterance objects are kept referenced until they finish, so their events are not lost
  *   to garbage collection.
@@ -159,7 +161,13 @@ export function createSpeechOutputImpl(options: SpeechOutputOptions = {}): Speec
     }
   };
 
-  const finish = (job: Job, cancelEngine: boolean) => {
+  /**
+   * End a job. `how` is `'ended'` only for a real `end` or `error` event from the engine;
+   * every other path (guards, failures, cancel) is `'cancel'` and cancels the engine before
+   * `speaking` goes false, so the gate never opens while the app may still be talking.
+   */
+  const finish = (job: Job, how: 'ended' | 'cancel') => {
+    const cancelEngine = how === 'cancel';
     if (job.done) return;
     job.done = true;
     for (const timer of job.timers) clearTimeout(timer);
@@ -199,7 +207,7 @@ export function createSpeechOutputImpl(options: SpeechOutputOptions = {}): Speec
       utterance.pitch = 1;
       utterance.volume = 1;
     } catch {
-      finish(job, false);
+      finish(job, 'cancel');
       return;
     }
     job.utterance = utterance;
@@ -207,27 +215,29 @@ export function createSpeechOutputImpl(options: SpeechOutputOptions = {}): Speec
     utterance.onstart = () => {
       job.started = true;
     };
-    utterance.onend = () => finish(job, false);
-    utterance.onerror = () => finish(job, false);
+    utterance.onend = () => finish(job, 'ended');
+    utterance.onerror = () => finish(job, 'ended');
     try {
       if (synth.paused) synth.resume();
       synth.speak(utterance);
     } catch {
-      finish(job, false);
+      finish(job, 'cancel');
       return;
     }
     const limit = guards.baseMs + guards.perCharMs * characters(text);
-    job.timers.push(setTimeout(() => finish(job, true), limit));
+    job.timers.push(setTimeout(() => finish(job, 'cancel'), limit));
     job.timers.push(
       setTimeout(() => {
-        if (!job.started && !busy()) finish(job, true);
+        if (!job.started && !busy()) finish(job, 'cancel');
       }, guards.startTimeoutMs),
     );
     let quiet = 0;
     job.poll = setInterval(() => {
       if (job.started && !busy()) {
         quiet++;
-        if (quiet >= guards.quietPolls) finish(job, false);
+        // The engine says it is quiet but sent no `end`. Its flag may be wrong while sound
+        // still plays (A-03), so cancel it before reporting the end: the sound and `speaking` agree.
+        if (quiet >= guards.quietPolls) finish(job, 'cancel');
       } else {
         quiet = 0;
       }
@@ -276,10 +286,10 @@ export function createSpeechOutputImpl(options: SpeechOutputOptions = {}): Speec
         }
         let mustWait = false;
         if (current) {
-          // Replace what is playing without a false blip in `speaking`.
+          // Replace what is playing without a false blip in `speaking` (it stays true).
           const previous = current;
           current = null;
-          finish(previous, false);
+          finish(previous, 'cancel');
           safeCancel();
           mustWait = true;
         } else if (busy() && primer === null) {
@@ -295,7 +305,7 @@ export function createSpeechOutputImpl(options: SpeechOutputOptions = {}): Speec
       });
     },
     cancel() {
-      if (current) finish(current, true);
+      if (current) finish(current, 'cancel');
       else if (busy() && primer === null) safeCancel();
     },
     get speaking() {

@@ -1,15 +1,19 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MicError } from '../../../src/contracts';
-import { createMicSource, FRAME_SAMPLES, MIC_CONSTRAINTS, pcm16ToFloat, toMicError } from '../../../src/audio';
+import { createMicSource, FRAME_SAMPLES, MIC_CONSTRAINTS, pcm16ToFloat, toMicError, workletLoadError } from '../../../src/audio';
 import { db, sine, toneAmplitude } from './helpers/signals';
-import { domError, FakeContext, FakeMediaDevices, FakeWorkletNode, hostFor } from './fakes';
+import { domError, FakeContext, FakeDocument, FakeMediaDevices, FakeWorkletNode, hostFor } from './fakes';
 
-function setup(options: { context?: FakeContext | null; secure?: boolean; worklet?: boolean; media?: FakeMediaDevices | null } = {}) {
+function setup(
+  options: { context?: FakeContext | null; secure?: boolean; worklet?: boolean; media?: FakeMediaDevices | null; doc?: FakeDocument } = {},
+) {
   const context = options.context === undefined ? new FakeContext(48000, 'suspended') : options.context;
   const host = hostFor(context);
   const media = options.media === undefined ? new FakeMediaDevices() : options.media;
+  const doc = options.doc ?? new FakeDocument();
   const nodes: FakeWorkletNode[] = [];
   const mic = createMicSource({
+    document: doc,
     host,
     mediaDevices: media as unknown as MediaDevices | null,
     isSecureContext: () => options.secure ?? true,
@@ -27,13 +31,21 @@ function setup(options: { context?: FakeContext | null; secure?: boolean; workle
   const errors: MicError[] = [];
   mic.onFrame((frame) => frames.push(frame));
   mic.onError((error) => errors.push(error));
-  return { context, host, media, mic, nodes, frames, errors };
+  return { context, host, media, mic, nodes, frames, errors, doc };
 }
 
 /** Feed `seconds` of a tone through the worklet port in 1024-sample batches. */
 function feedTone(node: FakeWorkletNode | undefined, rate: number, seconds: number, frequency = 1000) {
   const tone = sine(frequency, seconds, rate, 0.5);
   for (let i = 0; i < tone.length; i += 1024) node?.port.deliver(tone.slice(i, i + 1024));
+}
+
+/** Let `ms` of fake time pass while the worklet keeps sending (one 1024-sample batch per 20 ms). */
+async function flowing(node: FakeWorkletNode | undefined, ms: number) {
+  for (let t = 0; t < ms; t += 20) {
+    node?.port.deliver(new Float32Array(1024));
+    await vi.advanceTimersByTimeAsync(20);
+  }
 }
 
 afterEach(() => {
@@ -140,12 +152,46 @@ describe('microphone errors', () => {
     expect(toMicError(already)).toBe(already);
   });
 
-  it('reports a worklet that cannot load as unsupported and releases the microphone', async () => {
+  it('A-12: a worklet that cannot be fetched (a newer build replaced it) is app-updated, and the microphone is released', async () => {
     const context = new FakeContext();
-    if (context.audioWorklet) context.audioWorklet.addModule = () => Promise.reject(domError('AbortError'));
+    if (context.audioWorklet) {
+      context.audioWorklet.addModule = () => Promise.reject(domError('AbortError', "Unable to load a worklet's module."));
+    }
     const { media, mic } = setup({ context });
-    await expect(mic.start()).rejects.toMatchObject({ kind: 'unsupported' });
+    await expect(mic.start()).rejects.toMatchObject({ kind: 'app-updated' });
     expect(media?.streams[0]?.tracks[0]?.stopped).toBe(true);
+    expect(mic.running).toBe(false);
+  });
+
+  it('A-12: a later start loads the worklet again (the failed load is not cached)', async () => {
+    const context = new FakeContext();
+    let fail = true;
+    const addModule = context.audioWorklet?.addModule;
+    if (context.audioWorklet) {
+      context.audioWorklet.addModule = (url: string) => (fail ? Promise.reject(domError('TypeError', 'Load failed')) : (addModule?.(url) ?? Promise.resolve()));
+    }
+    const { mic } = setup({ context });
+    await expect(mic.start()).rejects.toMatchObject({ kind: 'app-updated' });
+    fail = false;
+    await mic.start();
+    expect(mic.running).toBe(true);
+  });
+
+  it.each([
+    [domError('AbortError', "Unable to load a worklet's module."), 'app-updated'],
+    [domError('TypeError', 'Load failed'), 'app-updated'],
+    [domError('NetworkError', 'A network error occurred.'), 'app-updated'],
+    [domError('Error', 'Failed to fetch module (404)'), 'app-updated'],
+    [domError('SyntaxError', 'Unexpected token'), 'unsupported'],
+    [domError('InvalidStateError', 'The context is closed'), 'unknown'],
+  ] as const)('A-12: classifies a worklet load failure %#', (error, kind) => {
+    expect(workletLoadError(error).kind).toBe(kind);
+  });
+
+  it('A-12: keeps unsupported for a browser whose AudioWorklet has no addModule', async () => {
+    const context = new FakeContext();
+    (context as unknown as { audioWorklet: object }).audioWorklet = {};
+    await expect(setup({ context }).mic.start()).rejects.toMatchObject({ kind: 'unsupported' });
   });
 
   it('survives the permission prompt again on a later start: a refusal, then a grant', async () => {
@@ -220,14 +266,180 @@ describe('microphone stop and interruptions', () => {
   it('a context that comes straight back from interrupted is not an error', async () => {
     vi.useFakeTimers();
     const context = new FakeContext();
-    const { mic, errors } = setup({ context });
+    const { mic, errors, nodes } = setup({ context });
     await mic.start();
     context.resumeTo = 'interrupted';
     context.setState('interrupted');
     context.setState('running');
-    await vi.advanceTimersByTimeAsync(5000);
+    await flowing(nodes[0], 5000);
     expect(errors).toHaveLength(0);
     expect(mic.running).toBe(true);
+  });
+
+  it('A-04: a context left suspended while running gets one resume, then reports interrupted after the grace', async () => {
+    vi.useFakeTimers();
+    const context = new FakeContext();
+    const { mic, errors } = setup({ context });
+    await mic.start();
+    const resumes = context.resumeCalls;
+    context.resumeTo = 'suspended';
+    context.setState('suspended');
+    expect(context.resumeCalls).toBe(resumes + 1);
+    await vi.advanceTimersByTimeAsync(999);
+    expect(errors).toHaveLength(0);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(errors.map((e) => e.kind)).toEqual(['interrupted']);
+    expect(mic.running).toBe(false);
+    // One attempt only: the failing resume was not hammered.
+    expect(context.resumeCalls).toBe(resumes + 1);
+  });
+
+  it('A-04: a context that resumes on the first attempt is not an error', async () => {
+    vi.useFakeTimers();
+    const context = new FakeContext();
+    const { mic, errors, nodes } = setup({ context });
+    await mic.start();
+    context.resumeTo = 'running';
+    context.setState('suspended'); // the resume brings it straight back
+    expect(context.state).toBe('running');
+    await flowing(nodes[0], 4000);
+    expect(errors).toHaveLength(0);
+    expect(mic.running).toBe(true);
+  });
+
+  it('A-04: a track that stays muted for more than 3 s reports interrupted; a short mute does not', async () => {
+    vi.useFakeTimers();
+    const { mic, errors, nodes, media } = setup({ context: new FakeContext() });
+    await mic.start();
+    const track = media?.streams[0]?.tracks[0];
+    track?.setMuted(true);
+    await flowing(nodes[0], 2000);
+    track?.setMuted(false);
+    await flowing(nodes[0], 3000);
+    expect(errors).toHaveLength(0);
+    track?.setMuted(true);
+    await flowing(nodes[0], 2980);
+    expect(errors).toHaveLength(0);
+    await flowing(nodes[0], 40);
+    expect(errors.map((e) => e.kind)).toEqual(['interrupted']);
+    expect(errors[0]?.message).toContain('muted');
+    expect(track?.stopped).toBe(true);
+  });
+
+  it('A-04: no frame from the worklet for 3 s while running and visible reports interrupted', async () => {
+    vi.useFakeTimers();
+    const { mic, errors, nodes } = setup({ context: new FakeContext() });
+    await mic.start();
+    await flowing(nodes[0], 2000);
+    expect(errors).toHaveLength(0);
+    // The worklet goes quiet.
+    await vi.advanceTimersByTimeAsync(2900);
+    expect(errors).toHaveLength(0);
+    await vi.advanceTimersByTimeAsync(600);
+    expect(errors.map((e) => e.kind)).toEqual(['interrupted']);
+    expect(mic.running).toBe(false);
+  });
+
+  it('A-04: decides nothing while the page is hidden, and tries to resume when it is visible again', async () => {
+    vi.useFakeTimers();
+    const context = new FakeContext();
+    const doc = new FakeDocument();
+    const { mic, errors, nodes } = setup({ context, doc });
+    await mic.start();
+    // Screen locked: hidden, context suspended, no frames, for a minute.
+    doc.setVisible(false);
+    context.resumeTo = 'suspended';
+    context.setState('suspended');
+    const resumesWhileHidden = context.resumeCalls;
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(errors).toHaveLength(0);
+    expect(mic.running).toBe(true);
+    // Unlocked: one resume attempt, and it works.
+    context.resumeTo = 'running';
+    doc.setVisible(true);
+    expect(context.resumeCalls).toBe(resumesWhileHidden + 1);
+    expect(context.state).toBe('running');
+    await flowing(nodes[0], 4000);
+    expect(errors).toHaveLength(0);
+    expect(mic.running).toBe(true);
+  });
+
+  it('A-04: back on screen with a context that will not resume, reports interrupted after the grace', async () => {
+    vi.useFakeTimers();
+    const context = new FakeContext();
+    const doc = new FakeDocument();
+    const { mic, errors } = setup({ context, doc });
+    await mic.start();
+    doc.setVisible(false);
+    context.resumeTo = 'suspended';
+    context.setState('suspended');
+    await vi.advanceTimersByTimeAsync(30_000);
+    doc.setVisible(true);
+    await vi.advanceTimersByTimeAsync(999);
+    expect(errors).toHaveLength(0);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(errors.map((e) => e.kind)).toEqual(['interrupted']);
+  });
+
+  it('A-04: a frame stall while hidden is forgiven: after becoming visible capture gets a fresh 3 s', async () => {
+    vi.useFakeTimers();
+    const doc = new FakeDocument();
+    const { mic, errors, nodes } = setup({ context: new FakeContext(), doc });
+    await mic.start();
+    doc.setVisible(false);
+    await vi.advanceTimersByTimeAsync(20_000);
+    doc.setVisible(true);
+    await vi.advanceTimersByTimeAsync(2500);
+    expect(errors).toHaveLength(0);
+    await flowing(nodes[0], 3000);
+    expect(errors).toHaveLength(0);
+    expect(mic.running).toBe(true);
+  });
+
+  it('A-04: start gives up with unknown when the context does not resume within 5 s, releasing the microphone', async () => {
+    vi.useFakeTimers();
+    const context = new FakeContext(48000, 'suspended');
+    context.resume = () => {
+      context.resumeCalls++;
+      return new Promise<void>(() => undefined); // iOS leaves it pending
+    };
+    const { mic, media } = setup({ context });
+    const started = mic.start().catch((e: unknown) => e);
+    await vi.advanceTimersByTimeAsync(4999);
+    expect(mic.running).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    const error = await started;
+    expect(error).toBeInstanceOf(MicError);
+    expect((error as MicError).kind).toBe('unknown');
+    expect(media?.streams[0]?.tracks[0]?.stopped).toBe(true);
+    // A later start (the next tap) can try again.
+    context.resume = () => {
+      context.setState('running');
+      return Promise.resolve();
+    };
+    await mic.start();
+    expect(mic.running).toBe(true);
+  });
+
+  it('A-04: start gives up when the worklet never loads', async () => {
+    vi.useFakeTimers();
+    const context = new FakeContext();
+    if (context.audioWorklet) context.audioWorklet.addModule = () => new Promise<void>(() => undefined);
+    const { mic } = setup({ context });
+    const started = mic.start().catch((e: unknown) => e);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(((await started) as MicError).kind).toBe('unknown');
+  });
+
+  it('A-04: a context that resolved its resume but is still suspended at start is caught by the first check', async () => {
+    vi.useFakeTimers();
+    const context = new FakeContext(48000, 'suspended');
+    context.resumeTo = 'suspended'; // resume() resolves, the state does not change
+    const { mic, errors } = setup({ context });
+    await mic.start();
+    expect(mic.running).toBe(true);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(errors.map((e) => e.kind)).toEqual(['interrupted']);
   });
 
   it('removes its listeners on stop', async () => {

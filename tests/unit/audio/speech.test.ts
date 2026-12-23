@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createSpeechOutput, pickVoice, SPEECH_GUARDS } from '../../../src/audio';
+import { createHalfDuplexGate, createSpeechOutput, pickVoice, SPEECH_GUARDS } from '../../../src/audio';
 import { FakeSynth, FakeUtterance, voice } from './fakes';
 
 function setup(voices = [voice('en-US', 'Samantha', { isDefault: true }), voice('ja-JP', 'Kyoko')]) {
@@ -127,6 +127,49 @@ describe('speech output', () => {
     await vi.advanceTimersByTimeAsync(SPEECH_GUARDS.pollMs * SPEECH_GUARDS.quietPolls + 1);
     expect(done()).toBe(true);
     expect(speech.speaking).toBe(false);
+    // The guard guessed, so it cancelled the engine before reporting the end (A-03).
+    expect(synth.cancels).toBe(1);
+  });
+
+  it('A-03: an engine whose speaking flag lies cannot leave the gate open while sound plays', async () => {
+    // The audit's repro: `speaking` and `pending` read false during a 5 s utterance.
+    let audibleUntil = 0;
+    let cancels = 0;
+    const lying = {
+      speaking: false,
+      pending: false,
+      paused: false,
+      getVoices: () => [voice('en-US', 'Samantha', { isDefault: true })],
+      addEventListener: () => undefined,
+      speak(u: FakeUtterance) {
+        audibleUntil = Date.now() + 5000;
+        setTimeout(() => u.onstart?.(), 50);
+        setTimeout(() => {
+          if (audibleUntil > 0) u.onend?.();
+        }, 5000);
+      },
+      cancel() {
+        cancels++;
+        audibleUntil = 0;
+      },
+      resume: () => undefined,
+    };
+    const speech = createSpeechOutput({
+      synth: lying as unknown as SpeechSynthesis,
+      createUtterance: (text) => new FakeUtterance(text) as unknown as SpeechSynthesisUtterance,
+    });
+    const gate = createHalfDuplexGate({ tailMs: 500 });
+    speech.onSpeakingChange((on) => gate.setPlaying('speech', on));
+    const done = settled(speech.speak('This sentence takes five seconds to say out loud.', 'en-US'));
+    for (let t = 0; t < 7000; t += 50) {
+      await vi.advanceTimersByTimeAsync(50);
+      const soundPlaying = Date.now() < audibleUntil;
+      // Whenever the app is audible, the gate is shut.
+      if (soundPlaying) expect(gate.blocked, `at ${t} ms`).toBe(true);
+    }
+    expect(done()).toBe(true);
+    expect(cancels).toBe(1);
+    expect(speech.speaking).toBe(false);
   });
 
   it('cancel stops at once and resolves the pending speak', async () => {
@@ -198,7 +241,10 @@ describe('speech output', () => {
     synth.speak = () => {
       throw new Error('boom');
     };
+    const cancelsBefore = synth.cancels;
     await expect(speech.speak('Hello', 'en-US')).resolves.toBeUndefined();
     expect(speech.speaking).toBe(false);
+    // No end event was seen, so the engine was cancelled before `speaking` went false.
+    expect(synth.cancels).toBe(cancelsBefore + 1);
   });
 });

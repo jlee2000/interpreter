@@ -95,9 +95,18 @@ Every algorithm is a pure module with unit tests; the browser glue around it is 
 | `wav.ts` | 44-byte header, mono, 16-bit. No `MediaRecorder` anywhere. |
 | `vad.ts` | Energy detector with an adaptive noise floor (D-009), driven by frames and never by the clock. Defaults: 700 ms of silence ends an utterance, 250 ms minimum speech, 30 s maximum (cut at the quietest recent point), 300 ms pre-roll. |
 | `player.ts` | Schedules 24 kHz chunks back to back on the context clock. `playing` is exact, and a wall-clock watchdog ends it if the context clock stalls, so the gate cannot stay shut. |
-| `speech.ts` | `speechSynthesis` wrapper: a silent primer in the tap, voices re-read as they load, a voice chosen by region then language, an immediate resolve when no voice exists, and watchdogs so `speaking` can never stick. |
+| `speech.ts` | `speechSynthesis` wrapper: a silent primer in the tap, voices re-read as they load, a voice chosen by region then language, an immediate resolve when no voice exists, and watchdogs so `speaking` can never stick. `speaking` goes false only after a real `end` or `error` event, or after the wrapper has cancelled the synthesiser itself, so the gate never opens while sound may still be playing. |
 | `gate.ts` | Half-duplex gate: blocked while any source plays and for a 500 ms tail (output latency up to about 250 ms, capture latency up to about 150 ms, room decay about 100 ms). |
 | `wakelock.ts` | Screen Wake Lock, re-acquired when the page becomes visible, a no-op where unsupported. |
+
+**Microphone health.** A microphone can die without any error: the screen locks, the app goes to the background, a call takes over. `mic.ts` watches for it and reports `interrupted` through `onError`, which ends the conversation with a message instead of leaving "Listening" on screen:
+
+- `start()` cannot hang: resuming the context has a 5 s deadline and loading the worklet 10 s.
+- While running, a context that turns `suspended` or `interrupted` gets one forced resume; if it is not running a second later, that is an error.
+- A track muted for more than 3 s, or no frame from the worklet for 3 s while the page is visible, is an error.
+- Nothing is decided while the page is hidden; when it becomes visible again the monitor tries one resume and allows a fresh grace period.
+- A tap always issues a fresh `resume()`: a resume promise that iOS leaves pending is never reused.
+- A worklet file that cannot be fetched (the page outlived its build) reports `app-updated`, which tells the user to reload.
 
 The worklet is a plain JavaScript file referenced with `new URL('./capture.worklet.js?no-inline', import.meta.url)`: Vite emits it as a hashed, same-origin asset under `/interpreter/assets/`, and the service worker precaches it. It is not a Blob or `data:` URL, which Safari may refuse for `addModule`; `?no-inline` stops Vite from inlining the small file as one.
 
@@ -146,6 +155,8 @@ What the Live model does, and how the code answers it (measured, see `docs/gemin
 
 - Every dependency is injected, so the same engine runs in Node: AT-4 pushes the audio fixtures through it with a fake microphone and the real Gemini service.
 - Utterances are handled strictly in order. Status is `translating` while a call is in flight and `speaking` only while speech is really playing. The microphone stays open while a call is in flight.
+- Each utterance has a 20 s deadline of its own. A call that stalls is aborted, a notice says it was skipped, and the next utterance goes ahead.
+- When speech output is on and no voice exists for the language about to be spoken, the engine says so once per run ("No Japanese voice is installed on this device, so translations are shown but not spoken.").
 - No speech (`isSpeech: false`) or a third language gives no row. A one-off failure (`network`, `rate-limit`, `bad-response`, `blocked`) gives a notice and the engine keeps listening. `bad-key`, `quota`, `model-unavailable` and `offline` end the run with an `error` event.
 - In Listen mode only partner-to-home rows are produced and the microphone is not gated (D-008).
 - `stop()` releases the microphone and flushes the player before it returns its promise, aborts the call in flight, and emits nothing afterwards.

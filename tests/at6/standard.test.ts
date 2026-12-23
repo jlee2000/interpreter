@@ -9,7 +9,7 @@
 // test checks the gate rather than trusting it.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { HalfDuplexGate, VadSegmenter } from '../../src/contracts';
-import { createHalfDuplexGate, createVadSegmenter, DEFAULT_TAIL_MS } from '../../src/audio';
+import { createHalfDuplexGate, createSpeechOutput, createVadSegmenter, DEFAULT_TAIL_MS } from '../../src/audio';
 import { createStandardEngine } from '../../src/engines/standard';
 import { FRAME, pcmOfWav, speechLike, tagOf } from '../unit/audio/helpers/signals';
 import { harness, startOptions, type Harness } from '../unit/standard/fakes';
@@ -238,5 +238,82 @@ describe('AT-6 Standard engine: after the tail, new speech is translated normall
     // The whole second turn arrived: at least 95% of its samples (the rest are exact zeros in the signal).
     expect(second?.get(3) ?? 0).toBeGreaterThan(0.95 * 2 * 16000);
     expect(outcome.rows).toBe(2);
+  });
+});
+
+describe('AT-6 Standard engine with the real speech output (A-03)', () => {
+  it('a speech engine whose speaking flag lies cannot let the app’s voice through: the guard cancels the sound', async () => {
+    // The browser engine reads `speaking: false` while it is audibly talking; only the real
+    // SpeechOutput's guards stand between that and an open gate.
+    let audibleUntil = 0;
+    let audibleEnded: number | null = null;
+    const lying = {
+      speaking: false,
+      pending: false,
+      paused: false,
+      getVoices: () => [{ lang: 'en-US', name: 'v', voiceURI: 'v', localService: true, default: true }],
+      addEventListener: () => undefined,
+      speak(u: { volume?: number; onstart?: () => void; onend?: () => void }) {
+        if (u.volume === 0) return; // the silent unlock primer makes no sound
+        audibleUntil = Date.now() + 5000;
+        setTimeout(() => u.onstart?.(), 50);
+        setTimeout(() => {
+          if (Date.now() >= audibleUntil && audibleUntil > 0) {
+            audibleEnded = audibleUntil;
+            u.onend?.();
+          }
+        }, 5000);
+      },
+      cancel() {
+        if (Date.now() < audibleUntil) audibleEnded = Date.now();
+        audibleUntil = 0;
+      },
+      resume: () => undefined,
+    };
+    const h = harness();
+    const speech = createSpeechOutput({
+      synth: lying as unknown as SpeechSynthesis,
+      createUtterance: (text) => ({ text, lang: '', voice: null, rate: 1, pitch: 1, volume: 1 }) as unknown as SpeechSynthesisUtterance,
+    });
+    const deps = { ...h.deps, speech };
+    const sent: Array<Map<number, number>> = [];
+    h.gemini.respond = (call, index) => {
+      sent.push(tagsIn(pcmOfWav(call.wav)));
+      return { isSpeech: true, detectedLanguage: 'ja', transcript: `heard ${index}`, translation: `said ${index}` };
+    };
+    const engine = createStandardEngine(deps);
+    await engine.start(startOptions({ mode: 'two-way', speechOutput: true }));
+
+    const t0 = Date.now();
+    const user = speechLike(1.5, { seed: 22, tag: 2 });
+    const echo = speechLike(5, { seed: 99, tag: ECHO, level: 0.2 });
+    let echoAt = 0;
+    let echoFrames = 0;
+    await vi.advanceTimersByTimeAsync(FRAME_PHASE_MS);
+    const timer = setInterval(() => {
+      const now = Date.now();
+      // The room hears whatever is audible, plus the gate's tail of reverberation after it.
+      const audible = now < audibleUntil || (audibleEnded !== null && now < audibleEnded + DEFAULT_TAIL_MS);
+      const frame = new Int16Array(FRAME);
+      if (audible) {
+        for (let i = 0; i < FRAME; i++) frame[i] = echo[(echoAt + i) % echo.length] ?? ECHO;
+        echoAt += FRAME;
+        echoFrames++;
+      } else {
+        const offset = Math.round(((now - t0 - FRAME_MS - 500) * 16000) / 1000);
+        for (let i = 0; i < FRAME; i++) {
+          const sample = user[offset + i];
+          if (sample !== undefined && offset + i >= 0) frame[i] = sample;
+        }
+      }
+      h.mic.push(frame);
+    }, FRAME_MS);
+    await vi.advanceTimersByTimeAsync(20_000);
+    clearInterval(timer);
+    await engine.stop();
+
+    expect(echoFrames).toBeGreaterThan(0);
+    expect(sent).toHaveLength(1);
+    for (const wav of sent) expect(wav.get(ECHO) ?? 0).toBe(0);
   });
 });

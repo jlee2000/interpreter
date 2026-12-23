@@ -56,7 +56,7 @@ export {
 } from './resampler';
 export { DEFAULT_TAIL_MS } from './gate';
 export { VAD_DEFAULTS, VAD_WINDOW_MS, createVadSegmenterImpl, type VadWindowInfo, type VadSegmenterWithInspection } from './vad';
-export { FRAME_SAMPLES, MIC_CONSTRAINTS, toMicError } from './mic';
+export { FRAME_SAMPLES, MIC_CONSTRAINTS, toMicError, workletLoadError, type VisibilitySource } from './mic';
 export { PLAYER_SAMPLE_RATE } from './player';
 export { pickVoice, SPEECH_GUARDS, type SpeechGuards } from './speech';
 export { createAudioContextHost, sharedAudioContextHost, type AudioContextHost } from './context';

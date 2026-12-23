@@ -17,8 +17,12 @@ export interface AudioContextHost {
    * Returns null when the browser has no AudioContext at all.
    */
   ensure(): AudioContext | null;
-  /** Resume if needed. Resolves when the context runs or resuming failed. Never rejects. */
-  resume(): Promise<void>;
+  /**
+   * Resume if needed. Resolves when the context runs or resuming failed. Never rejects.
+   * Calls made while one is pending share it, unless `force` asks for a fresh `resume()`
+   * (a promise iOS left pending must not block every later attempt).
+   */
+  resume(options?: { force?: boolean }): Promise<void>;
 }
 
 type ContextConstructor = new (options?: AudioContextOptions) => AudioContext;
@@ -40,9 +44,9 @@ export function createAudioContextHost(factory: () => AudioContext | null = defa
   let context: AudioContext | null = null;
   let pending: Promise<void> | null = null;
 
-  const resumeNow = (target: AudioContext): Promise<void> => {
+  const resumeNow = (target: AudioContext, force: boolean): Promise<void> => {
     if (!needsResume(target)) return Promise.resolve();
-    if (pending) return pending;
+    if (pending && !force) return pending;
     let resumed: Promise<void>;
     try {
       resumed = Promise.resolve(target.resume());
@@ -53,10 +57,11 @@ export function createAudioContextHost(factory: () => AudioContext | null = defa
       () => undefined,
       () => undefined,
     );
-    pending = settled.finally(() => {
-      pending = null;
+    const mine: Promise<void> = settled.finally(() => {
+      if (pending === mine) pending = null;
     });
-    return pending;
+    pending = mine;
+    return mine;
   };
 
   return {
@@ -73,11 +78,12 @@ export function createAudioContextHost(factory: () => AudioContext | null = defa
           context = null;
         }
       }
-      if (context) void resumeNow(context);
+      // Inside a tap: always a fresh resume(), whatever an earlier attempt is still doing.
+      if (context) void resumeNow(context, true);
       return context;
     },
-    resume() {
-      return context ? resumeNow(context) : Promise.resolve();
+    resume(options) {
+      return context ? resumeNow(context, options?.force === true) : Promise.resolve();
     },
   };
 }

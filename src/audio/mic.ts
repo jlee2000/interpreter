@@ -16,8 +16,13 @@ import { createFramer, createStreamingResampler, floatToPcm16, TARGET_RATE } fro
  *   but keeps the context, so `start()` works again later outside a tap.
  * - A home-screen app may show the permission prompt again on a later start; `start()` just
  *   waits for it, and `stop()` during the prompt cancels cleanly.
- * - A track that ends, or a context that stays `interrupted` (a phone call), after start
- *   reports `interrupted` through `onError` and releases the microphone.
+ * - After start, capture that dies reports `interrupted` through `onError` and releases the
+ *   microphone: a track that ends; a context that stays `suspended` or `interrupted` after one
+ *   resume attempt and a 1 s grace; a track muted for 3 s; no frame for 3 s. While the page is
+ *   hidden nothing is decided; when it is visible again capture gets a fresh chance first.
+ * - `start()` never hangs: the worklet load and the context resume each have a deadline.
+ * - A worklet that cannot be fetched (a newer build replaced it while the page was open) is
+ *   `app-updated`; `unsupported` is kept for a browser that lacks the API.
  */
 
 export const FRAME_SAMPLES = 1600;
@@ -48,8 +53,70 @@ export interface MicSourceOptions {
   workletUrl?: string;
   /** Samples per message from the worklet. Default 1024 (about 21 ms at 48 kHz). */
   batchSize?: number;
-  /** How long an `interrupted` context may take to come back before it counts as lost. Default 1000 ms. */
+  /**
+   * How long a `suspended` or `interrupted` context may take to come back, after one attempt
+   * to resume it, before capture counts as lost. Default 1000 ms.
+   */
   interruptionGraceMs?: number;
+  /** How long a muted track may stay muted before capture counts as lost. Default 3000 ms. */
+  muteGraceMs?: number;
+  /** No frame from the worklet for this long, while running and visible, counts as lost. Default 3000 ms. */
+  stallMs?: number;
+  /** How often the frame stall is checked. Default 500 ms. */
+  stallCheckMs?: number;
+  /** `start()` gives up when the context has not resumed within this. Default 5000 ms. */
+  resumeTimeoutMs?: number;
+  /** `start()` gives up when the worklet has not loaded within this. Default 10000 ms. */
+  moduleTimeoutMs?: number;
+  /** For page visibility. Default `document`. */
+  document?: VisibilitySource | null;
+  /** Milliseconds, for the frame stall. Default `Date.now`. */
+  now?: () => number;
+}
+
+/** The part of `document` the microphone watches. */
+export interface VisibilitySource {
+  visibilityState: string;
+  addEventListener(type: 'visibilitychange', listener: () => void): void;
+  removeEventListener(type: 'visibilitychange', listener: () => void): void;
+}
+
+const errorName = (error: unknown): string =>
+  typeof error === 'object' && error !== null && 'name' in error ? String((error as { name: unknown }).name) : '';
+const errorMessage = (error: unknown): string =>
+  typeof error === 'object' && error !== null && 'message' in error ? String((error as { message: unknown }).message) : String(error);
+
+/**
+ * Why `audioWorklet.addModule` failed, when the API itself exists. A failed fetch (the hashed
+ * file is gone because a newer build was deployed while this page was open, A-12) is
+ * `app-updated`: reloading fixes it. A module the browser cannot parse is `unsupported`.
+ */
+export function workletLoadError(error: unknown): MicError {
+  const name = errorName(error);
+  const message = `${name || 'Error'}: ${errorMessage(error)}`;
+  const detail = `The capture worklet could not be loaded (${message}).`;
+  if (name === 'SyntaxError') return new MicError('unsupported', detail, { cause: error });
+  const fetchLike =
+    ['AbortError', 'NetworkError', 'NotFoundError', 'TypeError'].includes(name) ||
+    /load|fetch|network|module|404/i.test(errorMessage(error));
+  return new MicError(fetchLike ? 'app-updated' : 'unknown', detail, { cause: error });
+}
+
+/** Resolves true if `promise` settles within `ms`, false otherwise. Never rejects. */
+function settlesWithin(promise: Promise<unknown>, ms: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(false), ms);
+    promise.then(
+      () => {
+        clearTimeout(timer);
+        resolve(true);
+      },
+      () => {
+        clearTimeout(timer);
+        resolve(true);
+      },
+    );
+  });
 }
 
 /** Map anything getUserMedia or the audio graph threw to a MicError. */
@@ -123,6 +190,12 @@ interface Session {
   node: AudioWorkletNode;
   sink: GainNode;
   cleanups: Array<() => void>;
+  /** Check the context and the tracks now (called once the session is current). */
+  check: () => void;
+}
+
+function defaultDocument(): VisibilitySource | null {
+  return (globalThis as { document?: VisibilitySource }).document ?? null;
 }
 
 export function createMicSourceImpl(options: MicSourceOptions = {}): MicSource {
@@ -132,6 +205,13 @@ export function createMicSourceImpl(options: MicSourceOptions = {}): MicSource {
   const getNodeFactory = () => (options.createWorkletNode === undefined ? defaultNodeFactory() : options.createWorkletNode);
   const batchSize = options.batchSize ?? 1024;
   const graceMs = options.interruptionGraceMs ?? 1000;
+  const muteGraceMs = options.muteGraceMs ?? 3000;
+  const stallMs = options.stallMs ?? 3000;
+  const stallCheckMs = options.stallCheckMs ?? 500;
+  const resumeTimeoutMs = options.resumeTimeoutMs ?? 5000;
+  const moduleTimeoutMs = options.moduleTimeoutMs ?? 10_000;
+  const getDocument = () => (options.document === undefined ? defaultDocument() : options.document);
+  const now = options.now ?? (() => Date.now());
 
   const frames = createEmitter<Int16Array>();
   const errors = createEmitter<MicError>();
@@ -204,50 +284,126 @@ export function createMicSourceImpl(options: MicSourceOptions = {}): MicSource {
     node.connect(sink);
     sink.connect(context.destination);
 
-    const s: Session = { stream, context, source, node, sink, cleanups: [] };
+    const s: Session = { stream, context, source, node, sink, cleanups: [], check: () => undefined };
     const resampler = createStreamingResampler(context.sampleRate, TARGET_RATE);
     const framer = createFramer(FRAME_SAMPLES, (frame) => frames.emit(frame));
+    let lastFrameAt = now();
     node.port.onmessage = (event: MessageEvent) => {
       if (session !== s) return;
       const data: unknown = event.data;
       if (!(data instanceof Float32Array) || data.length === 0) return;
+      lastFrameAt = now();
       framer.push(floatToPcm16(resampler.process(data)));
     };
 
-    for (const track of stream.getAudioTracks()) {
-      const onEnded = () => fail(s, new MicError('interrupted', 'The microphone track ended.'));
-      track.addEventListener('ended', onEnded);
-      s.cleanups.push(() => track.removeEventListener('ended', onEnded));
-    }
+    // Health monitor (A-04). After a screen lock, a trip to the background or a call, capture
+    // can die in several quiet ways: the context stays `suspended` or `interrupted`, the track
+    // stays muted, or the worklet simply stops sending. Each is given a short grace (and the
+    // context one attempt to resume), then reported as `interrupted`, so the screen never
+    // sits on "Listening" with a dead microphone. Nothing is decided while the page is hidden:
+    // when it is visible again, capture gets a fresh chance (a resume, a new grace) first.
+    const doc = getDocument();
+    const visible = () => !doc || doc.visibilityState !== 'hidden';
+    const tracks = stream.getAudioTracks();
+    let contextTimer: ReturnType<typeof setTimeout> | null = null;
+    let muteTimer: ReturnType<typeof setTimeout> | null = null;
+    let resumeTried = false;
 
-    let grace: ReturnType<typeof setTimeout> | null = null;
-    const onState = () => {
+    const clearContextTimer = () => {
+      if (contextTimer !== null) clearTimeout(contextTimer);
+      contextTimer = null;
+    };
+    const clearMuteTimer = () => {
+      if (muteTimer !== null) clearTimeout(muteTimer);
+      muteTimer = null;
+    };
+
+    const checkContext = () => {
       if (session !== s) return;
-      const now = context.state;
-      if (now === 'running') {
-        if (grace !== null) clearTimeout(grace);
-        grace = null;
+      const current = context.state;
+      if (current === 'running') {
+        clearContextTimer();
+        resumeTried = false;
         return;
       }
-      if (now === 'closed') {
+      if (current === 'closed') {
         fail(s, new MicError('interrupted', 'The audio context closed.'));
         return;
       }
-      void host.resume();
-      if (now === 'interrupted' && grace === null) {
-        grace = setTimeout(() => {
-          grace = null;
-          if (session === s && context.state !== 'running') {
-            fail(s, new MicError('interrupted', `The audio context is ${context.state}.`));
-          }
-        }, graceMs);
+      if (!visible()) return;
+      if (!resumeTried) {
+        resumeTried = true;
+        void host.resume({ force: true });
       }
+      contextTimer ??= setTimeout(() => {
+        contextTimer = null;
+        if (session !== s || context.state === 'running' || !visible()) return;
+        fail(s, new MicError('interrupted', `The audio context stayed ${context.state}.`));
+      }, graceMs);
     };
-    context.addEventListener('statechange', onState);
+
+    const checkMute = () => {
+      if (session !== s) return;
+      if (!tracks.some((track) => track.muted)) {
+        clearMuteTimer();
+        return;
+      }
+      if (!visible()) return;
+      muteTimer ??= setTimeout(() => {
+        muteTimer = null;
+        if (session !== s || !tracks.some((track) => track.muted) || !visible()) return;
+        fail(s, new MicError('interrupted', 'The microphone track stayed muted.'));
+      }, muteGraceMs);
+    };
+
+    for (const track of tracks) {
+      const onEnded = () => fail(s, new MicError('interrupted', 'The microphone track ended.'));
+      track.addEventListener('ended', onEnded);
+      track.addEventListener('mute', checkMute);
+      track.addEventListener('unmute', checkMute);
+      s.cleanups.push(() => {
+        track.removeEventListener('ended', onEnded);
+        track.removeEventListener('mute', checkMute);
+        track.removeEventListener('unmute', checkMute);
+      });
+    }
+
+    const stall = setInterval(() => {
+      if (session !== s || !visible()) return;
+      if (context.state !== 'running') {
+        // A stopped clock explains the silence: the context path decides.
+        checkContext();
+        return;
+      }
+      if (now() - lastFrameAt >= stallMs) {
+        fail(s, new MicError('interrupted', `No audio arrived from the microphone for ${Math.round(stallMs / 100) / 10} s.`));
+      }
+    }, stallCheckMs);
+
+    const onVisibility = () => {
+      if (session !== s || !visible()) return;
+      // Back on screen: a fresh chance before anything is called dead.
+      lastFrameAt = now();
+      resumeTried = false;
+      clearContextTimer();
+      clearMuteTimer();
+      checkContext();
+      checkMute();
+    };
+
+    context.addEventListener('statechange', checkContext);
+    doc?.addEventListener('visibilitychange', onVisibility);
     s.cleanups.push(() => {
-      context.removeEventListener('statechange', onState);
-      if (grace !== null) clearTimeout(grace);
+      context.removeEventListener('statechange', checkContext);
+      doc?.removeEventListener('visibilitychange', onVisibility);
+      clearInterval(stall);
+      clearContextTimer();
+      clearMuteTimer();
     });
+    s.check = () => {
+      checkContext();
+      checkMute();
+    };
     return s;
   };
 
@@ -266,7 +422,7 @@ export function createMicSourceImpl(options: MicSourceOptions = {}): MicSource {
       const factory = getNodeFactory();
       const context = host.ensure();
       if (!context) return Promise.reject(new MicError('unsupported', 'This browser has no AudioContext.'));
-      if (!factory || !context.audioWorklet) {
+      if (!factory || !context.audioWorklet || typeof context.audioWorklet.addModule !== 'function') {
         return Promise.reject(new MicError('unsupported', 'This browser has no AudioWorklet.'));
       }
       let granted: Promise<MediaStream>;
@@ -295,18 +451,30 @@ export function createMicSourceImpl(options: MicSourceOptions = {}): MicSource {
           stopTracks(stream);
           return;
         }
-        try {
-          await ready;
-        } catch (error) {
+        /** Give up this start: release the microphone, then report. */
+        const abandon = (error: MicError): void => {
           stopTracks(stream);
           if (mine !== attempt) return;
           state = 'idle';
           starting = null;
-          throw new MicError('unsupported', `The capture worklet could not be loaded: ${toMicError(error).message}`, {
-            cause: error,
-          });
+          throw error;
+        };
+        // Neither the worklet load nor the resume may leave Start on "Starting" for ever (A-04).
+        if (!(await settlesWithin(ready, moduleTimeoutMs))) {
+          return abandon(new MicError('unknown', `The capture worklet did not load within ${moduleTimeoutMs / 1000} s.`));
         }
-        if (needsResume(context)) await host.resume();
+        try {
+          await ready;
+        } catch (error) {
+          return abandon(workletLoadError(error));
+        }
+        if (mine !== attempt) {
+          stopTracks(stream);
+          return;
+        }
+        if (needsResume(context) && !(await settlesWithin(host.resume(), resumeTimeoutMs))) {
+          return abandon(new MicError('unknown', `The audio context did not start within ${resumeTimeoutMs / 1000} s.`));
+        }
         if (mine !== attempt) {
           stopTracks(stream);
           return;
@@ -314,13 +482,12 @@ export function createMicSourceImpl(options: MicSourceOptions = {}): MicSource {
         try {
           session = build(stream, context, factory);
         } catch (error) {
-          stopTracks(stream);
-          state = 'idle';
-          starting = null;
-          throw toMicError(error);
+          return abandon(toMicError(error));
         }
         state = 'running';
         starting = null;
+        // A context that did not really resume, or a track muted from the start, is caught here.
+        session.check();
       })();
       starting = current;
       return current;
