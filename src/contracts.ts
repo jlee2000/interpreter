@@ -309,7 +309,10 @@ export interface SpeechOutput {
   unlock(): void;
   /** True when a voice exists for this locale. Voices load asynchronously, so this can change. */
   hasVoice(locale: string): boolean;
-  /** Resolves when the utterance has finished, was cancelled, or could not be spoken. Never rejects. */
+  /**
+   * Resolves when the utterance has finished, was cancelled, or could not be spoken. Never rejects.
+   * A call while speaking replaces the current utterance.
+   */
   speak(text: string, locale: string): Promise<void>;
   cancel(): void;
   readonly speaking: boolean;

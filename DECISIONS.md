@@ -85,3 +85,15 @@ Choices made during the unattended run, each with what, why and the alternative.
 - **What:** AT-9 scans the build, the tracked files and git history for the key, key-shaped strings, email addresses, home-directory paths, the operating-system user name, and any terms listed in `.pii-terms.local`, which is git-ignored.
 - **Why:** a public repository cannot contain a list of the owner's personal details to search for.
 - **Alternative:** scan for generic patterns only. Weaker.
+
+## D-015: the capture worklet is a hashed same-origin file
+
+- **What:** the AudioWorklet processor is a plain JavaScript file emitted by the build as its own asset and precached by the service worker.
+- **Why:** Safari may refuse to load a worklet module from a `blob:` or `data:` URL, and a same-origin file also works offline once cached.
+- **Alternative:** build the processor from a string at runtime. Fewer files, but it relies on behaviour that could not be tested on an iPhone tonight.
+
+## D-016: numbers chosen for audio, all untested on a real iPhone
+
+- **What:** utterances end after 700 ms of silence (the longest pause inside any test sentence is 440 ms); the half-duplex tail is 500 ms; speech synthesis is given 4 s to start and 4 s plus 180 ms per character to finish before the app stops waiting for it; an `AudioContext` that stays interrupted for more than 1 s ends the conversation with a "microphone was taken" message.
+- **Why:** each is the smallest value that passed the audio fixtures and the half-duplex proofs with a margin. They are constants at the top of their modules.
+- **Alternative:** expose them in Settings. Not worth the screen space until a real phone shows which ones need changing.

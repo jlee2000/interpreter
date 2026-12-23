@@ -81,23 +81,51 @@ Behaviour worth knowing:
 - **Speech.** `translateUtterance` sends the WAV inline as `audio/wav`. No intelligible speech returns `isSpeech: false`; the engine then shows no row.
 - **Output caps.** About 16k tokens for Read, 2k for replies, 4k for a gloss. Temperature is left at the model default.
 
-## Data flow: conversation (*planned*)
+## The audio layer (`src/audio/`)
+
+Every algorithm is a pure module with unit tests; the browser glue around it is thin.
+
+| File | Role |
+|---|---|
+| `context.ts` | One `AudioContext` for the whole page, shared by capture and playback. Created or resumed synchronously inside the first tap, resumed again whenever it is found `suspended` or (iOS) `interrupted`, never closed. Its sample rate is read, never assumed. |
+| `mic.ts`, `capture.worklet.js` | `getUserMedia` (echo cancellation, noise suppression, auto gain, mono) → `AudioWorkletNode` → resampler → frames of exactly 1600 samples at 16 kHz. `getUserMedia` and the context resume run before the first `await`. `stop()` releases the tracks (the recording indicator goes away) and keeps the context, so a restart needs no new tap. Failures map to `MicError` kinds. |
+| `resampler.ts` | Streaming polyphase windowed-sinc low-pass, exact for 44.1 and 48 kHz input, pass-through at 16 kHz. |
+| `wav.ts` | 44-byte header, mono, 16-bit. No `MediaRecorder` anywhere. |
+| `vad.ts` | Energy detector with an adaptive noise floor (D-009), driven by frames and never by the clock. Defaults: 700 ms of silence ends an utterance, 250 ms minimum speech, 30 s maximum (cut at the quietest recent point), 300 ms pre-roll. |
+| `player.ts` | Schedules 24 kHz chunks back to back on the context clock. `playing` is exact, and a wall-clock watchdog ends it if the context clock stalls, so the gate cannot stay shut. |
+| `speech.ts` | `speechSynthesis` wrapper: a silent primer in the tap, voices re-read as they load, a voice chosen by region then language, an immediate resolve when no voice exists, and watchdogs so `speaking` can never stick. |
+| `gate.ts` | Half-duplex gate: blocked while any source plays and for a 500 ms tail (output latency up to about 250 ms, capture latency up to about 150 ms, room decay about 100 ms). |
+| `wakelock.ts` | Screen Wake Lock, re-acquired when the page becomes visible, a no-op where unsupported. |
+
+The worklet is a plain JavaScript file referenced with `new URL('./capture.worklet.js?no-inline', import.meta.url)`: Vite emits it as a hashed, same-origin asset under `/interpreter/assets/`, and the service worker precaches it. It is not a Blob or `data:` URL, which Safari may refuse for `addModule`; `?no-inline` stops Vite from inlining the small file as one.
+
+## Data flow: conversation
 
 ```
 tap Start
   └─ ConversationController picks an engine (settings.engine; `auto` = Live, falling back to Standard)
-       └─ engine.start(): unlock audio output, ask for the microphone, acquire the wake lock
+       └─ engine.start(): before its first await, unlock the player and speech and start the microphone;
+          then acquire the wake lock
 
-MicSource: getUserMedia (echoCancellation, noiseSuppression) → AudioWorklet → resample to 16 kHz → 100 ms Int16 frames
-  └─ HalfDuplexGate.blocked?  yes → the frame is dropped: nothing leaves the device while the app is making sound
-                              no  → engine consumes the frame
+MicSource: getUserMedia → AudioWorklet → resample to 16 kHz → 100 ms Int16 frames
+  └─ HalfDuplexGate.blocked?  the app is making sound (or did within the last 500 ms)
+       Standard engine: the frame is dropped and any partial utterance discarded
+       Live engine:     the frame is replaced by silence of the same length (D-006)
 
 Standard engine: frames → VadSegmenter → one utterance → WAV → GeminiService.translateUtterance (one JSON call)
-                 → row on screen → SpeechOutput speaks the translation (gate closed while it speaks, plus a tail)
+                 → row on screen → SpeechOutput speaks the translation (gate closed while it speaks, plus the tail)
 
 Live engine:     frames → coordinator → one or two Live sessions (each has one target language)
-                 → transcripts stream into a row → 24 kHz audio → PcmPlayer (gate closed while it plays, plus a tail)
+                 → transcripts stream into a row → 24 kHz audio → PcmPlayer (gate closed while it plays, plus the tail)
 ```
+
+### The Standard engine (`src/engines/standard/engine.ts`, built)
+
+- Every dependency is injected, so the same engine runs in Node: AT-4 pushes the audio fixtures through it with a fake microphone and the real Gemini service.
+- Utterances are handled strictly in order. Status is `translating` while a call is in flight and `speaking` only while speech is really playing. The microphone stays open while a call is in flight.
+- No speech (`isSpeech: false`) or a third language gives no row. A one-off failure (`network`, `rate-limit`, `bad-response`, `blocked`) gives a notice and the engine keeps listening. `bad-key`, `quota`, `model-unavailable` and `offline` end the run with an `error` event.
+- In Listen mode only partner-to-home rows are produced and the microphone is not gated (D-008).
+- `stop()` releases the microphone and flushes the player before it returns its promise, aborts the call in flight, and emits nothing afterwards.
 
 Two-way mode on the Live engine runs two sessions on the same microphone stream, one targeting the partner language and one targeting English; a session stays silent for speech already in its target language. Listen mode runs one session targeting English.
 

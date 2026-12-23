@@ -1,50 +1,62 @@
-// STUB written by the orchestrator so the project typechecks while modules are built in parallel.
-// The audio builder replaces this file and keeps these export names and signatures.
+/**
+ * The audio layer: capture, resampling, WAV, voice activity detection, playback, speech
+ * synthesis, the half-duplex gate and the wake lock. Algorithms are pure modules with unit
+ * tests; the browser glue is thin. See each file for the iPhone Safari details it handles.
+ */
 import type { HalfDuplexGate, MicSource, PcmPlayer, SpeechOutput, VadSegmenter, WakeLock } from '../contracts';
-
-const notBuilt = (): never => {
-  throw new Error('src/audio is not built yet');
-};
+import { createHalfDuplexGateImpl, type GateTimers } from './gate';
+import { createMicSourceImpl, type MicSourceOptions } from './mic';
+import { createPcmPlayerImpl, type PcmPlayerOptions } from './player';
+import { createSpeechOutputImpl, type SpeechOutputOptions } from './speech';
+import { createVadSegmenterImpl, type VadOptions } from './vad';
+import { createWakeLockImpl, type WakeLockOptions } from './wakelock';
 
 export interface GateOptions {
-  /** How long `blocked` stays true after the last sound ends. */
+  /** How long `blocked` stays true after the last sound ends. Default 500 ms (see gate.ts). */
   tailMs?: number;
+  /** Injectable timers, for tests. */
+  timers?: GateTimers;
 }
 
-export interface VadOptions {
-  /** Silence that ends an utterance. */
-  endSilenceMs?: number;
-  /** Shorter bursts are ignored. */
-  minSpeechMs?: number;
-  /** An utterance is cut here even without a pause. */
-  maxUtteranceMs?: number;
-  /** Audio kept before the detected start. */
-  preRollMs?: number;
+export type { VadOptions, MicSourceOptions, PcmPlayerOptions, SpeechOutputOptions, WakeLockOptions, GateTimers };
+
+/** One per app. The first `start()` must come from a tap. */
+export function createMicSource(options?: MicSourceOptions): MicSource {
+  return createMicSourceImpl(options);
+}
+/** One per app. `unlock()` must come from a tap. */
+export function createPcmPlayer(options?: PcmPlayerOptions): PcmPlayer {
+  return createPcmPlayerImpl(options);
+}
+/** One per app. `unlock()` must come from a tap. */
+export function createSpeechOutput(options?: SpeechOutputOptions): SpeechOutput {
+  return createSpeechOutputImpl(options);
+}
+/** One per engine. */
+export function createHalfDuplexGate(options?: GateOptions): HalfDuplexGate {
+  return createHalfDuplexGateImpl(options);
+}
+export function createWakeLock(options?: WakeLockOptions): WakeLock {
+  return createWakeLockImpl(options);
+}
+export function createVadSegmenter(options?: VadOptions): VadSegmenter {
+  return createVadSegmenterImpl(options);
 }
 
-export function createMicSource(): MicSource {
-  return notBuilt();
-}
-export function createPcmPlayer(): PcmPlayer {
-  return notBuilt();
-}
-export function createSpeechOutput(): SpeechOutput {
-  return notBuilt();
-}
-export function createHalfDuplexGate(_options?: GateOptions): HalfDuplexGate {
-  return notBuilt();
-}
-export function createWakeLock(): WakeLock {
-  return notBuilt();
-}
-export function createVadSegmenter(_options?: VadOptions): VadSegmenter {
-  return notBuilt();
-}
-/** 16-bit PCM mono to a WAV file (44-byte header). */
-export function encodeWav(_pcm: Int16Array, _sampleRate: number): Uint8Array {
-  return notBuilt();
-}
-/** Resample mono float audio to 16 kHz PCM16. */
-export function resampleTo16k(_input: Float32Array, _inputRate: number): Int16Array {
-  return notBuilt();
-}
+export { encodeWav, WAV_HEADER_BYTES } from './wav';
+export {
+  resampleTo16k,
+  createStreamingResampler,
+  createFramer,
+  floatToPcm16,
+  pcm16ToFloat,
+  TARGET_RATE,
+  type StreamingResampler,
+  type Framer,
+} from './resampler';
+export { DEFAULT_TAIL_MS } from './gate';
+export { VAD_DEFAULTS, VAD_WINDOW_MS, createVadSegmenterImpl, type VadWindowInfo, type VadSegmenterWithInspection } from './vad';
+export { FRAME_SAMPLES, MIC_CONSTRAINTS, toMicError } from './mic';
+export { PLAYER_SAMPLE_RATE } from './player';
+export { pickVoice, SPEECH_GUARDS, type SpeechGuards } from './speech';
+export { createAudioContextHost, sharedAudioContextHost, type AudioContextHost } from './context';

@@ -45,7 +45,7 @@ Run started 2026-12-22 (evening, local time).
 | Builder | Owns | Status |
 |---|---|---|
 | Gemini service | `src/gemini/`, AT-1, AT-2, AT-3 | done, 88 unit tests; AT-1 20/20, AT-2 12/12 screenshots and 77/78 translations, AT-3 43/45 and 44/45; 522 real requests. One internal fix loop on AT-3 (38/45 on the first run). The orchestrator then removed three prompt examples that copied AT-1 reference answers and reran AT-1: still 20/20. Committed. |
-| Audio and Standard engine | `src/audio/`, `src/engines/standard/`, AT-4, AT-6 | running |
+| Audio and Standard engine | `src/audio/`, `src/engines/standard/`, AT-4, AT-6 | done, 227 unit and proof tests; AT-4 passed on its first real run (51/51 language, 51/51 transcripts, 51/51 translations, 102 real requests); AT-6 Standard proofs pass. No fix loop. Committed. |
 | Live engine | `src/live/`, AT-5, AT-6 | running |
 | Shell, PWA, demo mode | `src/app/`, `public/`, `index.html`, `vite.config.ts`, AT-8 spec | done, 52 unit tests, AT-8 29 of 29 after one fix loop (bottom-sheet safe area in `base.css`), committed |
 | Settings and history | `src/features/settings/`, `src/features/history/` | done, 80 unit tests, committed |
