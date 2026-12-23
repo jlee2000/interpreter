@@ -165,11 +165,11 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1303,
+                  "duration": 779,
                   "errors": [],
                   "stdout": [
                     {
-                      "text": "  [e2e] AT-10.1: build 20261223T063308Z-28053d8, worker scope https://jlee2000.github.io/interpreter/\n"
+                      "text": "  [e2e] AT-10.1: build 20261223T070731Z-52df132, worker scope https://jlee2000.github.io/interpreter/\n"
                     },
                     {
                       "text": "  [e2e] AT-10.1 API use: 0 Gemini request(s), 0 Live socket(s), 0 s of Live sockets open\n"
@@ -177,7 +177,7 @@
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-23T06:34:55.603Z",
+                  "startTime": "2026-12-23T07:10:13.006Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -206,7 +206,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4892,
+                  "duration": 4618,
                   "errors": [],
                   "stdout": [
                     {
@@ -215,7 +215,7 @@
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-23T06:34:56.915Z",
+                  "startTime": "2026-12-23T07:10:13.793Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -244,11 +244,11 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 10945,
+                  "duration": 15173,
                   "errors": [],
                   "stdout": [
                     {
-                      "text": "  [e2e] AT-10.3: ja->en similarity 1.00\n"
+                      "text": "  [e2e] AT-10.3: ja->en similarity 0.94\n"
                     },
                     {
                       "text": "  [e2e] AT-10.3 API use: 1 Gemini request(s), 0 Live socket(s), 0 s of Live sockets open\n"
@@ -256,7 +256,7 @@
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-23T06:35:01.810Z",
+                  "startTime": "2026-12-23T07:10:18.414Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -274,8 +274,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-23T06:34:55.281Z",
-    "duration": 17480.923,
+    "startTime": "2026-12-23T07:10:12.681Z",
+    "duration": 20914.094999999998,
     "expected": 3,
     "skipped": 0,
     "unexpected": 0,

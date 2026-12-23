@@ -1,15 +1,15 @@
 
 Running 3 tests using 1 worker
 
-(node:35507) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:39229) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  [e2e] AT-10.1: build 20261223T063308Z-28053d8, worker scope https://jlee2000.github.io/interpreter/
+  [e2e] AT-10.1: build 20261223T070731Z-52df132, worker scope https://jlee2000.github.io/interpreter/
   [e2e] AT-10.1 API use: 0 Gemini request(s), 0 Live socket(s), 0 s of Live sockets open
-  ✓  1 [at10] › tests/e2e/at10/smoke.spec.ts:28:1 › AT-10.1 The app shell loads over HTTPS with no console errors, and the service worker controls it after a reload (1.3s)
+  ✓  1 [at10] › tests/e2e/at10/smoke.spec.ts:28:1 › AT-10.1 The app shell loads over HTTPS with no console errors, and the service worker controls it after a reload (779ms)
   [e2e] AT-10.2 API use: 2 Gemini request(s), 0 Live socket(s), 0 s of Live sockets open
-  ✓  2 [at10] › tests/e2e/at10/smoke.spec.ts:66:1 › AT-10.2 The key can be entered and tested OK, then Read from text returns a result (4.9s)
-  [e2e] AT-10.3: ja->en similarity 1.00
+  ✓  2 [at10] › tests/e2e/at10/smoke.spec.ts:66:1 › AT-10.2 The key can be entered and tested OK, then Read from text returns a result (4.6s)
+  [e2e] AT-10.3: ja->en similarity 0.94
   [e2e] AT-10.3 API use: 1 Gemini request(s), 0 Live socket(s), 0 s of Live sockets open
-  ✓  3 [at10] › tests/e2e/at10/smoke.spec.ts:79:1 › AT-10.3 One conversation on the Standard engine with the fake microphone produces a row (10.9s)
+  ✓  3 [at10] › tests/e2e/at10/smoke.spec.ts:79:1 › AT-10.3 One conversation on the Standard engine with the fake microphone produces a row (15.2s)
 
-  3 passed (17.5s)
+  3 passed (20.9s)

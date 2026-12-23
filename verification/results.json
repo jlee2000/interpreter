@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T07:06:31.282Z",
-  "command": "npm run verify -- --only AT-9",
+  "generatedAt": "2026-12-23T07:10:33.604Z",
+  "command": "npm run verify:deployed",
   "results": [
     {
       "id": "AT-1",
@@ -503,8 +503,8 @@
         "verification/at10/playwright.log",
         "verification/at10/playwright.json"
       ],
-      "startedAt": "2026-12-23T06:34:50.299Z",
-      "durationMs": 22472
+      "startedAt": "2026-12-23T07:10:01.071Z",
+      "durationMs": 32533
     },
     {
       "id": "AT-J",

@@ -1,6 +1,6 @@
 # Verification results
 
-Written by `npm run verify -- --only AT-9` at 2026-12-23T07:06:31.282Z.
+Written by `npm run verify:deployed` at 2026-12-23T07:10:33.604Z.
 
 | ID | What | Status | Numbers | Evidence |
 |---|---|---|---|---|

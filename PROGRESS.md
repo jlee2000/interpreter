@@ -119,7 +119,8 @@ AT-1 PASS 20/20; AT-2 PASS 12/12 screenshots, 99.9% characters, 77/78 translatio
 
 - [x] `REPORT.md`, `README.md`, `ARCHITECTURE.md`, `DECISIONS.md`
 - [x] Corrections from the final check applied
-- [ ] Tag `v1.0.0`, final deploy, AT-10 on the final build, `RUN COMPLETE`
+- [x] AT-9 PASS on commit `c85a5df` (472 tracked files, 35 commits); AT-10 PASS on deployed build `52df132`
+- [x] Tag `v1.0.0` on the commit that records those two results; `RUN COMPLETE`
 
 ## Fix-loop log (feeds the REPORT scorecard)
 

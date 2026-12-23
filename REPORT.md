@@ -98,7 +98,7 @@ Do these on the iPhone, in order. For each step: what you should see, and what t
 
 ## 3. Verification table
 
-`npm run verify` ran AT-1 to AT-9 on commit `48e1d2d` between 01:13 and 01:32 on 2026-12-23. `npm run verify:deployed` then ran AT-10 against the deployed build `28053d8`. A verifier later repeated all of it from a clean checkout and got the same status and numbers for every test except AT-9, which is explained below the table. Speech tests use 39 audio files made with macOS voices; screenshot tests use 12 synthetic chat screenshots; "judged" means a second Gemini model graded meaning against a written rubric (`tests/judges/`). Full results: `verification/results.md`.
+`npm run verify` ran AT-1 to AT-9 on commit `48e1d2d` between 01:13 and 01:32 on 2026-12-23. `npm run verify:deployed` ran AT-10 against the deployed site twice: on build `28053d8` right after the sweep, and again on build `52df132`, which holds the final code and this report. The one commit after that records this result and changes no code. A verifier later repeated all of it from a clean checkout and got the same status and numbers for every test except AT-9, which is explained below the table. Speech tests use 39 audio files made with macOS voices; screenshot tests use 12 synthetic chat screenshots; "judged" means a second Gemini model graded meaning against a written rubric (`tests/judges/`). Full results: `verification/results.md`.
 
 | ID | What | Status | Numbers | Evidence |
 |---|---|---|---|---|
