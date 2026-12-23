@@ -49,10 +49,22 @@ function median(values: number[]): number {
   return sorted[Math.floor(sorted.length / 2)] ?? 0;
 }
 
-export async function run(ctx: AtContext): Promise<AtResult> {
+/** Which fixtures to grade. The held-out set (tests/at/at3-heldout.ts) reuses every check below. */
+export interface ReplySet {
+  id: string;
+  title: string;
+  /** Path from the project root to a `ReplyFixture[]` file. */
+  inputs: string;
+}
+
+const DEFAULT_SET: ReplySet = { id: ID, title: TITLE, inputs: 'tests/fixtures/text/at3-replies.json' };
+
+export const run = (ctx: AtContext): Promise<AtResult> => runSet(ctx, DEFAULT_SET);
+
+export async function runSet(ctx: AtContext, set: ReplySet): Promise<AtResult> {
   const startedAt = Date.now();
   const partner = partnerByCode(DEFAULT_PARTNER);
-  const inputs = loadJson<ReplyFixture[]>('tests/fixtures/text/at3-replies.json');
+  const inputs = loadJson<ReplyFixture[]>(set.inputs);
   const transport = spy(ctx.transport());
   const gemini = createGeminiService(transport, ctx.models());
 
@@ -191,8 +203,8 @@ export async function run(ctx: AtContext): Promise<AtResult> {
     metrics[`${register}RegisterPct`] = pct(perRegister[register].registerOk, perRegister[register].total);
   }
   return makeResult({
-    id: ID,
-    title: TITLE,
+    id: set.id,
+    title: set.title,
     startedAt,
     status: ok ? 'PASS' : 'FAIL',
     summary:

@@ -2,6 +2,7 @@
  * npm run verify            run AT-1 to AT-9, write verification/results.json and results.md
  * npm run verify -- --only AT-1,AT-4    rerun some tests and merge them into the existing results
  * npm run verify:deployed   run AT-10 against the deployed site and merge it in
+ * npm run verify -- --heldout   run AT-1H and AT-3H (the AT-1 and AT-3 checks on held-out fixtures) and merge them in
  *
  * Tests run one after another. Real API responses are cached under tests/.cache/,
  * so a rerun with unchanged code and fixtures makes no API calls. VERIFY_FRESH=1 ignores the cache.
@@ -9,7 +10,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ACCEPTANCE_TESTS, DEPLOYED_TEST, type AtEntry } from '../tests/at/index';
+import { ACCEPTANCE_TESTS, DEPLOYED_TEST, HELDOUT_TESTS, type AtEntry } from '../tests/at/index';
 import { createContext, makeResult, VERIFICATION_DIR, type AtRunner } from '../tests/lib/at';
 import { scrub } from '../tests/lib/env';
 import { NoKeyError, QuotaExhaustedError } from '../tests/lib/nodeGemini';
@@ -28,6 +29,7 @@ const USAGE_JSON = resolve(VERIFICATION_DIR, 'usage.json');
 
 const args = process.argv.slice(2);
 const deployed = args.includes('--deployed');
+const heldout = args.includes('--heldout');
 const onlyIndex = args.indexOf('--only');
 const only =
   onlyIndex >= 0
@@ -39,7 +41,9 @@ const only =
 
 const selected: AtEntry[] = deployed
   ? [DEPLOYED_TEST]
-  : only
+  : heldout
+    ? HELDOUT_TESTS
+    : only
     ? ACCEPTANCE_TESTS.filter((test) => only.includes(test.id))
     : ACCEPTANCE_TESTS;
 
@@ -133,7 +137,8 @@ function toMarkdown(file: ResultsFile): string {
 }
 
 function sortById(results: AtResult[]): AtResult[] {
-  const number = (id: string) => Number(id.replace(/\D/g, ''));
+  // AT-1H sorts right after AT-1.
+  const number = (id: string) => Number(id.replace(/\D/g, '')) + (/H$/.test(id) ? 0.5 : 0);
   return [...results].sort((a, b) => number(a.id) - number(b.id));
 }
 
@@ -153,7 +158,7 @@ for (const entry of selected) {
 
 // A full run replaces the file. A partial run replaces only the tests it ran.
 let merged = fresh;
-if ((only || deployed) && existsSync(RESULTS_JSON)) {
+if ((only || deployed || heldout) && existsSync(RESULTS_JSON)) {
   const previous = (JSON.parse(readFileSync(RESULTS_JSON, 'utf8')) as ResultsFile).results;
   const freshIds = new Set(fresh.map((result) => result.id));
   merged = [...previous.filter((result) => !freshIds.has(result.id)), ...fresh];
@@ -161,7 +166,7 @@ if ((only || deployed) && existsSync(RESULTS_JSON)) {
 
 const file: ResultsFile = {
   generatedAt: new Date().toISOString(),
-  command: `npm run ${deployed ? 'verify:deployed' : 'verify'}${only ? ` -- --only ${only.join(',')}` : ''}`,
+  command: `npm run ${deployed ? 'verify:deployed' : 'verify'}${heldout ? ' -- --heldout' : only ? ` -- --only ${only.join(',')}` : ''}`,
   results: sortById(merged),
 };
 writeFileSync(RESULTS_JSON, `${scrub(JSON.stringify(file, null, 2))}\n`);

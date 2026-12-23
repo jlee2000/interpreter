@@ -195,7 +195,7 @@ The shapes of all manifests are in `tests/lib/types.ts`.
 
 - `npm run build` typechecks and builds to `dist/` with base path `/interpreter/` (`vite.config.ts`).
 - `.github/workflows/deploy.yml` builds on every push to `main` and deploys `dist/` to GitHub Pages.
-- `npm run verify` (`scripts/verify.ts`) runs AT-1 to AT-9 one after another and writes `verification/results.json`, `verification/results.md` and `verification/usage.json`. `npm run verify -- --only AT-4,AT-6` reruns some and merges them in. `npm run verify:deployed` runs AT-10 against the live site.
+- `npm run verify` (`scripts/verify.ts`) runs AT-1 to AT-9 one after another and writes `verification/results.json`, `verification/results.md` and `verification/usage.json`. `npm run verify -- --only AT-4,AT-6` reruns some and merges them in. `npm run verify:deployed` runs AT-10 against the live site. `npm run verify -- --heldout` runs AT-1H and AT-3H: the AT-1 and AT-3 checks on fixtures the prompts were never developed against (D-017).
 - Each acceptance test is a module `tests/at/atN.ts` exporting `run(ctx)`. `tests/lib/at.ts` gives it the app's own `GeminiService` on a cached transport, a judge, and an evidence writer.
 - Real API responses are cached under `tests/.cache/` (git-ignored), keyed by a hash of the request, so reruns cost nothing. `VERIFY_FRESH=1` ignores the cache. `tests/.cache/usage.jsonl` logs every real call for the usage report.
 - Meaning is graded by a judge model with written rubrics in `tests/judges/`; everything that can be checked exactly (counts, order, sides, original text, language) is checked exactly.

@@ -43,12 +43,31 @@ function median(values: number[]): number {
   return sorted[Math.floor(sorted.length / 2)] ?? 0;
 }
 
-export async function run(ctx: AtContext): Promise<AtResult> {
+/** Which fixtures to grade. The held-out set (tests/at/at1-heldout.ts) reuses every check below. */
+export interface MessageSet {
+  id: string;
+  title: string;
+  /** Path from the project root to a `TextMessageFixture[]` file. */
+  messages: string;
+  /** Path to a `PastedThreadFixture[]` file, or null to skip the thread checks. */
+  threads: string | null;
+}
+
+const DEFAULT_SET: MessageSet = {
+  id: ID,
+  title: TITLE,
+  messages: 'tests/fixtures/text/at1-messages.json',
+  threads: 'tests/fixtures/text/pasted-thread.json',
+};
+
+export const run = (ctx: AtContext): Promise<AtResult> => runSet(ctx, DEFAULT_SET);
+
+export async function runSet(ctx: AtContext, set: MessageSet): Promise<AtResult> {
   const startedAt = Date.now();
   const partner = partnerByCode(DEFAULT_PARTNER);
   const gemini = ctx.gemini();
-  const items = loadJson<TextMessageFixture[]>('tests/fixtures/text/at1-messages.json');
-  const threads = loadJson<PastedThreadFixture[]>('tests/fixtures/text/pasted-thread.json');
+  const items = loadJson<TextMessageFixture[]>(set.messages);
+  const threads = set.threads ? loadJson<PastedThreadFixture[]>(set.threads) : [];
 
   const failures: AtFailure[] = [];
   const latencies: number[] = [];
@@ -160,8 +179,8 @@ export async function run(ctx: AtContext): Promise<AtResult> {
   ];
   const ok = judgedPct >= JUDGE_BAR && exactPassed === exactChecks;
   return makeResult({
-    id: ID,
-    title: TITLE,
+    id: set.id,
+    title: set.title,
     startedAt,
     status: ok ? 'PASS' : 'FAIL',
     summary:

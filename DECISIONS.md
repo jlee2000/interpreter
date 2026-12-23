@@ -97,3 +97,9 @@ Choices made during the unattended run, each with what, why and the alternative.
 - **What:** utterances end after 700 ms of silence (the longest pause inside any test sentence is 440 ms); the half-duplex tail is 500 ms; speech synthesis is given 4 s to start and 4 s plus 180 ms per character to finish before the app stops waiting for it; an `AudioContext` that stays interrupted for more than 1 s ends the conversation with a "microphone was taken" message.
 - **Why:** each is the smallest value that passed the audio fixtures and the half-duplex proofs with a margin. They are constants at the top of their modules.
 - **Alternative:** expose them in Settings. Not worth the screen space until a real phone shows which ones need changing.
+
+## D-017: a held-out set measures the text features beside AT-1 and AT-3
+
+- **What:** two extra result rows, AT-1H and AT-3H, run the AT-1 and AT-3 checks (same judge, rubrics and bars) on 20 messages and 15 reply inputs written by an author who was not allowed to see the prompts, after the prompts were finished. No prompt is changed in response to them.
+- **Why:** the prompts were developed against the AT-1 and AT-3 fixtures, and the builder reported that some prompt examples had been written after reading them (three were near-copies of AT-1 reference answers; the orchestrator removed those and AT-1 still passed 20 of 20). A score on the development set says little about new messages. The held-out rows are the honest estimate.
+- **Alternative:** report AT-1 and AT-3 alone. Rejected: the report would overstate what was proven.
