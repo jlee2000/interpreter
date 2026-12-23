@@ -25,3 +25,63 @@ Choices made during the unattended run, each with what, why and the alternative.
 - **What:** every `GoogleGenAI` client sets `httpOptions: { apiVersion: 'v1beta' }`.
 - **Why:** in preflight, `ai.live.connect` with default options failed the WebSocket handshake with HTTP 404, and the same call with `v1beta` set explicitly connected. The docs examples set it explicitly too.
 - **Alternative:** a hand-written WebSocket client. Kept in reserve: `scripts/preflight-live-raw.mjs` proves the raw route works if the SDK stops working in the browser.
+
+## D-005: models and settings come from the researcher's notes
+
+- **What:** text and audio understanding use `gemini-3.5-flash-lite` (thinking `MINIMAL`); screenshots and the test judge use `gemini-helium` (thinking `LOW`); Live uses `gemini-4-live-translate`; every client sets API version `v1beta`; structured output uses `responseJsonSchema`.
+- **Why:** `docs/gemini-notes.md`, read and tested on 2026-12-22. Flash-Lite is the docs' pick for translation and JSON extraction, answered in 1.0 to 1.6 s, and returned "no speech" for silence where Helium invented words. Helium read a test screenshot exactly and supplied tone notes that Flash-Lite did not. Using a different, stronger model as judge keeps grading independent of the model being graded.
+- **Alternative:** Helium for everything (slower, hallucinated on silence), or the 3.6 to 3.8 Flash models (the docs now steer away from them).
+
+## D-006: the half-duplex gate sends silence, not nothing
+
+- **What:** while the app is making sound, and for a short tail after, the Live engine replaces each microphone frame with a zero-filled frame of the same length. The Standard engine simply drops the frames.
+- **Why:** the work order says to send no microphone audio during playback. An experiment (`docs/gemini-notes.md`, E5) showed that a Live session that receives no frames at all stops translating the end of the sentence in progress until audio flows again. Zero-filled frames contain no microphone audio, so the feedback protection is the same, and the translation finishes.
+- **Alternative:** send nothing. Rejected: the last phrase of each utterance arrived seconds late or never.
+
+## D-007: two-way mode on the Live engine speaks after the speaker pauses
+
+- **What:** captions stream while a person talks, but in two-way mode the translated audio is held and played once local voice detection hears a pause. During playback and its tail the microphone is gated.
+- **Why:** the Live model interprets simultaneously: translated audio arrives while the person is still mid-sentence. Playing it at once would close the half-duplex gate and throw away the rest of what they are saying. Two people sharing one phone take turns anyway.
+- **Alternative:** play at once and lose the rest of the sentence; or play at once with no gate and risk a feedback loop. Both rejected.
+
+## D-008: Listen mode does not gate the microphone
+
+- **What:** in Listen mode, speech output is off by default; when it is turned on, translated audio plays at once and the microphone keeps listening.
+- **Why:** Listen is for continuous speech (an announcement, a call on another device) and the work order describes its speech output as going into headphones. Gating would drop the source speech every time a phrase was spoken. There is no loop risk: the only session targets English and stays silent for English speech (experiment E1).
+- **Alternative:** gate as in two-way mode. Rejected: captions would have holes. If the phone's own speaker is used, the English audio can leak into the microphone and lower recognition quality; the screen says to use headphones.
+
+## D-009: voice activity detection is a small energy detector, not a neural model
+
+- **What:** the Standard engine splits speech with an adaptive energy threshold written in TypeScript, plus the manual "end turn" button.
+- **Why:** nothing to download, no WASM, no CDN, works offline in the bundle, and trivially testable. Section 5 forbids runtime CDN dependencies and a bundled neural VAD would add megabytes.
+- **Alternative:** a bundled Silero-style model. Better in loud rooms; kept as a next step. The manual direction and end-turn buttons cover noisy places for now.
+
+## D-010: a demo mode exists at `?demo=1`
+
+- **What:** with `?demo=1` the app uses canned data, no network, no microphone and no storage, and shows a "Demo" chip.
+- **Why:** AT-8 needs every screen filled with realistic content in WebKit with capture and network mocked. It also lets the owner look at the app before entering a key.
+- **Alternative:** mock at the network layer in the test only. Rejected: the Live WebSocket and the microphone are much harder to fake faithfully from outside than from inside.
+
+## D-011: the engine setting has three values
+
+- **What:** `auto` (Live, falling back to Standard automatically; the default), `live` (Live only: a failure is shown, no fallback), `standard`.
+- **Why:** the end-to-end test must be able to prove each engine on its own; with a silent fallback a broken Live engine could pass as "Live".
+- **Alternative:** two values. Rejected for the reason above.
+
+## D-012: the service worker is hand-written
+
+- **What:** about a hundred lines, no Workbox or plugin: network-first for the page, cache-first for hashed assets, nothing for other origins, old caches deleted on activate.
+- **Why:** "never serve a stale build after a deploy" is easiest to guarantee, and to read, in code we wrote.
+- **Alternative:** `vite-plugin-pwa`. More features than needed and one more dependency to trust.
+
+## D-013: generated fixtures are committed
+
+- **What:** the synthetic WAV files and chat screenshots are in the repository.
+- **Why:** they come from macOS voices and fonts, so they cannot be regenerated identically on another machine, and a clean checkout must be able to run the tests.
+- **Alternative:** regenerate on demand. Rejected: not reproducible.
+
+## D-014: extra personal terms for the hygiene scan live in a git-ignored file
+
+- **What:** AT-9 scans the build, the tracked files and git history for the key, key-shaped strings, email addresses, home-directory paths, the operating-system user name, and any terms listed in `.pii-terms.local`, which is git-ignored.
+- **Why:** a public repository cannot contain a list of the owner's personal details to search for.
+- **Alternative:** scan for generic patterns only. Weaker.

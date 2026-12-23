@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-23T03:13:13.918Z",
+  "results": [
+    {
+      "label": "gemini-3.5-flash-lite MINIMAL ja1.wav",
+      "ms": 10528,
+      "text": "{\n  \"detectedLanguage\": \"ja\",\n  \"transcript\": \"こんにちは。今日は天気もいいですね。駅まではどのくらいかかりますか?\",\n  \"translation\": \"Hello. The weather is nice today, isn't it? How long does it take to get to the station?\",\n  \"reading\": \"Konnichiwa. Kyou wa tenki mo ii desu ne. Eki made wa dono kurai kakarimasu ka?\"\n}",
+      "finishReason": "STOP",
+      "usage": {
+        "promptTokenCount": 210,
+        "candidatesTokenCount": 99,
+        "totalTokenCount": 309,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 62
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 148
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.5-flash-lite"
+    },
+    {
+      "label": "gemini-3.5-flash-lite MINIMAL en1.wav",
+      "ms": 1249,
+      "text": "{\n  \"detectedLanguage\": \"en\",\n  \"transcript\": \"Hello, nice to meet you. Where is the nearest train station?\",\n  \"translation\": \"こんにちは、はじめまして。一番近い駅はどこですか？\",\n  \"reading\": null\n}",
+      "finishReason": "STOP",
+      "usage": {
+        "promptTokenCount": 161,
+        "candidatesTokenCount": 57,
+        "totalTokenCount": 218,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 62
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 99
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.5-flash-lite"
+    },
+    {
+      "label": "gemini-3.5-flash-lite MINIMAL silence3s.wav",
+      "ms": 1066,
+      "text": "{\n  \"detectedLanguage\": \"none\",\n  \"transcript\": \"\",\n  \"translation\": \"\",\n  \"reading\": null\n}",
+      "finishReason": "STOP",
+      "usage": {
+        "promptTokenCount": 137,
+        "candidatesTokenCount": 30,
+        "totalTokenCount": 167,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 62
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 75
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.5-flash-lite"
+    },
+    {
+      "label": "gemini-helium MINIMAL ja1.wav",
+      "ms": 2488,
+      "text": "{\n  \"detectedLanguage\": \"ja\",\n  \"transcript\": \"こんにちは。今日は天気がいいですね。駅まではどのくらいかかりますか?\",\n  \"translation\": \"Hello. The weather is nice today, isn't it? How long does it take to get to the station?\",\n  \"reading\": \"Konnichiwa. Kyō wa tenki ga ii desu ne. Eki made wa dono kurai kakarimasu ka?\"\n}",
+      "finishReason": "STOP",
+      "usage": {
+        "promptTokenCount": 602,
+        "candidatesTokenCount": 110,
+        "totalTokenCount": 712,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 424
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 178
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 110
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-helium"
+    },
+    {
+      "label": "gemini-helium MINIMAL en1.wav",
+      "ms": 4811,
+      "text": "{\n  \"detectedLanguage\": \"en\",\n  \"transcript\": \"Hello, nice to meet you. Where is the nearest train station?\",\n  \"translation\": \"こんにちは、はじめまして。一番近い駅はどこですか？\",\n  \"reading\": \"Konnichiwa, hajimemashite. Ichiban chikai eki wa doko desu ka?\"\n}",
+      "finishReason": "STOP",
+      "usage": {
+        "promptTokenCount": 540,
+        "candidatesTokenCount": 92,
+        "totalTokenCount": 632,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 420
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 120
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 92
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-helium"
+    },
+    {
+      "label": "gemini-helium MINIMAL silence3s.wav",
+      "ms": 5695,
+      "text": "{\n  \"detectedLanguage\": \"ja\",\n  \"transcript\": \"大丈夫\",\n  \"translation\": \"Are you okay?\",\n  \"reading\": \"daijoubu\"\n}",
+      "finishReason": "STOP",
+      "usage": {
+        "promptTokenCount": 509,
+        "candidatesTokenCount": 53,
+        "totalTokenCount": 562,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 418
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 91
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 53
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-helium"
+    }
+  ]
+}

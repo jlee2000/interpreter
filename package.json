@@ -12,7 +12,12 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "verify": "tsx scripts/verify.ts",
+    "verify:deployed": "tsx scripts/verify.ts --deployed",
+    "fixtures:audio": "tsx scripts/fixtures/gen-audio.ts",
+    "fixtures:screens": "tsx scripts/fixtures/gen-screens.ts",
+    "icons": "tsx scripts/gen-icons.ts"
   },
   "dependencies": {
     "@google/genai": "^3.12.0",

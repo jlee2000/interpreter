@@ -25,7 +25,6 @@ const VERDICT_SCHEMA = {
     pass: { type: 'boolean' },
   },
   required: ['reason', 'pass'],
-  propertyOrdering: ['reason', 'pass'],
 };
 
 const rubricText = new Map<Rubric, string>();

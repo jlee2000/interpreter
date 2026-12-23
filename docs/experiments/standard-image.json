@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-23T03:13:49.311Z",
+  "results": [
+    {
+      "label": "gemini-helium MINIMAL chat-sample.png",
+      "ms": 7542,
+      "text": "{\n  \"gist\": \"A friend asks what time tomorrow's drinking party starts, and after confirming the time and location, mentions they might be a little late.\",\n  \"messages\": [\n    {\n      \"side\": \"them\",\n      \"original\": \"明日の飲み会、何時からだっけ？\",\n      \"translation\": \"What time does tomorrow's drinking party start again?\",\n      \"note\": \"だっけ is a casual ending used when trying to recall information one should already know.\"\n    },\n    {\n      \"side\": \"me\",\n      \"original\": \"7時からだよ！駅前の居酒屋ね\",\n      \"translation\": \"It starts at 7! At the izakaya in front of the station, okay?\",\n      \"note\": \"ね at the end is a soft way to confirm shared understanding or remind the listener.\"\n    },\n    {\n      \"side\": \"them\",\n      \"original\": \"了解〜ちょっと遅れるかも🙏\",\n      \"translation\": \"Got it~ I might be a little late\",\n      \"note\": \"了解〜 is casual, and かも is short for かもしれない (might).\"\n    },\n    {\n      \"side\": \"me\",\n      \"original\": \"大丈夫、先に始めてるね\",\n      \"translation\": \"No worries, I'll start without you.\",\n      \"note\": \"始めてる is a casual contraction of 始めている, and ね adds a friendly, reassuring tone.\"\n    }\n  ]\n}",
+      "finishReason": "STOP",
+      "usage": {
+        "promptTokenCount": 1493,
+        "candidatesTokenCount": 343,
+        "totalTokenCount": 1836,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 405
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 343
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-helium"
+    },
+    {
+      "label": "gemini-helium LOW chat-sample.png",
+      "ms": 6352,
+      "text": "{\n  \"gist\": \"Two friends confirm the time and location for tomorrow's drinking party, and one mentions they might be a little late.\",\n  \"messages\": [\n    {\n      \"side\": \"them\",\n      \"original\": \"明日の飲み会、何時からだっけ？\",\n      \"translation\": \"What time does tomorrow's drinking party start again?\",\n      \"note\": \"だっけ is a casual ending used when trying to recall something you were previously told.\"\n    },\n    {\n      \"side\": \"me\",\n      \"original\": \"7時からだよ！駅前の居酒屋ね\",\n      \"translation\": \"It starts at 7! At the izakaya in front of the station.\",\n      \"note\": null\n    },\n    {\n      \"side\": \"them\",\n      \"original\": \"了解〜ちょっと遅れるかも🙏\",\n      \"translation\": \"Got it~ I might be a little late🙏\",\n      \"note\": \"かも is a casual shortening of かもしれない (might/maybe).\"\n    },\n    {\n      \"side\": \"me\",\n      \"original\": \"大丈夫、先に始めてるね\",\n      \"translation\": \"No worries, I'll start without you.\",\n      \"note\": null\n    }\n  ]\n}",
+      "finishReason": "STOP",
+      "usage": {
+        "promptTokenCount": 1493,
+        "candidatesTokenCount": 298,
+        "totalTokenCount": 2394,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 405
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 298
+          }
+        ],
+        "thoughtsTokenCount": 603,
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-helium"
+    },
+    {
+      "label": "gemini-3.5-flash-lite MINIMAL chat-sample.png",
+      "ms": 1634,
+      "text": "{\n  \"gist\": \"They discuss the time and location for tomorrow's drinking party, and the other person lets me know they might be a little late.\",\n  \"messages\": [\n    {\n      \"side\": \"them\",\n      \"original\": \"明日の飲み会、何時からだっけ？\",\n      \"translation\": \"What time is tomorrow's drinking party again?\",\n      \"note\": null\n    },\n    {\n      \"side\": \"me\",\n      \"original\": \"7時からだよ！駅前の居酒屋ね\",\n      \"translation\": \"It's from 7! At the pub in front of the station, right?\",\n      \"note\": null\n    },\n    {\n      \"side\": \"them\",\n      \"original\": \"了解〜ちょっと遅れるかも🙏\",\n      \"translation\": \"Got it~ I might be a little late 🙏\",\n      \"note\": null\n    },\n    {\n      \"side\": \"me\",\n      \"original\": \"大丈夫、先に始めてるね\",\n      \"translation\": \"No problem, I'll start ahead of you\",\n      \"note\": null\n    }\n  ]\n}",
+      "finishReason": "STOP",
+      "usage": {
+        "promptTokenCount": 1155,
+        "candidatesTokenCount": 261,
+        "totalTokenCount": 1416,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 67
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1088
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.5-flash-lite"
+    }
+  ]
+}

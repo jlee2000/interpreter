@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-23T03:13:18.897Z",
+  "results": [
+    {
+      "label": "gemini-3.5-flash-lite MINIMAL text",
+      "ms": 1021,
+      "text": "{\n  \"translation\": \"昨日はありがとうございました。また来週お会いしましょう！\",\n  \"register\": \"polite\"\n}",
+      "finishReason": "STOP",
+      "usage": {
+        "promptTokenCount": 22,
+        "candidatesTokenCount": 30,
+        "totalTokenCount": 52,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 22
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.5-flash-lite"
+    },
+    {
+      "label": "gemini-helium MINIMAL text",
+      "ms": 2644,
+      "text": "{\n  \"translation\": \"昨日はありがとうございました。また来週お会いしましょう。\",\n  \"register\": \"polite\"\n}",
+      "finishReason": "STOP",
+      "usage": {
+        "promptTokenCount": 247,
+        "candidatesTokenCount": 40,
+        "totalTokenCount": 287,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 247
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 40
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-helium"
+    },
+    {
+      "label": "gemini-helium LOW text",
+      "ms": 1220,
+      "text": "{\n  \"translation\": \"昨日はありがとうございました。また来週お会いしましょう。\",\n  \"register\": \"polite\"\n}",
+      "finishReason": "STOP",
+      "usage": {
+        "promptTokenCount": 247,
+        "candidatesTokenCount": 40,
+        "totalTokenCount": 287,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 247
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 40
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-helium"
+    }
+  ]
+}

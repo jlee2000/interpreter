@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
-import { ROOT } from './env';
+import { ROOT, scrubFile } from './env';
 import { makeResult, runCommand, tail, VERIFICATION_DIR, type AtContext } from './at';
 import type { AtFailure, AtResult } from './types';
 
@@ -33,7 +33,8 @@ function collect(suite: PwSuite, trail: string[], out: Array<{ title: string; sp
   for (const child of suite.suites ?? []) collect(child, here, out);
 }
 
-const stripAnsi = (text: string) => text.replace(/\u001b\[[0-9;]*m/g, '');
+const ANSI = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, 'g');
+const stripAnsi = (text: string) => text.replace(ANSI, '');
 
 /**
  * Run one Playwright project and turn its JSON report into an AtResult.
@@ -70,6 +71,7 @@ export async function runPlaywrightProject(
   evidence.push(relative(ROOT, jsonFile));
 
   const report = JSON.parse(readFileSync(jsonFile, 'utf8')) as PwReport;
+  scrubFile(jsonFile); // the reporter writes absolute paths
   const specs: Array<{ title: string; spec: PwSpec }> = [];
   for (const suite of report.suites ?? []) collect(suite, [], specs);
 

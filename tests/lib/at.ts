@@ -100,10 +100,25 @@ export function readFixture(pathFromFixtures: string): Uint8Array {
   return new Uint8Array(readFileSync(resolve(FIXTURES, pathFromFixtures)));
 }
 
-/** Samples of a 16-bit PCM WAV file (44-byte header assumed, as the generators write). */
+/**
+ * Samples of a 16-bit PCM WAV file. Walks the RIFF chunks to find `data`:
+ * files written by `afconvert` pad the header to 4096 bytes, so never assume 44.
+ */
 export function wavSamples(bytes: Uint8Array): Int16Array {
-  const body = bytes.subarray(44);
-  return new Int16Array(body.buffer.slice(body.byteOffset, body.byteOffset + (body.byteLength & ~1)));
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const tag = (offset: number) => String.fromCharCode(...bytes.subarray(offset, offset + 4));
+  if (tag(0) !== 'RIFF' || tag(8) !== 'WAVE') throw new Error('Not a WAV file');
+  let offset = 12;
+  while (offset + 8 <= bytes.byteLength) {
+    const size = view.getUint32(offset + 4, true);
+    if (tag(offset) === 'data') {
+      const start = offset + 8;
+      const length = Math.min(size, bytes.byteLength - start) & ~1;
+      return new Int16Array(bytes.buffer.slice(bytes.byteOffset + start, bytes.byteOffset + start + length));
+    }
+    offset += 8 + size + (size % 2);
+  }
+  throw new Error('WAV file has no data chunk');
 }
 
 // ---------- Text comparison ----------
