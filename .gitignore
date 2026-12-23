@@ -1,0 +1,18 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Test output and cached API responses
+test-results/
+playwright-report/
+coverage/
+tests/.cache/
+
+# Local and OS files
+*.local
+.DS_Store
