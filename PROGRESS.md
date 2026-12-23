@@ -8,12 +8,12 @@ Run started 2026-12-22 (evening, local time).
 
 - [x] 0.1 Tool versions, `gh auth status`, `.env` key present, `say` Japanese voice, `afconvert`
 - [x] 0.2 `git init`, repo-local noreply author, first commit
-- [ ] 0.3 Public repository `interpreter` created, `origin` set, `main` pushed
-- [ ] 0.4 Pages workflow, Pages enabled for Actions, placeholder deployed, HTTPS confirmed
-- [ ] 0.5 One real Gemini text call, one Live translation session opened
-- [ ] 0.6 Playwright with Chromium and WebKit installed
-- [ ] 0.7 Subagent spawned, model recorded
-- [ ] 0.8 Preflight line printed
+- [x] 0.3 Public repository `interpreter` created, `origin` set, `main` pushed
+- [x] 0.4 Pages workflow, Pages enabled for Actions, placeholder deployed, HTTPS confirmed
+- [x] 0.5 One real Gemini text call, one Live translation session opened
+- [x] 0.6 Playwright with Chromium and WebKit installed
+- [x] 0.7 Subagent spawned, model recorded
+- [x] 0.8 Preflight line printed
 
 ### Preflight facts
 
@@ -22,7 +22,14 @@ Run started 2026-12-22 (evening, local time).
 - `.env` defines a non-empty `GEMINI_API_KEY` (39 characters, standard key shape). Value never printed.
 - `say` voices: `Kyoko` (ja_JP) plus several other ja_JP voices; `Samantha` and others for en_US. `afconvert` at `/usr/bin/afconvert`.
 - Subagent model env: `CLAUDE_CODE_SUBAGENT_MODEL=opus`, `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`.
-- Subagent self-reported model: (pending)
+- Subagent self-reported model: Opus 5.5, ID `claude-opus-5-5` (an Opus model, as required).
+- Repository: `https://github.com/jlee2000/interpreter` (public), `origin` over ssh, `main` pushed.
+- Pages: enabled with `build_type=workflow`; placeholder deployed by run 51233034906; `https://jlee2000.github.io/interpreter/` answers HTTP 200 over HTTPS.
+- Gemini text call: `gemini-3.8-flash` answered (about 6 s). Model choice for the app is the researcher's job in Milestone 1.
+- Gemini Live: the SDK's `ai.live.connect` with default client options failed the WebSocket handshake with HTTP 404. With `httpOptions: { apiVersion: 'v1beta' }` it reaches `setupComplete` in under 1 s. A raw WebSocket to the documented v1beta URL also works.
+- Live model: the docs page now names `gemini-4-live-translate` (stable) as the replacement for `gemini-3.5-live-translate-preview`. Both IDs reach `setupComplete` with this key today. See D-002.
+- Playwright 1.66.1 with Chromium and WebKit installed.
+- Preflight line printed: `PREFLIGHT PASSED: safe to leave. URL: https://jlee2000.github.io/interpreter/`
 
 ## Milestone 1: foundations
 
