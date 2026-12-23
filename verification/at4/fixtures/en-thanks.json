@@ -1,0 +1,66 @@
+{
+  "id": "en-thanks",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "Thank you so much for showing us around today. We had a really great time.",
+      "referenceTranslation": "今日は案内してくださって本当にありがとうございました。すごく楽しかったです。",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Thank you so much for showing us around today. We had a really great time.",
+          "translation": "今日は案内してくれて本当にありがとうございました。とても楽しかったです。"
+        }
+      ],
+      "original": "Thank you so much for showing us around today. We had a really great time.",
+      "translation": "今日は案内してくれて本当にありがとうございました。とても楽しかったです。",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the meaning and polite tone of the source text, with only minor wording differences from the reference that are completely natural."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0.08,
+      "endSec": 4.64,
+      "durationSec": 4.56,
+      "direction": "auto",
+      "rowIds": [
+        "std-7b2d5d42-3aef-4a34-9a7c-82297d708300"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Thank you so much for showing us around today. We had a really great time.",
+        "translation": "今日は案内してくれて本当にありがとうございました。とても楽しかったです。"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Thank you so much for showing us around today. We had a really great time.",
+      "translation": "今日は案内してくれて本当にありがとうございました。とても楽しかったです。"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

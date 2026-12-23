@@ -1,0 +1,66 @@
+{
+  "id": "en-small-talk",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "It's been so cold this week. I can't believe the year is almost over already.",
+      "referenceTranslation": "今週はすごく寒いですね。もう年末だなんて信じられません。",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "It's been so cold this week. I can't believe the year is almost over already.",
+          "translation": "今週はずっと寒かったですね。もう今年も終わりなんて信じられません。"
+        }
+      ],
+      "original": "It's been so cold this week. I can't believe the year is almost over already.",
+      "translation": "今週はずっと寒かったですね。もう今年も終わりなんて信じられません。",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately and naturally conveys both facts and the polite tone of the source."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 4.86,
+      "durationSec": 4.86,
+      "direction": "auto",
+      "rowIds": [
+        "std-4f2fd7dc-4aea-4cf6-bcec-32da6e837a62"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "It's been so cold this week. I can't believe the year is almost over already.",
+        "translation": "今週はずっと寒かったですね。もう今年も終わりなんて信じられません。"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "It's been so cold this week. I can't believe the year is almost over already.",
+      "translation": "今週はずっと寒かったですね。もう今年も終わりなんて信じられません。"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

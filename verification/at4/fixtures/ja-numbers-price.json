@@ -1,0 +1,66 @@
+{
+  "id": "ja-numbers-price",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "チケットは大人2枚で3,400円、子ども1枚で800円、合計4,200円になります。",
+      "referenceTranslation": "Two adult tickets come to 3,400 yen and one child ticket is 800 yen, so that's 4,200 yen in total.",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "チケットは大人2枚で3400円、子供1枚で800円、合計4200円になります。",
+          "translation": "The tickets are 3,400 yen for 2 adults and 800 yen for 1 child, for a total of 4,200 yen."
+        }
+      ],
+      "original": "チケットは大人2枚で3400円、子供1枚で800円、合計4200円になります。",
+      "translation": "The tickets are 3,400 yen for 2 adults and 800 yen for 1 child, for a total of 4,200 yen.",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys all facts, quantities, prices, and the total in a natural, polite tone matching the source."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0.02,
+      "endSec": 9.22,
+      "durationSec": 9.2,
+      "direction": "auto",
+      "rowIds": [
+        "std-fb456949-d693-4fa2-bb49-fe0ebe9b47a1"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "チケットは大人2枚で3400円、子供1枚で800円、合計4200円になります。",
+        "translation": "The tickets are 3,400 yen for 2 adults and 800 yen for 1 child, for a total of 4,200 yen."
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "チケットは大人2枚で3400円、子供1枚で800円、合計4200円になります。",
+      "translation": "The tickets are 3,400 yen for 2 adults and 800 yen for 1 child, for a total of 4,200 yen."
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

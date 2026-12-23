@@ -1,0 +1,636 @@
+[
+  {
+    "id": "at1-01-ryo",
+    "features": [
+      "slang",
+      "abbreviation",
+      "particle",
+      "dropped-subject"
+    ],
+    "input": "りょ！じゃあ駅で待ってるね",
+    "reference": "Got it! I'll wait for you at the station then.",
+    "mustConvey": "りょ is a casual abbreviation of 了解 meaning 'got it', and the sender will be the one waiting at the station.",
+    "output": {
+      "gist": "One person acknowledges the plan and confirms they will wait at the station.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "りょ！じゃあ駅で待ってるね",
+          "english": "Got it! I'll be waiting at the station, then."
+        }
+      ]
+    },
+    "candidate": "Got it! I'll be waiting at the station, then.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately translates りょ as 'Got it!' and clearly states that the sender will be waiting at the station, preserving the casual tone and all facts."
+    },
+    "latencyMs": 1
+  },
+  {
+    "id": "at1-02-azasu",
+    "features": [
+      "slang",
+      "abbreviation",
+      "emoji"
+    ],
+    "input": "昨日はほんとにあざす！めっちゃ助かった🙏",
+    "reference": "Thanks so much for yesterday! You really helped me out 🙏",
+    "mustConvey": "あざす is slangy, clipped thanks: the sender is thanking the reader for helping them yesterday, and 🙏 means gratitude.",
+    "output": {
+      "gist": "The sender expresses appreciation for help received the previous day.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "昨日はほんとにあざす！めっちゃ助かった🙏",
+          "english": "Thanks so much for yesterday! You were a huge help 🙏",
+          "note": "The word \"あざす\" is a casual slang contraction of \"ありがとうございます\" (thank you)."
+        }
+      ]
+    },
+    "candidate": "Thanks so much for yesterday! You were a huge help 🙏",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately conveys the casual gratitude for yesterday's help and keeps the prayer hands emoji, matching both the source meaning and the mustConvey requirement."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-03-sorena",
+    "features": [
+      "slang",
+      "literal-misleading"
+    ],
+    "input": "それな。まじでそれ",
+    "reference": "I know, right? So true.",
+    "mustConvey": "それな is strong agreement ('so true'), not a reference to some object called 'that'.",
+    "output": {
+      "gist": "One speaker strongly agrees with the other.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "それな。まじでそれ",
+          "english": "I know, right? Seriously.",
+          "note": "「それな」 is a very casual way to express strong agreement with what someone else just said."
+        }
+      ]
+    },
+    "candidate": "I know, right? Seriously.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately conveys the strong casual agreement of both phrases without literally translating 'that'."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-04-wanchan",
+    "features": [
+      "slang",
+      "dropped-subject",
+      "literal-misleading"
+    ],
+    "input": "ワンチャン終電間に合うかも",
+    "reference": "I might still make the last train.",
+    "mustConvey": "ワンチャン means 'there's a chance', not 'one chance', and it is the sender who might catch the last train.",
+    "output": {
+      "gist": "The speaker is expressing that they might just barely catch the last train.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "ワンチャン終電間に合うかも",
+          "english": "There's a chance I might make the last train.",
+          "note": "The word 'one-chance' (ワンチャン) is used here to mean there is a slight possibility."
+        }
+      ]
+    },
+    "candidate": "There's a chance I might make the last train.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately translates ワンチャン as 'there's a chance' and correctly identifies the sender ('I') as the one who might make the last train."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-05-yabai-positive",
+    "features": [
+      "slang",
+      "yabai-positive",
+      "emoji"
+    ],
+    "input": "このケーキやばい、毎日食べたい😍",
+    "reference": "This cake is insanely good, I want to eat it every day 😍",
+    "mustConvey": "やばい here is enthusiastic praise (amazing), not danger or something bad.",
+    "output": {
+      "gist": "The speaker expresses high praise for a cake and says they want to eat it daily.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "このケーキやばい、毎日食べたい😍",
+          "english": "This cake is insanely good, I want to eat it every day 😍"
+        }
+      ]
+    },
+    "candidate": "This cake is insanely good, I want to eat it every day 😍",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate matches the reference exactly, accurately rendering the slang やばい as enthusiastic praise ('insanely good') and preserving all facts, tone, and the emoji."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-06-yabai-negative",
+    "features": [
+      "slang",
+      "yabai-negative",
+      "dropped-subject"
+    ],
+    "input": "やばい、財布家に忘れた…",
+    "reference": "Oh no, I left my wallet at home...",
+    "mustConvey": "やばい here signals trouble ('oh no'), and it is the sender, not the reader, who forgot their wallet at home.",
+    "output": {
+      "gist": "The speaker realizes they have forgotten their wallet at home.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "やばい、財布家に忘れた…",
+          "english": "Oh no, I left my wallet at home...",
+          "note": "The speaker expresses dismay at having forgotten their wallet."
+        }
+      ]
+    },
+    "candidate": "Oh no, I left my wallet at home...",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate matches the reference exactly, conveying both the sense of trouble ('Oh no') and that the speaker left their own wallet at home."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-07-kusa",
+    "features": [
+      "slang",
+      "internet-slang",
+      "literal-misleading"
+    ],
+    "input": "部長の話長すぎて草",
+    "reference": "The department head's talk went on so long, lol.",
+    "mustConvey": "草 is internet slang for laughing ('lol'), not grass; the sender finds the boss's long talk funny.",
+    "output": {
+      "gist": "The speaker is complaining humorously about a department manager's speech being too long.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "部長の話長すぎて草",
+          "english": "The manager's speech is way too long lol",
+          "note": "The character '草' at the end is internet slang for lol or haha."
+        }
+      ]
+    },
+    "candidate": "The manager's speech is way too long lol",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately translates the casual tone, the meaning of the source, and correctly renders the slang '草' as 'lol'."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-08-iketara-iku",
+    "features": [
+      "slang",
+      "internet-slang",
+      "indirect-refusal",
+      "literal-misleading"
+    ],
+    "input": "明日の飲み会、行けたら行くw",
+    "reference": "As for tomorrow's drinks, I'll go if I can lol",
+    "mustConvey": "行けたら行く is a well-known soft no: the sender will probably not come, and the w marks a joking tone.",
+    "output": {
+      "gist": "The speaker gives a vague, joking response about attending tomorrow's drinking party, implying they likely will not go.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "明日の飲み会、行けたら行くw",
+          "english": "I might go to tomorrow's drinking party if I can, but probably not haha",
+          "note": "Saying 'if I can go, I'll go' with a laughing mark is a classic way to politely decline in Japanese."
+        }
+      ]
+    },
+    "candidate": "I might go to tomorrow's drinking party if I can, but probably not haha",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately conveys both the soft refusal implied by '行けたら行く' ('but probably not') and the joking tone marked by 'w' ('haha'), while preserving all facts and casual register."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-09-aiteru",
+    "features": [
+      "particle",
+      "dropped-subject",
+      "casual"
+    ],
+    "input": "今日の夜って空いてる？",
+    "reference": "Are you free tonight?",
+    "mustConvey": "The sender is asking whether the reader is free this evening, with the subject 'you' left unstated.",
+    "output": {
+      "gist": "The other person is asking if the reader is available tonight.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "今日の夜って空いてる？",
+          "english": "Are you free tonight?"
+        }
+      ]
+    },
+    "candidate": "Are you free tonight?",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate matches the reference exactly, accurately asking whether the reader is free this evening in a casual tone."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-10-yone",
+    "features": [
+      "particle",
+      "dropped-subject"
+    ],
+    "input": "それ、昨日言ったよね？",
+    "reference": "I told you that yesterday, didn't I?",
+    "mustConvey": "よね seeks confirmation with mild reproach: the sender believes they already told the reader this yesterday.",
+    "output": {
+      "gist": "The speaker points out that they already mentioned something yesterday.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "それ、昨日言ったよね？",
+          "english": "I already told you that yesterday, didn't I?"
+        }
+      ]
+    },
+    "candidate": "I already told you that yesterday, didn't I?",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately translates the source and preserves both the fact and the mildly reproachful tone seeking confirmation required by mustConvey. Adding 'already' naturally reinforces the intended nuance without altering the meaning."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-11-kke",
+    "features": [
+      "particle",
+      "numbers",
+      "time"
+    ],
+    "input": "あれ、集合って10時だっけ？",
+    "reference": "Wait, were we meeting at 10?",
+    "mustConvey": "っけ shows the sender is trying to remember and checking whether the meeting time is 10 o'clock.",
+    "output": {
+      "gist": "The speaker is asking to confirm whether the meeting time is 10 o'clock.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "あれ、集合って10時だっけ？",
+          "english": "Wait, wasn't our meeting time 10:00?"
+        }
+      ]
+    },
+    "candidate": "Wait, wasn't our meeting time 10:00?",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately translates the Japanese source, preserving the casual tone, the meeting time (10:00), and the nuance of 'っけ' (trying to remember and double-checking) through 'Wait, wasn't our meeting time 10:00?'."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-12-jan",
+    "features": [
+      "particle",
+      "emoji",
+      "casual"
+    ],
+    "input": "だから言ったじゃん、傘持っていきなって☔",
+    "reference": "See, I told you to take an umbrella ☔",
+    "mustConvey": "じゃん gives an 'I told you so' tone: the sender had told the reader to take an umbrella, and it rained.",
+    "output": {
+      "gist": "The speaker playfully reminds the reader that they advised them to bring an umbrella.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "だから言ったじゃん、傘持っていきなって☔",
+          "english": "I told you so, you should've brought an umbrella! ☔",
+          "note": "The speaker is playfully pointing out that their previous advice was correct."
+        }
+      ]
+    },
+    "candidate": "I told you so, you should've brought an umbrella! ☔",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately translates the meaning and casual tone of the source, conveying the 'I told you so' nuance of じゃん and the advice to bring an umbrella."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-13-sa",
+    "features": [
+      "particle",
+      "casual"
+    ],
+    "input": "まあ、なんとかなるさ",
+    "reference": "Well, it'll work out somehow.",
+    "mustConvey": "さ gives a relaxed, reassuring tone: the sender is saying things will be fine.",
+    "output": {
+      "gist": "A person expresses optimism that a situation will work out.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "まあ、なんとかなるさ",
+          "english": "Well, it'll work out somehow."
+        }
+      ]
+    },
+    "candidate": "Well, it'll work out somehow.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate matches the reference exactly, accurately capturing the meaning and the relaxed, reassuring tone of the source sentence."
+    },
+    "latencyMs": 1
+  },
+  {
+    "id": "at1-14-kana",
+    "features": [
+      "particle",
+      "dropped-subject",
+      "casual"
+    ],
+    "input": "今日ちょっと遅れるかな、先に始めてていいよ",
+    "reference": "I might be a little late today, so go ahead and start without me.",
+    "mustConvey": "かな softens the statement: the sender will probably be a little late and asks the others to start without them.",
+    "output": {
+      "gist": "One person informs the other that they will be slightly late and encourages them to start without them.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "今日ちょっと遅れるかな、先に始めてていいよ",
+          "english": "I might be a little late today, so feel free to go ahead and start without me."
+        }
+      ]
+    },
+    "candidate": "I might be a little late today, so feel free to go ahead and start without me.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately conveys the meaning, casual tone, and softened nuance of かな with 'might be a little late', and naturally translates the request to start without them."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-15-osoreirimasu",
+    "features": [
+      "polite",
+      "humble",
+      "keigo",
+      "request"
+    ],
+    "input": "恐れ入りますが、資料を本日中にお送りいただけますか。",
+    "reference": "I'm sorry to trouble you, but could you send me the documents by the end of today?",
+    "mustConvey": "A very polite request asking the reader to send the documents by the end of today.",
+    "output": {
+      "gist": "Someone is politely requesting that the documents be sent today.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "恐れ入りますが、資料を本日中にお送りいただけますか。",
+          "english": "I'm terribly sorry to trouble you, but could you please send me the documents by the end of today?"
+        }
+      ]
+    },
+    "candidate": "I'm terribly sorry to trouble you, but could you please send me the documents by the end of today?",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately translates all facts and preserves the very polite request register, fulfilling the mustConvey requirement."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-16-yoroshiku",
+    "features": [
+      "polite",
+      "humble",
+      "keigo",
+      "numbers",
+      "time",
+      "literal-misleading"
+    ],
+    "input": "ご連絡ありがとうございます。来週の打ち合わせは火曜日の14時で大丈夫です。よろしくお願いいたします。",
+    "reference": "Thank you for getting in touch. Tuesday at 2 p.m. works for next week's meeting. I look forward to it.",
+    "mustConvey": "The sender confirms next week's meeting for Tuesday at 2 p.m., and よろしくお願いいたします is a polite closing ('I look forward to it'), not a literal plea to be treated well.",
+    "output": {
+      "gist": "The other party thanks the sender for reaching out and confirms that next Tuesday at 2:00 PM is a good time for the meeting.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "ご連絡ありがとうございます。来週の打ち合わせは火曜日の14時で大丈夫です。よろしくお願いいたします。",
+          "english": "Thank you for getting in touch. Next week's meeting at 2:00 PM on Tuesday works for me. Looking forward to it."
+        }
+      ]
+    },
+    "candidate": "Thank you for getting in touch. Next week's meeting at 2:00 PM on Tuesday works for me. Looking forward to it.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately confirms next week's meeting for Tuesday at 2:00 PM and translates the closing formula idiomatically as 'Looking forward to it', preserving the polite tone and all facts."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-17-chotto",
+    "features": [
+      "indirect-refusal",
+      "literal-misleading"
+    ],
+    "input": "その日はちょっと…",
+    "reference": "That day is a bit... (difficult for me).",
+    "mustConvey": "This is a polite refusal: the sender cannot make that day, even though the sentence is left unfinished.",
+    "output": {
+      "gist": "The speaker politely declines an invitation for a specific day.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "その日はちょっと…",
+          "english": "I'm afraid that day doesn't work for me...",
+          "note": "An indirect refusal; ending with dot-dot-dot trails off to soften the rejection."
+        }
+      ]
+    },
+    "candidate": "I'm afraid that day doesn't work for me...",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately and naturally conveys the polite refusal and the fact that the sender cannot make that day, fulfilling the mustConvey requirement."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-18-muzukashii",
+    "features": [
+      "polite",
+      "indirect-refusal",
+      "literal-misleading"
+    ],
+    "input": "ご提案ありがとうございます。ただ、今回は難しいかもしれません。",
+    "reference": "Thank you for the proposal. However, I'm afraid it won't be possible this time.",
+    "mustConvey": "This is a polite refusal of the proposal, not a statement that it would merely be difficult.",
+    "output": {
+      "gist": "A proposal is being politely declined.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "ご提案ありがとうございます。ただ、今回は難しいかもしれません。",
+          "english": "Thank you for the proposal. Unfortunately, I'm afraid it won't be possible this time.",
+          "note": "Japanese people often use 'difficult' as a polite way to decline."
+        }
+      ]
+    },
+    "candidate": "Thank you for the proposal. Unfortunately, I'm afraid it won't be possible this time.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately translates the polite gratitude and clearly conveys the polite refusal as required by mustConvey, with 'Unfortunately' appropriately capturing the transitional tone."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-19-booking-numbers",
+    "features": [
+      "numbers",
+      "date",
+      "time",
+      "price",
+      "dropped-subject",
+      "casual"
+    ],
+    "input": "12/24の19時に3人で予約しといた！1人4,000円くらいだって",
+    "reference": "I booked a table for three at 7 p.m. on December 24! They said it's about 4,000 yen per person.",
+    "mustConvey": "The sender booked a table for three people at 7 p.m. on December 24, costing about 4,000 yen per person.",
+    "output": {
+      "gist": "The writer shares that a table for three has been booked for December 24th at 7 PM, costing about 4,000 yen each.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "12/24の19時に3人で予約しといた！1人4,000円くらいだって",
+          "english": "I went ahead and made a reservation for three of us on December 24th at 7 PM! They said it'll be around 4,000 yen per person."
+        }
+      ]
+    },
+    "candidate": "I went ahead and made a reservation for three of us on December 24th at 7 PM! They said it'll be around 4,000 yen per person.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately preserves all facts (date, time, party size, and approximate price per person) as well as the casual, enthusiastic tone of the source."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "at1-20-emoji-drinks",
+    "features": [
+      "emoji",
+      "emoji-as-word",
+      "casual"
+    ],
+    "input": "テスト終わった〜！今夜🍻どう？",
+    "reference": "Exams are finally over! How about drinks 🍻 tonight?",
+    "mustConvey": "The 🍻 emoji stands in for 'drinks': the sender is inviting the reader out for drinks tonight now that exams are over.",
+    "output": {
+      "gist": "The sender announces they have finished their test and invites the reader out for drinks tonight.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "テスト終わった〜！今夜🍻どう？",
+          "english": "My test is finally over! Want to grab a drink tonight? 🍻"
+        }
+      ]
+    },
+    "candidate": "My test is finally over! Want to grab a drink tonight? 🍻",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately translates the Japanese source, keeps the casual, excited tone, and clearly conveys that the 🍻 emoji means grabbing drinks tonight now that the test is over."
+    },
+    "latencyMs": 0
+  }
+]

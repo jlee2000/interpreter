@@ -1,0 +1,11 @@
+two-way, real gate (tests/at6/live.test.ts (1)/(2) setup)  playback windows  4, played 16500 ms, frames in windows  366, LEAKED   0, rows 4 for 4 utterances; silent gaps between windows (ms) 4750,2750,5250
+two-way, one audio stream per session (as the real API)    playback windows  4, played  9000 ms, frames in windows  212, LEAKED   0, rows 4 for 4 utterances; silent gaps between windows (ms) 6500,5000,6500
+two-way, one stream, 1.5 s pause inside each translation   playback windows  4, played  9000 ms, frames in windows  220, LEAKED   0, rows 4 for 4 utterances; silent gaps between windows (ms) 6300,5000,6300
+   first played chunks (ms from t0): 3500-3750 3750-4000 4000-4250 4250-4500 4500-4750 4750-5000 5000-5250 5450-5700 12000-12250 12250-12500 12500-12750 12750-13000 13000-13250 13250-13500
+two-way, one stream, 3 s pause inside each translation     playback windows  8, played  9000 ms, frames in windows  252, LEAKED   0, rows 4 for 4 utterances; silent gaps between windows (ms) 1700,4800,1200,3800,1700,4800,1200
+   first played chunks (ms from t0): 3500-3750 3750-4000 4000-4250 4250-4500 4500-4750 4750-5000 5000-5250 6950-7200 12000-12250 12250-12500 12500-12750 12750-13000 13000-13250 13250-13500
+two-way, both sockets dropped (1006) mid-playback          playback windows  4, played 16500 ms, frames in windows  366, LEAKED   0, rows 4 for 4 utterances; silent gaps between windows (ms) 4750,2750,5250
+two-way, goAway on both sessions mid-playback              playback windows  4, played 16500 ms, frames in windows  436, LEAKED   0, rows 4 for 4 utterances; silent gaps between windows (ms) 4750,2750,5250
+two-way, direction forced to-partner mid-playback          playback windows  2, played  7500 ms, frames in windows  168, LEAKED   0, rows 2 for 4 utterances; silent gaps between windows (ms) 12250
+two-way, Stop then Start (new engine, new gate) mid-playback playback windows  4, played 13450 ms, frames in windows  360, LEAKED   0, rows 4 for 4 utterances; silent gaps between windows (ms) 5000,2750,5250
+listen mode, speech output on (D-008: no gate by design)   playback windows  4, played 19000 ms, frames in windows  208, LEAKED 132, rows 4 for 4 utterances; silent gaps between windows (ms) 3750,2750,3750

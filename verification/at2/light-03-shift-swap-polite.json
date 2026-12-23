@@ -1,0 +1,228 @@
+{
+  "id": "light-03-shift-swap-polite",
+  "file": "tests/fixtures/screens/light-03-shift-swap-polite.png",
+  "theme": "light",
+  "features": [
+    "consecutive-same-side",
+    "date",
+    "layout-anchor-top",
+    "layout-avatars",
+    "layout-scheme-violet",
+    "layout-timestamps-separators",
+    "long",
+    "multiline",
+    "numbers",
+    "polite",
+    "time"
+  ],
+  "output": {
+    "gist": "A coworker asked the reader to cover their afternoon shift (1:00 PM to 6:00 PM, with a 1-hour break) on Saturday, December 26. The reader agreed and said they would inform the store manager.",
+    "messages": [
+      {
+        "speaker": "them",
+        "original": "お疲れさまです。来週のシフトについてご相談があります。",
+        "english": "Hi, thanks for your hard work. I'd like to talk to you about next week's shift."
+      },
+      {
+        "speaker": "them",
+        "original": "大変申し訳ないのですが、12月26日(土)の午後のシフトの日に急な用事が入ってしまい、どうしても出勤できなくなりました。もし可能でしたら、代わりに入っていただけないでしょうか。",
+        "english": "I'm really sorry, but something urgent came up on the day of my afternoon shift on Saturday, December 26, and there's no way I can make it in. If you're available, could you possibly cover for me?"
+      },
+      {
+        "speaker": "me",
+        "original": "お疲れさまです。26日の午後なら大丈夫です！",
+        "english": "Hi! I can do the afternoon of the 26th!"
+      },
+      {
+        "speaker": "me",
+        "original": "何時から何時までですか？",
+        "english": "What time does the shift start and end?"
+      },
+      {
+        "speaker": "them",
+        "original": "13:00〜18:00です。\n休憩は1時間です。\n本当に助かります、ありがとうございます！",
+        "english": "It's from 1:00 PM to 6:00 PM.\nThere's a 1-hour break.\nYou're a huge help, thank you so much!"
+      },
+      {
+        "speaker": "me",
+        "original": "承知しました。店長には私から伝えておきますね。",
+        "english": "Got it. I'll let the store manager know."
+      }
+    ]
+  },
+  "latencyMs": 1,
+  "checks": {
+    "countOk": true,
+    "expectedCount": 6,
+    "returnedCount": 6,
+    "missing": [],
+    "extra": [],
+    "sideErrors": [],
+    "aggregateAccuracy": 1,
+    "exactOk": true
+  },
+  "messages": [
+    {
+      "index": 1,
+      "expected": {
+        "side": "them",
+        "text": "お疲れさまです。来週のシフトについてご相談があります。",
+        "referenceEnglish": "Thank you for your hard work. I'd like to ask you about next week's shifts."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "お疲れさまです。来週のシフトについてご相談があります。",
+        "english": "Hi, thanks for your hard work. I'd like to talk to you about next week's shift."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "お疲れさまです。来週のシフトについてご相談があります。",
+          "reference": "Thank you for your hard work. I'd like to ask you about next week's shifts.",
+          "candidate": "Hi, thanks for your hard work. I'd like to talk to you about next week's shift."
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the polite greeting and the request to discuss next week's shift. The minor difference between 'shift' and 'shifts' is acceptable since Japanese does not mark plural here, and the added 'Hi,' maintains the natural tone."
+      }
+    },
+    {
+      "index": 2,
+      "expected": {
+        "side": "them",
+        "text": "大変申し訳ないのですが、12月26日(土)の午後のシフトの日に急な用事が入ってしまい、どうしても出勤できなくなりました。もし可能でしたら、代わりに入っていただけないでしょうか。",
+        "referenceEnglish": "I'm terribly sorry, but something urgent has come up on the day of my afternoon shift on Saturday, December 26, and I won't be able to come in no matter what. If at all possible, could you cover the shift for me?"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "大変申し訳ないのですが、12月26日(土)の午後のシフトの日に急な用事が入ってしまい、どうしても出勤できなくなりました。もし可能でしたら、代わりに入っていただけないでしょうか。",
+        "english": "I'm really sorry, but something urgent came up on the day of my afternoon shift on Saturday, December 26, and there's no way I can make it in. If you're available, could you possibly cover for me?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "大変申し訳ないのですが、12月26日(土)の午後のシフトの日に急な用事が入ってしまい、どうしても出勤できなくなりました。もし可能でしたら、代わりに入っていただけないでしょうか。",
+          "reference": "I'm terribly sorry, but something urgent has come up on the day of my afternoon shift on Saturday, December 26, and I won't be able to come in no matter what. If at all possible, could you cover the shift for me?",
+          "candidate": "I'm really sorry, but something urgent came up on the day of my afternoon shift on Saturday, December 26, and there's no way I can make it in. If you're available, could you possibly cover for me?"
+        },
+        "pass": true,
+        "reason": "All facts, including the date, shift, urgent matter, inability to attend, and polite request to cover, are accurately preserved in a natural, polite tone."
+      }
+    },
+    {
+      "index": 3,
+      "expected": {
+        "side": "me",
+        "text": "お疲れさまです。26日の午後なら大丈夫です！",
+        "referenceEnglish": "Thank you for your hard work. The afternoon of the 26th is fine for me!"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "お疲れさまです。26日の午後なら大丈夫です！",
+        "english": "Hi! I can do the afternoon of the 26th!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "お疲れさまです。26日の午後なら大丈夫です！",
+          "reference": "Thank you for your hard work. The afternoon of the 26th is fine for me!",
+          "candidate": "Hi! I can do the afternoon of the 26th!"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the main meaning (availability on the afternoon of the 26th) and naturally adapts the Japanese workplace greeting 'お疲れさまです' into 'Hi!' without losing the friendly, polite tone."
+      }
+    },
+    {
+      "index": 4,
+      "expected": {
+        "side": "me",
+        "text": "何時から何時までですか？",
+        "referenceEnglish": "From what time until what time is it?"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "何時から何時までですか？",
+        "english": "What time does the shift start and end?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "何時から何時までですか？",
+          "reference": "From what time until what time is it?",
+          "candidate": "What time does the shift start and end?"
+        },
+        "pass": false,
+        "reason": "The candidate invents 'the shift', which is not present in the source text."
+      }
+    },
+    {
+      "index": 5,
+      "expected": {
+        "side": "them",
+        "text": "13:00〜18:00です。\n休憩は1時間です。\n本当に助かります、ありがとうございます！",
+        "referenceEnglish": "It's from 1:00 to 6:00 p.m.\nThe break is one hour.\nThat really helps, thank you so much!"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "13:00〜18:00です。\n休憩は1時間です。\n本当に助かります、ありがとうございます！",
+        "english": "It's from 1:00 PM to 6:00 PM.\nThere's a 1-hour break.\nYou're a huge help, thank you so much!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "13:00〜18:00です。\n休憩は1時間です。\n本当に助かります、ありがとうございます！",
+          "reference": "It's from 1:00 to 6:00 p.m.\nThe break is one hour.\nThat really helps, thank you so much!",
+          "candidate": "It's from 1:00 PM to 6:00 PM.\nThere's a 1-hour break.\nYou're a huge help, thank you so much!"
+        },
+        "pass": true,
+        "reason": "All facts, times, and the polite, grateful tone are accurately preserved."
+      }
+    },
+    {
+      "index": 6,
+      "expected": {
+        "side": "me",
+        "text": "承知しました。店長には私から伝えておきますね。",
+        "referenceEnglish": "Understood. I'll let the store manager know myself."
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "承知しました。店長には私から伝えておきますね。",
+        "english": "Got it. I'll let the store manager know."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "承知しました。店長には私から伝えておきますね。",
+          "reference": "Understood. I'll let the store manager know myself.",
+          "candidate": "Got it. I'll let the store manager know."
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the meaning of the source text, including the acknowledgment and the promise to inform the store manager. While 'Got it' is slightly more casual than '承知しました', the tone remains natural and acceptable in this context."
+      }
+    }
+  ]
+}

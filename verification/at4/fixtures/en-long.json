@@ -1,0 +1,66 @@
+{
+  "id": "en-long",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "When you get off the train at Kyoto Station, take the central exit, walk past the big bookstore on your left, and go down the escalator to the bus terminal, where you want the bus heading toward the zoo, and if it looks too crowded, just wait for the next one, because they come every ten minutes or so and the ride itself only takes about twenty minutes, so you should still get there well before the gates close.",
+      "referenceTranslation": "京都駅で電車を降りたら中央口から出て、左手にある大きな本屋さんの前を通り過ぎ、エスカレーターでバスターミナルまで下りてください。動物園方面行きのバスに乗ればいいんですが、混んでいるようなら次のバスを待てば大丈夫です。10分おきくらいに来ますし、乗っている時間も20分ほどなので、閉園よりずっと前に着けるはずです。",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "When you get off the train at Kyoto Station, take the central exit, walk past the big bookstore on your left, and go down the escalator to the bus terminal, where you want the bus heading toward the zoo, and if it looks too crowded, just wait for the next one, because they come every 10 minutes or so and the ride itself only takes about 20 minutes, so you should still get there well before the gates close.",
+          "translation": "京都駅で電車を降りたら中央出口を出て、左手の大きな書店の前を通り過ぎ、エスカレーターを下ってバスターミナルへ行き、動物園行きのバスに乗ってください。もし混雑しすぎているなら、次のを待ってください。10分おきくらいに来ますし、乗車時間自体も20分ほどなので、門が閉まる前には十分に間に合うはずです。"
+        }
+      ],
+      "original": "When you get off the train at Kyoto Station, take the central exit, walk past the big bookstore on your left, and go down the escalator to the bus terminal, where you want the bus heading toward the zoo, and if it looks too crowded, just wait for the next one, because they come every 10 minutes or so and the ride itself only takes about 20 minutes, so you should still get there well before the gates close.",
+      "translation": "京都駅で電車を降りたら中央出口を出て、左手の大きな書店の前を通り過ぎ、エスカレーターを下ってバスターミナルへ行き、動物園行きのバスに乗ってください。もし混雑しすぎているなら、次のを待ってください。10分おきくらいに来ますし、乗車時間自体も20分ほどなので、門が閉まる前には十分に間に合うはずです。",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "Every fact, number, direction, and nuance in the source is accurately and naturally conveyed in polite Japanese."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 22.98,
+      "durationSec": 22.98,
+      "direction": "auto",
+      "rowIds": [
+        "std-9306e72f-64d6-41bb-9a87-2795d95fc384"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "When you get off the train at Kyoto Station, take the central exit, walk past the big bookstore on your left, and go down the escalator to the bus terminal, where you want the bus heading toward the zoo, and if it looks too crowded, just wait for the next one, because they come every 10 minutes or so and the ride itself only takes about 20 minutes, so you should still get there well before the gates close.",
+        "translation": "京都駅で電車を降りたら中央出口を出て、左手の大きな書店の前を通り過ぎ、エスカレーターを下ってバスターミナルへ行き、動物園行きのバスに乗ってください。もし混雑しすぎているなら、次のを待ってください。10分おきくらいに来ますし、乗車時間自体も20分ほどなので、門が閉まる前には十分に間に合うはずです。"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "When you get off the train at Kyoto Station, take the central exit, walk past the big bookstore on your left, and go down the escalator to the bus terminal, where you want the bus heading toward the zoo, and if it looks too crowded, just wait for the next one, because they come every 10 minutes or so and the ride itself only takes about 20 minutes, so you should still get there well before the gates close.",
+      "translation": "京都駅で電車を降りたら中央出口を出て、左手の大きな書店の前を通り過ぎ、エスカレーターを下ってバスターミナルへ行き、動物園行きのバスに乗ってください。もし混雑しすぎているなら、次のを待ってください。10分おきくらいに来ますし、乗車時間自体も20分ほどなので、門が閉まる前には十分に間に合うはずです。"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

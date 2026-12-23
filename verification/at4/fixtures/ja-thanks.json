@@ -1,0 +1,66 @@
+{
+  "id": "ja-thanks",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "今日はいろいろ案内してくださって、本当にありがとうございました。",
+      "referenceTranslation": "Thank you so much for showing me around today.",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "今日は色々案内してくださって本当にありがとうございました。",
+          "translation": "Thank you very much for showing me around today."
+        }
+      ],
+      "original": "今日は色々案内してくださって本当にありがとうございました。",
+      "translation": "Thank you very much for showing me around today.",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the full meaning and polite tone of the Japanese source, differing from the reference only by using 'very much' instead of 'so much'."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0.1,
+      "endSec": 5.44,
+      "durationSec": 5.34,
+      "direction": "auto",
+      "rowIds": [
+        "std-156e4f6a-0428-43bb-a482-cfdabcff1e99"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "今日は色々案内してくださって本当にありがとうございました。",
+        "translation": "Thank you very much for showing me around today."
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "今日は色々案内してくださって本当にありがとうございました。",
+      "translation": "Thank you very much for showing me around today."
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "silence-room",
+  "kind": "silence",
+  "segments": [],
+  "utterances": [],
+  "rows": [],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

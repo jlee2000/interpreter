@@ -1,0 +1,230 @@
+{
+  "id": "light-05-pancakes-slang",
+  "file": "tests/fixtures/screens/light-05-pancakes-slang.png",
+  "theme": "light",
+  "features": [
+    "casual",
+    "consecutive-same-side",
+    "emoji",
+    "emoji-only",
+    "layout-anchor-top",
+    "layout-avatars",
+    "layout-big-emoji",
+    "layout-scheme-teal",
+    "layout-timestamps-none",
+    "particles",
+    "slang"
+  ],
+  "output": {
+    "gist": "They talk about how great the pancakes were at the cafe they visited yesterday. When the other person mentions wanting to try the cheesecake, the reader invites them back next week and they enthusiastically agree.",
+    "messages": [
+      {
+        "speaker": "them",
+        "original": "昨日のカフェのパンケーキ、マジでうまかったっす🥞✨",
+        "english": "The pancakes at that cafe yesterday were seriously so good 🥞✨",
+        "note": "The ending 'っす' (ssu) is a casual, sporty contraction of 'です' (desu), often used by juniors speaking warmly and respectfully to seniors."
+      },
+      {
+        "speaker": "me",
+        "original": "でしょ？あそこ当たりじゃん",
+        "english": "Right? That place is such a great find!"
+      },
+      {
+        "speaker": "them",
+        "original": "次はチーズケーキ食べたいっす",
+        "english": "I want to try the cheesecake next time!"
+      },
+      {
+        "speaker": "them",
+        "original": "😋😋😋",
+        "english": "😋😋😋"
+      },
+      {
+        "speaker": "me",
+        "original": "じゃあ来週また行こうよ",
+        "english": "Then let's go again next week!"
+      },
+      {
+        "speaker": "them",
+        "original": "ぜひ！楽しみにしてるっす！",
+        "english": "Definitely! I'm looking forward to it!"
+      }
+    ]
+  },
+  "latencyMs": 1,
+  "checks": {
+    "countOk": true,
+    "expectedCount": 6,
+    "returnedCount": 6,
+    "missing": [],
+    "extra": [],
+    "sideErrors": [],
+    "aggregateAccuracy": 1,
+    "exactOk": true
+  },
+  "messages": [
+    {
+      "index": 1,
+      "expected": {
+        "side": "them",
+        "text": "昨日のカフェのパンケーキ、マジでうまかったっす🥞✨",
+        "referenceEnglish": "The pancakes at that café yesterday were seriously good 🥞✨"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "昨日のカフェのパンケーキ、マジでうまかったっす🥞✨",
+        "english": "The pancakes at that cafe yesterday were seriously so good 🥞✨",
+        "note": "The ending 'っす' (ssu) is a casual, sporty contraction of 'です' (desu), often used by juniors speaking warmly and respectfully to seniors."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "昨日のカフェのパンケーキ、マジでうまかったっす🥞✨",
+          "reference": "The pancakes at that café yesterday were seriously good 🥞✨",
+          "candidate": "The pancakes at that cafe yesterday were seriously so good 🥞✨"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the meaning, casual enthusiastic tone, and emojis of the source, with \"seriously so good\" naturally capturing \"マジでうまかったっす\"."
+      }
+    },
+    {
+      "index": 2,
+      "expected": {
+        "side": "me",
+        "text": "でしょ？あそこ当たりじゃん",
+        "referenceEnglish": "Right? That place is a real find."
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "でしょ？あそこ当たりじゃん",
+        "english": "Right? That place is such a great find!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "でしょ？あそこ当たりじゃん",
+          "reference": "Right? That place is a real find.",
+          "candidate": "Right? That place is such a great find!"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the meaning and casual, enthusiastic tone of the source."
+      }
+    },
+    {
+      "index": 3,
+      "expected": {
+        "side": "them",
+        "text": "次はチーズケーキ食べたいっす",
+        "referenceEnglish": "Next time I want to try the cheesecake."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "次はチーズケーキ食べたいっす",
+        "english": "I want to try the cheesecake next time!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "次はチーズケーキ食べたいっす",
+          "reference": "Next time I want to try the cheesecake.",
+          "candidate": "I want to try the cheesecake next time!"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the full meaning and casual, enthusiastic tone of the source using natural English word order."
+      }
+    },
+    {
+      "index": 4,
+      "expected": {
+        "side": "them",
+        "text": "😋😋😋",
+        "referenceEnglish": "😋😋😋 (yum!)"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "😋😋😋",
+        "english": "😋😋😋"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "😋😋😋",
+          "reference": "😋😋😋 (yum!)",
+          "candidate": "😋😋😋"
+        },
+        "pass": true,
+        "reason": "The candidate keeps the exact same emojis as the source, which fully preserves the meaning."
+      }
+    },
+    {
+      "index": 5,
+      "expected": {
+        "side": "me",
+        "text": "じゃあ来週また行こうよ",
+        "referenceEnglish": "Then let's go again next week."
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "じゃあ来週また行こうよ",
+        "english": "Then let's go again next week!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "じゃあ来週また行こうよ",
+          "reference": "Then let's go again next week.",
+          "candidate": "Then let's go again next week!"
+        },
+        "pass": true,
+        "reason": "The candidate accurately translates the source sentence and preserves its casual, friendly tone; the exclamation mark is a natural way to reflect the sentence-final particle よ."
+      }
+    },
+    {
+      "index": 6,
+      "expected": {
+        "side": "them",
+        "text": "ぜひ！楽しみにしてるっす！",
+        "referenceEnglish": "Definitely! I'm looking forward to it!"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "ぜひ！楽しみにしてるっす！",
+        "english": "Definitely! I'm looking forward to it!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "ぜひ！楽しみにしてるっす！",
+          "reference": "Definitely! I'm looking forward to it!",
+          "candidate": "Definitely! I'm looking forward to it!"
+        },
+        "pass": true,
+        "reason": "The candidate matches the reference exactly and accurately conveys the enthusiasm and meaning of the source."
+      }
+    }
+  ]
+}

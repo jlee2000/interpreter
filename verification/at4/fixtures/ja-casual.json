@@ -1,0 +1,66 @@
+{
+  "id": "ja-casual",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "ねえ、今日めっちゃ暑くない？アイスでも食べに行こうよ。",
+      "referenceTranslation": "Hey, isn't it super hot today? Let's go get some ice cream or something.",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "ね、今日めちゃ暑くない？アイスでも食べに行こよ。",
+          "translation": "Hey, isn't it super hot today? Let's go get some ice cream."
+        }
+      ],
+      "original": "ね、今日めちゃ暑くない？アイスでも食べに行こよ。",
+      "translation": "Hey, isn't it super hot today? Let's go get some ice cream.",
+      "languageOk": true,
+      "similarity": 0.875,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately preserves the meaning, sentence types, and casual tone of the source. Omitting 'or something' for the softening particle 'でも' is very minor and does not affect the reader's understanding."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 4.48,
+      "durationSec": 4.48,
+      "direction": "auto",
+      "rowIds": [
+        "std-2c60b473-eb03-4053-abfd-4f2a932f1d00"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "ね、今日めちゃ暑くない？アイスでも食べに行こよ。",
+        "translation": "Hey, isn't it super hot today? Let's go get some ice cream."
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "ね、今日めちゃ暑くない？アイスでも食べに行こよ。",
+      "translation": "Hey, isn't it super hot today? Let's go get some ice cream."
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

@@ -1,0 +1,66 @@
+{
+  "id": "en-question",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "How long have you been living in Tokyo?",
+      "referenceTranslation": "東京にはどのくらい住んでいるんですか？",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "How long have you been living in Tokyo?",
+          "translation": "どのくらい東京に住んでいるんですか？"
+        }
+      ],
+      "original": "How long have you been living in Tokyo?",
+      "translation": "どのくらい東京に住んでいるんですか？",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the full meaning and polite question tone of the source using a natural alternative word order."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0.02,
+      "endSec": 2.52,
+      "durationSec": 2.5,
+      "direction": "auto",
+      "rowIds": [
+        "std-c5399407-84c9-4c2a-809e-7735165e5f16"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "How long have you been living in Tokyo?",
+        "translation": "どのくらい東京に住んでいるんですか？"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "How long have you been living in Tokyo?",
+      "translation": "どのくらい東京に住んでいるんですか？"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

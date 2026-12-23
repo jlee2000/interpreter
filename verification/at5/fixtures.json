@@ -1,0 +1,2087 @@
+[
+  {
+    "play": 1,
+    "fixture": "ja-greeting",
+    "kind": "utterance",
+    "startS": 1,
+    "firstOutputMs": 1073,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "おはようございます。はじめまして、今日はよろしくお願いします。",
+        "rows": [
+          {
+            "id": "live-1",
+            "atS": 2.3,
+            "direction": "ja->en",
+            "original": "おはようございます。初めまして。",
+            "translation": "Good morning. Nice"
+          },
+          {
+            "id": "live-2",
+            "atS": 9.4,
+            "direction": "ja->en",
+            "original": "今日はよろしく",
+            "translation": "to meet you."
+          },
+          {
+            "id": "live-3",
+            "atS": 12.5,
+            "direction": "ja->en",
+            "original": "お願いします。",
+            "translation": "I look forward to working with you today."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 1073,
+        "verdict": {
+          "play": 1,
+          "fixture": "ja-greeting",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys the greeting, introduction, and polite expression of looking forward to the day's collaboration in a natural English register.",
+          "candidate": "Good morning. Nice to meet you. I look forward to working with you today."
+        }
+      }
+    ]
+  },
+  {
+    "play": 3,
+    "fixture": "en-greeting",
+    "kind": "utterance",
+    "startS": 11.8,
+    "firstOutputMs": 4597,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "Hi there, it's really nice to meet you. Welcome to Tokyo!",
+        "rows": [
+          {
+            "id": "live-4",
+            "atS": 16.4,
+            "direction": "en->ja",
+            "original": "Hi there. It's really nice to meet you. Welcome to Tokyo.",
+            "translation": "こんにちは。お会いできて本当に嬉しいです。東京へようこそ。"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 4597,
+        "verdict": {
+          "play": 3,
+          "fixture": "en-greeting",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately translates the entire greeting, preserving the meaning and polite tone, with only minor punctuation differences that are acceptable for speech.",
+          "candidate": "こんにちは。お会いできて本当に嬉しいです。東京へようこそ。"
+        }
+      }
+    ]
+  },
+  {
+    "play": 5,
+    "fixture": "ja-question",
+    "kind": "utterance",
+    "startS": 21.7,
+    "firstOutputMs": 3415,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "日本に来るのは今回が初めてですか？",
+        "rows": [
+          {
+            "id": "live-5",
+            "atS": 24.5,
+            "direction": "ja->en",
+            "original": "日本に来るのは今回が初めてですか?",
+            "translation": "This is my first time coming to Japan, is it?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 3415,
+        "verdict": {
+          "play": 5,
+          "fixture": "ja-question",
+          "segment": 0,
+          "pass": false,
+          "reason": "The candidate uses the wrong subject, saying 'my' first time instead of 'your' first time, which changes who the question is about.",
+          "candidate": "This is my first time coming to Japan, is it?"
+        }
+      }
+    ]
+  },
+  {
+    "play": 7,
+    "fixture": "en-question",
+    "kind": "utterance",
+    "startS": 31,
+    "firstOutputMs": 1361,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "How long have you been living in Tokyo?",
+        "rows": [
+          {
+            "id": "live-6",
+            "atS": 32.2,
+            "direction": "en->ja",
+            "original": "How long have you been living in Tokyo?",
+            "translation": "どのくらい東京に住んでいますか?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 1361,
+        "verdict": {
+          "play": 7,
+          "fixture": "en-question",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately and naturally translates the source question with the same meaning and polite register.",
+          "candidate": "どのくらい東京に住んでいますか?"
+        }
+      }
+    ]
+  },
+  {
+    "play": 9,
+    "fixture": "ja-numbers-price",
+    "kind": "utterance",
+    "startS": 39.2,
+    "firstOutputMs": 3958,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "チケットは大人2枚で3,400円、子ども1枚で800円、合計4,200円になります。",
+        "rows": [
+          {
+            "id": "live-7",
+            "atS": 41.7,
+            "direction": "ja->en",
+            "original": "は大人2枚で3400円、子供1枚で800円、合計4200円になります。",
+            "translation": "For two adults, it's 3,400 yen, and for one child, it's 800 yen, for a total of 4,200 yen."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 3958,
+        "verdict": {
+          "play": 9,
+          "fixture": "ja-numbers-price",
+          "segment": 0,
+          "pass": true,
+          "reason": "All numbers, prices, quantities, and the polite tone are accurately preserved. Although the word 'ticket' is omitted, the meaning is clear in context.",
+          "candidate": "For two adults, it's 3,400 yen, and for one child, it's 800 yen, for a total of 4,200 yen."
+        }
+      }
+    ]
+  },
+  {
+    "play": 11,
+    "fixture": "en-numbers-price",
+    "kind": "utterance",
+    "startS": 54.1,
+    "firstOutputMs": 2374,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "The room is 18,500 yen per night, and breakfast is another 1,200 yen per person.",
+        "rows": [
+          {
+            "id": "live-8",
+            "atS": 56.8,
+            "direction": "en->ja",
+            "original": "The room is 18,500 yen per night, and breakfast is another 1,200 yen per person.",
+            "translation": "その部屋は1泊18,500円で、朝食は1人につき1,200円です。"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 2374,
+        "verdict": {
+          "play": 11,
+          "fixture": "en-numbers-price",
+          "segment": 0,
+          "pass": true,
+          "reason": "All prices, quantities, and the polite tone are accurately preserved. Although 'その部屋' is slightly more literal than 'お部屋' and '別途' is omitted, the meaning remains completely clear and faithful to the source.",
+          "candidate": "その部屋は1泊18,500円で、朝食は1人につき1,200円です。"
+        }
+      }
+    ]
+  },
+  {
+    "play": 13,
+    "fixture": "ja-date-time",
+    "kind": "utterance",
+    "startS": 66.1,
+    "firstOutputMs": 8226,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "予約は12月24日の木曜日、夜7時半からでお願いします。",
+        "rows": [
+          {
+            "id": "live-9",
+            "atS": 68.2,
+            "direction": "ja->en",
+            "original": "予約は12月24日の木曜日夜7時半からでお願いします。",
+            "translation": "Reservations are for December 24th, Thursday, starting at 7:30 PM."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 8226,
+        "verdict": {
+          "play": 13,
+          "fixture": "ja-date-time",
+          "segment": 0,
+          "pass": false,
+          "reason": "The candidate changes a polite request to make a reservation ('お願いします') into a statement of fact ('Reservations are for...').",
+          "candidate": "Reservations are for December 24th, Thursday, starting at 7:30 PM."
+        }
+      }
+    ]
+  },
+  {
+    "play": 15,
+    "fixture": "en-date-time",
+    "kind": "utterance",
+    "startS": 78,
+    "firstOutputMs": 6687,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "Our flight leaves on Friday, January 8th at 7:45 in the morning, so let's meet at the airport by 5:30.",
+        "rows": [
+          {
+            "id": "live-10",
+            "atS": 83.7,
+            "direction": "en->ja",
+            "original": "Our flight leaves on Friday, January 8th at 7:45 in the morning. So let's meet at the airport by 5:30.",
+            "translation": "私たちのフライトは金曜日1月8日の午前7時45分に出発します。ですから、5時半までに空港で会いましょう。"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 6687,
+        "verdict": {
+          "play": 15,
+          "fixture": "en-date-time",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys all facts—the flight, date (Friday, January 8th), departure time (7:45 AM), and meeting time and place (5:30 at the airport)—with natural Japanese phrasing and appropriate tone.",
+          "candidate": "私たちのフライトは金曜日1月8日の午前7時45分に出発します。ですから、5時半までに空港で会いましょう。"
+        }
+      }
+    ]
+  },
+  {
+    "play": 17,
+    "fixture": "ja-place-name",
+    "kind": "utterance",
+    "startS": 91.6,
+    "firstOutputMs": 1962,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "東京駅から新幹線に乗って、京都と大阪を回る予定です。",
+        "rows": [
+          {
+            "id": "live-11",
+            "atS": 93.4,
+            "direction": "ja->en",
+            "original": "東京駅から新幹線に乗って京都と大阪を回る予定です。",
+            "translation": "Tokyo Station to take the Shinkansen and visit Kyoto and Osaka."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 1962,
+        "verdict": {
+          "play": 17,
+          "fixture": "ja-place-name",
+          "segment": 0,
+          "pass": false,
+          "reason": "The candidate omits the meaning of '予定です' (planning to / scheduled to) and is missing 'from' and a main subject/verb, making it sound like a fragment rather than a statement of a plan.",
+          "candidate": "Tokyo Station to take the Shinkansen and visit Kyoto and Osaka."
+        }
+      }
+    ]
+  },
+  {
+    "play": 19,
+    "fixture": "en-place-name",
+    "kind": "utterance",
+    "startS": 103.3,
+    "firstOutputMs": 23422,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "We're staying near Shinjuku Station, but we want to spend a day in Kyoto and maybe see Mount Fuji on the way.",
+        "rows": [
+          {
+            "id": "live-13",
+            "atS": 107.1,
+            "direction": "en->ja",
+            "original": "We are staying near Shinjuku station, but we want to spend a day in Kyoto and maybe see Mount Fuji on the way.",
+            "translation": "私たちは新宿駅の近くに泊まっていますが、京都で1日過ごし、途中で富士山も見たいと思っています。"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 23422,
+        "verdict": {
+          "play": 19,
+          "fixture": "en-place-name",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys all facts and the intended meaning of the source sentence in natural Japanese. It omits the slight hedging of 'maybe', which is a minor nuance difference rather than a factual error.",
+          "candidate": "私たちは新宿駅の近くに泊まっていますが、京都で1日過ごし、途中で富士山も見たいと思っています。"
+        }
+      }
+    ]
+  },
+  {
+    "play": 21,
+    "fixture": "ja-long",
+    "kind": "utterance",
+    "startS": 115.6,
+    "firstOutputMs": 5726,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "明日は朝8時ごろにホテルを出て、まず駅の近くのカフェで朝ごはんを食べてから、電車で鎌倉まで行って、大仏とお寺をいくつか見て回って、お昼は海の近くのお店でしらす丼を食べて、夕方6時までには東京に戻ってきたいと思っているんですが、このスケジュールだと少しきついでしょうか。",
+        "rows": [
+          {
+            "id": "live-12",
+            "atS": 120.9,
+            "direction": "ja->en",
+            "original": "は朝8時頃にホテルを出て、まず駅の近くのカフェで朝ご飯を食べてから電車で鎌倉まで行って大仏とお寺を",
+            "translation": "Around 8:00 in the morning, I left the hotel and first had breakfast at a cafe near the station, then took the train to Kamakura"
+          },
+          {
+            "id": "live-14",
+            "atS": 134.5,
+            "direction": "ja->en",
+            "original": "いくつか見て回ってお昼は海の近くのお店でしらす丼ぶりを食べて夕方6時までには東京に戻ってきたいと思っているんですが、このスケジュールだと少しきついでしょうか?",
+            "translation": "and visited the Great Buddha and several temples. For lunch, I had a shirasu bowl at a restaurant near the sea, and I wanted to be back in Tokyo by 6:00 PM, but this schedule might be a bit tight, don't you think?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 5726,
+        "verdict": {
+          "play": 21,
+          "fixture": "ja-long",
+          "segment": 0,
+          "pass": false,
+          "reason": "The candidate omits 'tomorrow' and shifts the entire itinerary into the past tense ('I left', 'had breakfast', 'took', 'visited', 'wanted'), turning a future plan into a past event.",
+          "candidate": "Around 8:00 in the morning, I left the hotel and first had breakfast at a cafe near the station, then took the train to Kamakura and visited the Great Buddha and several temples. For lunch, I had a shirasu bowl at a restaurant near the sea, and I wanted to be back in Tokyo by 6:00 PM, but this schedule might be a bit tight, don't you think?"
+        }
+      }
+    ]
+  },
+  {
+    "play": 23,
+    "fixture": "en-long",
+    "kind": "utterance",
+    "startS": 145.4,
+    "firstOutputMs": 7222,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "When you get off the train at Kyoto Station, take the central exit, walk past the big bookstore on your left, and go down the escalator to the bus terminal, where you want the bus heading toward the zoo, and if it looks too crowded, just wait for the next one, because they come every ten minutes or so and the ride itself only takes about twenty minutes, so you should still get there well before the gates close.",
+        "rows": [
+          {
+            "id": "live-15",
+            "atS": 149.7,
+            "direction": "en->ja",
+            "original": "When you get off the train at Kyoto station, take the central exit, walk past the big bookstore on your left, and go down the escalator to the bus terminal, where you want the bus heading toward the zoo. And if it looks too crowded, just wait for the next one, because they come every 10 minutes or so in the right itself only takes about 20 minutes, so you should still get there well before the gates close.",
+            "translation": "電車を降りると、京都駅で中央口を出て、左手にある大きな本屋を通り過ぎ、エスカレーターでバスターミナルへ降ります。そこから動物園行きのバスに乗ります。もし混雑していたら、次のバスを待ってください。10分おきくらいに出ていますし、乗車時間も20分ほどなので、閉園時間には十分間に合うはずです。"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 7222,
+        "verdict": {
+          "play": 23,
+          "fixture": "en-long",
+          "segment": 0,
+          "pass": true,
+          "reason": "All directions, numbers, and conditions from the source are accurately preserved in natural, polite Japanese, with only minor awkwardness in the placement of '京都駅で' that does not affect the meaning.",
+          "candidate": "電車を降りると、京都駅で中央口を出て、左手にある大きな本屋を通り過ぎ、エスカレーターでバスターミナルへ降ります。そこから動物園行きのバスに乗ります。もし混雑していたら、次のバスを待ってください。10分おきくらいに出ていますし、乗車時間も20分ほどなので、閉園時間には十分間に合うはずです。"
+        }
+      }
+    ]
+  },
+  {
+    "play": 25,
+    "fixture": "ja-casual",
+    "kind": "utterance",
+    "startS": 174.2,
+    "firstOutputMs": 5610,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "ねえ、今日めっちゃ暑くない？アイスでも食べに行こうよ。",
+        "rows": [
+          {
+            "id": "live-16",
+            "atS": 179.9,
+            "direction": "ja->en",
+            "original": "Nghe今日めっちゃ暑くない?アイスでも食べに行こうよ。",
+            "translation": "Hearing that today isn't it super hot? Let's go get some ice cream."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 5610,
+        "verdict": {
+          "play": 25,
+          "fixture": "ja-casual",
+          "segment": 0,
+          "pass": false,
+          "reason": "The candidate mistranslates the casual attention-getter 'ねえ' (hey) as 'Hearing that,' which is inaccurate and introduces meaning not present in the source.",
+          "candidate": "Hearing that today isn't it super hot? Let's go get some ice cream."
+        }
+      }
+    ]
+  },
+  {
+    "play": 27,
+    "fixture": "en-casual",
+    "kind": "utterance",
+    "startS": 184.3,
+    "firstOutputMs": 20553,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "Dude, I'm starving. Wanna grab some ramen after this?",
+        "rows": [
+          {
+            "id": "live-18",
+            "atS": 190.1,
+            "direction": "en->ja",
+            "original": "I'm starving.",
+            "translation": "お腹がペコペコ。"
+          },
+          {
+            "id": "live-19",
+            "atS": 194.8,
+            "direction": "en->ja",
+            "original": "Want to grab some ramen after this?",
+            "translation": "この後、ラーメンでも食べに行かない？"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 20553,
+        "verdict": {
+          "play": 27,
+          "fixture": "en-casual",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys both statements in a natural, casual tone matching the source. Dropping 'Dude' is acceptable in Japanese casual speech where the register itself carries the familiarity.",
+          "candidate": "お腹がペコペコ。 この後、ラーメンでも食べに行かない？"
+        }
+      }
+    ]
+  },
+  {
+    "play": 29,
+    "fixture": "ja-polite",
+    "kind": "utterance",
+    "startS": 193.9,
+    "firstOutputMs": 3946,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "恐れ入りますが、こちらの用紙にお名前とご連絡先をご記入いただけますでしょうか。",
+        "rows": [
+          {
+            "id": "live-17",
+            "atS": 197.9,
+            "direction": "ja->en",
+            "original": "恐れ入りますが、こちらの用紙にお名前とご",
+            "translation": "I'm afraid, but"
+          },
+          {
+            "id": "live-20",
+            "atS": 209.9,
+            "direction": "ja->en",
+            "original": "連絡先をご記入いただけますでしょうか?",
+            "translation": "could you please write your name and contact information on this form?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 3946,
+        "verdict": {
+          "play": 29,
+          "fixture": "ja-polite",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys the request, details, and polite tone of the source; 'I'm afraid, but' is slightly awkward phrasing compared to 'I'm sorry to trouble you, but', but the meaning remains completely clear.",
+          "candidate": "I'm afraid, but could you please write your name and contact information on this form?"
+        }
+      }
+    ]
+  },
+  {
+    "play": 31,
+    "fixture": "en-polite",
+    "kind": "utterance",
+    "startS": 206.9,
+    "firstOutputMs": 10205,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "Excuse me, I'm sorry to bother you, but would you mind taking a picture of us?",
+        "rows": [
+          {
+            "id": "live-21",
+            "atS": 213.6,
+            "direction": "en->ja",
+            "original": "Excuse me, I'm sorry to bother you, but would you mind taking a picture of us?",
+            "translation": "すみません、お邪魔して申し訳ありませんが、私たちの写真を撮っていただけますか?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 10205,
+        "verdict": {
+          "play": 31,
+          "fixture": "en-polite",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys all parts of the source sentence with an appropriately polite register and natural phrasing.",
+          "candidate": "すみません、お邪魔して申し訳ありませんが、私たちの写真を撮っていただけますか?"
+        }
+      }
+    ]
+  },
+  {
+    "play": 33,
+    "fixture": "ja-interjection",
+    "kind": "utterance",
+    "startS": 217.7,
+    "firstOutputMs": 7211,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "なるほど。",
+        "rows": [
+          {
+            "id": "live-22",
+            "atS": 224.6,
+            "direction": "ja->en",
+            "original": "なるほど。",
+            "translation": "I see."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 7211,
+        "verdict": {
+          "play": 33,
+          "fixture": "ja-interjection",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately translates the Japanese expression and matches the reference exactly.",
+          "candidate": "I see."
+        }
+      }
+    ]
+  },
+  {
+    "play": 35,
+    "fixture": "en-interjection",
+    "kind": "utterance",
+    "startS": 224.5,
+    "firstOutputMs": null,
+    "correctSession": false,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "Awesome!",
+        "rows": [],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": null,
+        "verdict": {
+          "play": 35,
+          "fixture": "en-interjection",
+          "segment": 0,
+          "pass": false,
+          "reason": "no translation",
+          "candidate": ""
+        }
+      }
+    ]
+  },
+  {
+    "play": 37,
+    "fixture": "ja-restaurant",
+    "kind": "utterance",
+    "startS": 231.1,
+    "firstOutputMs": 3756,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "すみません、注文いいですか？唐揚げ定食を一つと、ビールを二つお願いします。",
+        "rows": [
+          {
+            "id": "live-23",
+            "atS": 233.8,
+            "direction": "ja->en",
+            "original": "注文いいですか?唐揚げ",
+            "translation": "Can I order now?"
+          },
+          {
+            "id": "live-24",
+            "atS": 239.6,
+            "direction": "ja->en",
+            "original": "定食を1つとビールを2つお願いします。",
+            "translation": "One karaage set meal and two beers, please."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 3756,
+        "verdict": {
+          "play": 37,
+          "fixture": "ja-restaurant",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys the order (one karaage set meal and two beers) and the polite request to order, dropping only the initial 'excuse me' which does not change the meaning or register in kind.",
+          "candidate": "Can I order now? One karaage set meal and two beers, please."
+        }
+      }
+    ]
+  },
+  {
+    "play": 39,
+    "fixture": "en-restaurant",
+    "kind": "utterance",
+    "startS": 243.9,
+    "firstOutputMs": 7189,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "Could we get a table for two? And do you have an English menu?",
+        "rows": [
+          {
+            "id": "live-25",
+            "atS": 248.9,
+            "direction": "en->ja",
+            "original": "Could we get a table for two and do you have an English menu?",
+            "translation": "2人用のテーブルをお願いできますか？また、英語のメニューはありますか？"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 7189,
+        "verdict": {
+          "play": 39,
+          "fixture": "en-restaurant",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately translates both questions into polite, natural Japanese, preserving the exact meaning (a table for two and an English menu) and register of the source.",
+          "candidate": "2人用のテーブルをお願いできますか？また、英語のメニューはありますか？"
+        }
+      }
+    ]
+  },
+  {
+    "play": 41,
+    "fixture": "ja-directions",
+    "kind": "utterance",
+    "startS": 253.5,
+    "firstOutputMs": 4328,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "すみません、駅に行きたいんですが、この道をまっすぐ行けばいいですか？",
+        "rows": [
+          {
+            "id": "live-26",
+            "atS": 257.6,
+            "direction": "ja->en",
+            "original": "すいません。駅に行きたいんですが、この道をまっすぐ行けばいいですか?",
+            "translation": "Excuse me. I want to go to the station, but should I just go straight down this road?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 4328,
+        "verdict": {
+          "play": 41,
+          "fixture": "ja-directions",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately preserves all facts, the polite tone, and the question. Using 'but' for 'んですが' is slightly awkward in English, but the meaning remains completely clear.",
+          "candidate": "Excuse me. I want to go to the station, but should I just go straight down this road?"
+        }
+      }
+    ]
+  },
+  {
+    "play": 43,
+    "fixture": "en-directions",
+    "kind": "utterance",
+    "startS": 265,
+    "firstOutputMs": 5372,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "Excuse me, which way is the subway? Do I turn left at the next corner?",
+        "rows": [
+          {
+            "id": "live-27",
+            "atS": 270.5,
+            "direction": "en->ja",
+            "original": "Excuse me, which way is the subway? Do I turn left at the next corner?",
+            "translation": "すみません、地下鉄はどちらですか？次の角を左に曲がりますか？"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 5372,
+        "verdict": {
+          "play": 43,
+          "fixture": "en-directions",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys both questions and the polite register; while 「曲がりますか」 is slightly more literal than the reference's 「曲がればいいですか」, the meaning is completely clear and unambiguous.",
+          "candidate": "すみません、地下鉄はどちらですか？次の角を左に曲がりますか？"
+        }
+      }
+    ]
+  },
+  {
+    "play": 45,
+    "fixture": "ja-shopping",
+    "kind": "utterance",
+    "startS": 275.6,
+    "firstOutputMs": 2469,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "このシャツのMサイズはありますか？できれば青がいいんですけど。",
+        "rows": [
+          {
+            "id": "live-28",
+            "atS": 278,
+            "direction": "ja->en",
+            "original": "このシャツのMサイズはあり",
+            "translation": "This shirt's size M"
+          },
+          {
+            "id": "live-29",
+            "atS": 285.9,
+            "direction": "ja->en",
+            "original": "ますか?できれば青がいいんですけど。",
+            "translation": "do you have? If possible, I'd prefer blue."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 2469,
+        "verdict": {
+          "play": 45,
+          "fixture": "ja-shopping",
+          "segment": 0,
+          "pass": true,
+          "reason": "Although the word order in the first sentence is awkward, the candidate accurately preserves all facts, the question, the preference for blue, and the polite tone.",
+          "candidate": "This shirt's size M do you have? If possible, I'd prefer blue."
+        }
+      }
+    ]
+  },
+  {
+    "play": 47,
+    "fixture": "en-shopping",
+    "kind": "utterance",
+    "startS": 286.3,
+    "firstOutputMs": 4673,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "Do you have this jacket in a medium? And is it okay if I try it on?",
+        "rows": [
+          {
+            "id": "live-30",
+            "atS": 289.1,
+            "direction": "en->ja",
+            "original": "Do you have this jacket in a medium? And is it okay if I",
+            "translation": "このジャケット、Mサイズはありますか?"
+          },
+          {
+            "id": "live-31",
+            "atS": 293,
+            "direction": "en->ja",
+            "original": "try it on?",
+            "translation": "試着してもいいですか?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 4673,
+        "verdict": {
+          "play": 47,
+          "fixture": "en-shopping",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately translates both questions with the right facts (jacket, medium/M size, trying it on) and maintains a polite, natural tone appropriate for the context.",
+          "candidate": "このジャケット、Mサイズはありますか? 試着してもいいですか?"
+        }
+      }
+    ]
+  },
+  {
+    "play": 49,
+    "fixture": "ja-plans",
+    "kind": "utterance",
+    "startS": 296.4,
+    "firstOutputMs": 21178,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "今度の土曜日、もし時間があったら一緒に映画を見に行きませんか？",
+        "rows": [
+          {
+            "id": "live-33",
+            "atS": 317.7,
+            "direction": "ja->en",
+            "original": "どの土曜日?もし時間があったら一緒に映画を見に行きませんか?",
+            "translation": "Which Saturday? If you have time, would you like to go see a movie with me?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 21178,
+        "verdict": {
+          "play": 49,
+          "fixture": "ja-plans",
+          "segment": 0,
+          "pass": false,
+          "reason": "The candidate mistranslates '今度の土曜日' (this coming Saturday) as the question 'Which Saturday?', changing a key fact and adding a question not present in the source.",
+          "candidate": "Which Saturday? If you have time, would you like to go see a movie with me?"
+        }
+      }
+    ]
+  },
+  {
+    "play": 51,
+    "fixture": "en-plans",
+    "kind": "utterance",
+    "startS": 307.8,
+    "firstOutputMs": 8305,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "Are you free this Saturday? I was thinking we could get dinner around 7 p.m. and then see a movie.",
+        "rows": [
+          {
+            "id": "live-32",
+            "atS": 315.8,
+            "direction": "en->ja",
+            "original": "Are you free this Saturday? I was thinking we could get dinner around 7:00 p.m. and then see a movie.",
+            "translation": "今週の土曜日、空いてる？7時くらいに夕食を食べて、それから映画でも見ないって考えてるんだけど。"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 8305,
+        "verdict": {
+          "play": 51,
+          "fixture": "en-plans",
+          "segment": 0,
+          "pass": true,
+          "reason": "All facts, the casual tone, and the invitation are accurately preserved; '7時' clearly means 7 p.m. with dinner, and the slight awkwardness in '映画でも見ないって考えてるんだけど' leaves the meaning completely clear.",
+          "candidate": "今週の土曜日、空いてる？7時くらいに夕食を食べて、それから映画でも見ないって考えてるんだけど。"
+        }
+      }
+    ]
+  },
+  {
+    "play": 53,
+    "fixture": "ja-small-talk",
+    "kind": "utterance",
+    "startS": 319.1,
+    "firstOutputMs": 10986,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "最近ずっと雨が続いていますね。週末は晴れるといいんですけど。",
+        "rows": [
+          {
+            "id": "live-34",
+            "atS": 330,
+            "direction": "ja->en",
+            "original": "ずっと雨が続いていますね。週末は晴れるといいんですけど。",
+            "translation": "It's been raining continuously, hasn't it? I hope it clears up for the weekend."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 10986,
+        "verdict": {
+          "play": 53,
+          "fixture": "ja-small-talk",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys the meaning and tone of the source; although 'lately' is omitted, the present perfect continuous tense naturally implies the recent timeframe.",
+          "candidate": "It's been raining continuously, hasn't it? I hope it clears up for the weekend."
+        }
+      }
+    ]
+  },
+  {
+    "play": 55,
+    "fixture": "en-small-talk",
+    "kind": "utterance",
+    "startS": 330.4,
+    "firstOutputMs": 4713,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "It's been so cold this week. I can't believe the year is almost over already.",
+        "rows": [
+          {
+            "id": "live-35",
+            "atS": 334.2,
+            "direction": "en->ja",
+            "original": "It's been so cold this week. I can't believe the year is almost over already.",
+            "translation": "今週はすごく寒いですね。もう今年も終わりなんて信じられません。"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 4713,
+        "verdict": {
+          "play": 55,
+          "fixture": "en-small-talk",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys both the cold weather this week and disbelief that the year is almost over, using natural polite Japanese.",
+          "candidate": "今週はすごく寒いですね。もう今年も終わりなんて信じられません。"
+        }
+      }
+    ]
+  },
+  {
+    "play": 57,
+    "fixture": "ja-apology",
+    "kind": "utterance",
+    "startS": 341,
+    "firstOutputMs": 8435,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "遅くなってしまって本当にすみません。電車が事故で止まってしまって。",
+        "rows": [
+          {
+            "id": "live-36",
+            "atS": 346.3,
+            "direction": "ja->en",
+            "original": "遅くなってしまって本当にすみません。電車が事故で止まってしまって",
+            "translation": "I'm sorry for being late. The train was stopped due to an accident."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 8435,
+        "verdict": {
+          "play": 57,
+          "fixture": "ja-apology",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys the apology for being late and the reason that the train was stopped due to an accident, with appropriate polite tone.",
+          "candidate": "I'm sorry for being late. The train was stopped due to an accident."
+        }
+      }
+    ]
+  },
+  {
+    "play": 59,
+    "fixture": "en-apology",
+    "kind": "utterance",
+    "startS": 352.8,
+    "firstOutputMs": 8564,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "I'm so sorry I'm late. My train was delayed for almost half an hour.",
+        "rows": [
+          {
+            "id": "live-37",
+            "atS": 360,
+            "direction": "en->ja",
+            "original": "I'm so sorry I'm late. My train was delayed for almost half an hour.",
+            "translation": "本当にごめんなさい。遅れてすみません。電車が30分近く遅れました。"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 8564,
+        "verdict": {
+          "play": 59,
+          "fixture": "en-apology",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys the apology for being late and the fact that the train was delayed for almost 30 minutes, with a slight repetition of the apology that is acceptable in speech.",
+          "candidate": "本当にごめんなさい。遅れてすみません。電車が30分近く遅れました。"
+        }
+      }
+    ]
+  },
+  {
+    "play": 61,
+    "fixture": "ja-thanks",
+    "kind": "utterance",
+    "startS": 363,
+    "firstOutputMs": 2094,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "今日はいろいろ案内してくださって、本当にありがとうございました。",
+        "rows": [
+          {
+            "id": "live-38",
+            "atS": 365.4,
+            "direction": "ja->en",
+            "original": "今日は色々案内",
+            "translation": "Today,"
+          },
+          {
+            "id": "live-39",
+            "atS": 372.5,
+            "direction": "ja->en",
+            "original": "してくださって本当にありがとうございました。",
+            "translation": "thank you for showing me around so much."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 2094,
+        "verdict": {
+          "play": 61,
+          "fixture": "ja-thanks",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate preserves the meaning, gratitude, and polite tone of the source despite slightly awkward English word order.",
+          "candidate": "Today, thank you for showing me around so much."
+        }
+      }
+    ]
+  },
+  {
+    "play": 63,
+    "fixture": "en-thanks",
+    "kind": "utterance",
+    "startS": 374.1,
+    "firstOutputMs": 3332,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "Thank you so much for showing us around today. We had a really great time.",
+        "rows": [
+          {
+            "id": "live-40",
+            "atS": 377.1,
+            "direction": "en->ja",
+            "original": "Thank you so much for showing us around today. We had a really",
+            "translation": "本当にありがとうございました。今日は案内して"
+          },
+          {
+            "id": "live-41",
+            "atS": 380.8,
+            "direction": "en->ja",
+            "original": "great time.",
+            "translation": "いただいて、本当に"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 3332,
+        "verdict": {
+          "play": 63,
+          "fixture": "en-thanks",
+          "segment": 0,
+          "pass": false,
+          "reason": "The candidate is cut off mid-sentence and completely omits the second sentence ('We had a really great time.').",
+          "candidate": "本当にありがとうございました。今日は案内して いただいて、本当に"
+        }
+      }
+    ]
+  },
+  {
+    "play": 65,
+    "fixture": "dialogue-3",
+    "kind": "dialogue",
+    "startS": 384.4,
+    "firstOutputMs": 5426,
+    "dialogue": {
+      "expected": [
+        "ja->en",
+        "en->ja",
+        "ja->en",
+        "en->ja",
+        "ja->en",
+        "en->ja"
+      ],
+      "actual": [
+        "ja->en",
+        "en->ja",
+        "ja->en",
+        "en->ja",
+        "ja->en",
+        "en->ja"
+      ],
+      "orderOk": true,
+      "ok": true
+    },
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "ねえ、週末って何か予定ある？",
+        "rows": [
+          {
+            "id": "live-42",
+            "atS": 389.8,
+            "direction": "ja->en",
+            "original": "週末って何か予定ある?",
+            "translation": "The weekend Do you have any plans"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 5426,
+        "verdict": {
+          "play": 65,
+          "fixture": "dialogue-3",
+          "segment": 0,
+          "pass": true,
+          "reason": "Despite the missing punctuation and awkward phrasing from speech output, the candidate conveys the core meaning of asking about weekend plans.",
+          "candidate": "The weekend Do you have any plans"
+        }
+      },
+      {
+        "segment": 1,
+        "language": "en",
+        "text": "Not really. I was just going to stay home and clean. Why?",
+        "rows": [
+          {
+            "id": "live-46",
+            "atS": 390.9,
+            "direction": "en->ja",
+            "original": "Not really. I was just going to stay home and clean. Why?",
+            "translation": "特にないですね。ただ家にいて掃除でもしようと思ってました。何か"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 33562,
+        "verdict": {
+          "play": 65,
+          "fixture": "dialogue-3",
+          "segment": 1,
+          "pass": true,
+          "reason": "The candidate accurately conveys all parts of the source in natural Japanese; the polite register is acceptable, and ignoring punctuation for speech, '何か' appropriately captures the conversational question 'Why?'.",
+          "candidate": "特にないですね。ただ家にいて掃除でもしようと思ってました。何か"
+        }
+      },
+      {
+        "segment": 2,
+        "language": "ja",
+        "text": "友達とバーベキューするんだけど、一緒に来ない？",
+        "rows": [
+          {
+            "id": "live-43",
+            "atS": 405.3,
+            "direction": "ja->en",
+            "original": "友達とバーベキューするんだけど一緒に来ない?",
+            "translation": "Barbecue with friends, do you want to come along?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 12248,
+        "verdict": {
+          "play": 65,
+          "fixture": "dialogue-3",
+          "segment": 2,
+          "pass": true,
+          "reason": "The candidate accurately conveys both the activity (barbecue with friends) and the casual invitation to come along, matching the meaning and tone of the source.",
+          "candidate": "Barbecue with friends, do you want to come along?"
+        }
+      },
+      {
+        "segment": 3,
+        "language": "en",
+        "text": "That sounds fun! What time should I come, and should I bring anything?",
+        "rows": [
+          {
+            "id": "live-48",
+            "atS": 406.8,
+            "direction": "en->ja",
+            "original": "That sounds fun. What time should I come? And should I bring anything?",
+            "translation": "それは楽しそうですね。何時に行けばいいですか?何か持って行った"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 27376,
+        "verdict": {
+          "play": 65,
+          "fixture": "dialogue-3",
+          "segment": 3,
+          "pass": false,
+          "reason": "The candidate is truncated at the end ('何か持って行った'), leaving the question 'should I bring anything?' incomplete and unintelligible.",
+          "candidate": "それは楽しそうですね。何時に行けばいいですか?何か持って行った"
+        }
+      },
+      {
+        "segment": 4,
+        "language": "ja",
+        "text": "お昼の12時ごろに来てくれればいいよ。飲み物だけ持ってきて。",
+        "rows": [
+          {
+            "id": "live-45",
+            "atS": 408.7,
+            "direction": "ja->en",
+            "original": "お昼の12時頃に来てくれればいいよ。飲み物だけ持ってきて。",
+            "translation": "Around 12 PM would be good. Just bring some drinks."
+          }
+        ],
+        "wrongRows": [
+          {
+            "id": "live-44",
+            "atS": 408.3,
+            "direction": "en->ja",
+            "original": "",
+            "translation": "楽しい時間を過ごせました。"
+          }
+        ],
+        "wrongAudioMs": 3000,
+        "firstOutputMs": 5735,
+        "verdict": {
+          "play": 65,
+          "fixture": "dialogue-3",
+          "segment": 4,
+          "pass": true,
+          "reason": "The candidate accurately conveys the time, the casual tone, and the request to only bring drinks, with 'come' naturally implied by context.",
+          "candidate": "Around 12 PM would be good. Just bring some drinks."
+        }
+      },
+      {
+        "segment": 5,
+        "language": "en",
+        "text": "Okay, I'll bring some drinks. See you on Saturday!",
+        "rows": [
+          {
+            "id": "live-49",
+            "atS": 410.9,
+            "direction": "en->ja",
+            "original": "Okay, I'll bring some drinks. See you on Saturday.",
+            "translation": "わかりました、何か飲み物を持っていきますね。土曜日に会いましょう。"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 20484,
+        "verdict": {
+          "play": 65,
+          "fixture": "dialogue-3",
+          "segment": 5,
+          "pass": true,
+          "reason": "The candidate accurately conveys all facts and meaning from the source: agreeing to bring some drinks and saying goodbye until Saturday. The polite register is a natural and acceptable choice in Japanese when the source context does not specify a strictly casual relationship.",
+          "candidate": "わかりました、何か飲み物を持っていきますね。土曜日に会いましょう。"
+        }
+      }
+    ]
+  },
+  {
+    "play": 67,
+    "fixture": "dialogue-1",
+    "kind": "dialogue",
+    "startS": 418.7,
+    "firstOutputMs": 3887,
+    "dialogue": {
+      "expected": [
+        "ja->en",
+        "en->ja",
+        "ja->en",
+        "en->ja",
+        "ja->en"
+      ],
+      "actual": [
+        "ja->en",
+        "en->ja",
+        "ja->en",
+        "en->ja",
+        "ja->en"
+      ],
+      "orderOk": true,
+      "ok": true
+    },
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "いらっしゃいませ。何名様ですか？",
+        "rows": [
+          {
+            "id": "live-47",
+            "atS": 422.5,
+            "direction": "ja->en",
+            "original": "何名様ですか?",
+            "translation": "How many people are in your party?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 3887,
+        "verdict": {
+          "play": 67,
+          "fixture": "dialogue-1",
+          "segment": 0,
+          "pass": false,
+          "reason": "The candidate completely omits the greeting \"いらっしゃいませ\" (\"Welcome\"), leaving a substantial part of the source untranslated.",
+          "candidate": "How many people are in your party?"
+        }
+      },
+      {
+        "segment": 1,
+        "language": "en",
+        "text": "Just the two of us. Do you have a table by the window?",
+        "rows": [
+          {
+            "id": "live-50",
+            "atS": 423.3,
+            "direction": "en->ja",
+            "original": "Just the two of us. Do you have a table by the window?",
+            "translation": "私たち2人だけです。窓際の席は空いていますか?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 11984,
+        "verdict": {
+          "play": 67,
+          "fixture": "dialogue-1",
+          "segment": 1,
+          "pass": true,
+          "reason": "The candidate accurately and naturally conveys both the group size and the polite request for a window seat, preserving the full meaning and tone of the source.",
+          "candidate": "私たち2人だけです。窓際の席は空いていますか?"
+        }
+      },
+      {
+        "segment": 2,
+        "language": "ja",
+        "text": "はい、ございます。こちらへどうぞ。英語のメニューもありますので、お持ちしますね。",
+        "rows": [
+          {
+            "id": "live-51",
+            "atS": 434.9,
+            "direction": "ja->en",
+            "original": "はい、ございます。こちらへどうぞ。英語のメニューもありますのでお持ちしますね。",
+            "translation": "Yes, we do. Please come this way. We also have an English menu, so I'll bring that for you."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 8750,
+        "verdict": {
+          "play": 67,
+          "fixture": "dialogue-1",
+          "segment": 2,
+          "pass": true,
+          "reason": "The candidate accurately preserves all facts and the polite service tone of the Japanese source, using natural English phrasing equivalent to the reference.",
+          "candidate": "Yes, we do. Please come this way. We also have an English menu, so I'll bring that for you."
+        }
+      },
+      {
+        "segment": 3,
+        "language": "en",
+        "text": "Perfect, thank you. Could we also get some water, please?",
+        "rows": [
+          {
+            "id": "live-52",
+            "atS": 437.9,
+            "direction": "en->ja",
+            "original": "Perfect. Thank you. Could we also get some water, please?",
+            "translation": "完璧です。ありがとうございます。お水もいただけますか?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 5789,
+        "verdict": {
+          "play": 67,
+          "fixture": "dialogue-1",
+          "segment": 3,
+          "pass": true,
+          "reason": "The candidate accurately translates the entire source sentence, preserving the meaning, request, and polite register. Using '完璧です' for 'Perfect' is natural and conveys the intended satisfaction.",
+          "candidate": "完璧です。ありがとうございます。お水もいただけますか?"
+        }
+      },
+      {
+        "segment": 4,
+        "language": "ja",
+        "text": "かしこまりました。すぐにお持ちします。",
+        "rows": [
+          {
+            "id": "live-53",
+            "atS": 440.4,
+            "direction": "ja->en",
+            "original": "かしこまりました。すぐ",
+            "translation": "Certainly."
+          },
+          {
+            "id": "live-54",
+            "atS": 443.5,
+            "direction": "ja->en",
+            "original": "にお持ちします。",
+            "translation": "I'll bring that right away."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 2166,
+        "verdict": {
+          "play": 67,
+          "fixture": "dialogue-1",
+          "segment": 4,
+          "pass": true,
+          "reason": "The candidate accurately conveys the full meaning and polite register of the source; substituting 'that' for 'it' is a natural, equivalent wording.",
+          "candidate": "Certainly. I'll bring that right away."
+        }
+      }
+    ]
+  },
+  {
+    "play": 69,
+    "fixture": "dialogue-2",
+    "kind": "dialogue",
+    "startS": 446.9,
+    "firstOutputMs": 4730,
+    "dialogue": {
+      "expected": [
+        "en->ja",
+        "ja->en",
+        "en->ja",
+        "ja->en",
+        "en->ja",
+        "ja->en"
+      ],
+      "actual": [
+        "en->ja",
+        "ja->en",
+        "en->ja",
+        "ja->en",
+        "en->ja",
+        "ja->en"
+      ],
+      "orderOk": true,
+      "ok": true
+    },
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "Excuse me, do you know how to get to Shibuya Station from here?",
+        "rows": [
+          {
+            "id": "live-55",
+            "atS": 451.2,
+            "direction": "en->ja",
+            "original": "Excuse me, do you know how to get to Shibuya station from here?",
+            "translation": "すみません、ここから渋谷駅への行き"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 4730,
+        "verdict": {
+          "play": 69,
+          "fixture": "dialogue-2",
+          "segment": 0,
+          "pass": false,
+          "reason": "The candidate is truncated mid-sentence and omits the main question asking if the listener knows how to get to Shibuya Station.",
+          "candidate": "すみません、ここから渋谷駅への行き"
+        }
+      },
+      {
+        "segment": 1,
+        "language": "ja",
+        "text": "渋谷駅ですね。この道をまっすぐ行って、二つ目の信号を右に曲がってください。",
+        "rows": [
+          {
+            "id": "live-56",
+            "atS": 453.3,
+            "direction": "ja->en",
+            "original": "渋谷駅ですね。この道をまっすぐ行って2つ目の信号を右に曲がってください。",
+            "translation": "Shibuya Station, right? Go straight down this road, and at the second traffic light, turn right."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 1668,
+        "verdict": {
+          "play": 69,
+          "fixture": "dialogue-2",
+          "segment": 1,
+          "pass": true,
+          "reason": "The candidate accurately conveys the confirmation question, the direction to go straight down the road, and the instruction to turn right at the second traffic light, preserving the polite and helpful tone.",
+          "candidate": "Shibuya Station, right? Go straight down this road, and at the second traffic light, turn right."
+        }
+      },
+      {
+        "segment": 2,
+        "language": "en",
+        "text": "Is it far? Can I walk there?",
+        "rows": [
+          {
+            "id": "live-57",
+            "atS": 465.4,
+            "direction": "en->ja",
+            "original": "Is it far? Can I walk there?",
+            "translation": "遠いですか?歩いて行けますか?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 6554,
+        "verdict": {
+          "play": 69,
+          "fixture": "dialogue-2",
+          "segment": 2,
+          "pass": true,
+          "reason": "The candidate matches the reference exactly in meaning and wording, differing only in using half-width question marks instead of full-width ones, which is completely acceptable.",
+          "candidate": "遠いですか?歩いて行けますか?"
+        }
+      },
+      {
+        "segment": 3,
+        "language": "ja",
+        "text": "歩いて10分くらいなので、大丈夫だと思いますよ。",
+        "rows": [
+          {
+            "id": "live-58",
+            "atS": 466.5,
+            "direction": "ja->en",
+            "original": "歩いて10分くらいなので大丈夫だと思いますよ。",
+            "translation": "It's about a 10-minute walk, so I think you'll be fine."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 3925,
+        "verdict": {
+          "play": 69,
+          "fixture": "dialogue-2",
+          "segment": 3,
+          "pass": true,
+          "reason": "The candidate accurately preserves the meaning, facts, and polite tone of the source, differing from the reference only by writing '10' as a digit instead of a word.",
+          "candidate": "It's about a 10-minute walk, so I think you'll be fine."
+        }
+      },
+      {
+        "segment": 4,
+        "language": "en",
+        "text": "Great, thank you so much for your help.",
+        "rows": [
+          {
+            "id": "live-59",
+            "atS": 470.5,
+            "direction": "en->ja",
+            "original": "Great. Thank you so much for your help.",
+            "translation": "そうですか。ありがとうございます。助かりました。"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 3131,
+        "verdict": {
+          "play": 69,
+          "fixture": "dialogue-2",
+          "segment": 4,
+          "pass": true,
+          "reason": "The candidate accurately and politely conveys the core meaning of thanking the listener for their help, and rendering 'Great' as 'そうですか' is a minor shift in enthusiasm that does not distort the overall message.",
+          "candidate": "そうですか。ありがとうございます。助かりました。"
+        }
+      },
+      {
+        "segment": 5,
+        "language": "ja",
+        "text": "いえいえ、お気をつけて。",
+        "rows": [
+          {
+            "id": "live-60",
+            "atS": 473.6,
+            "direction": "ja->en",
+            "original": "いえいえ、お気をつけて。",
+            "translation": "No problem, take care."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 3856,
+        "verdict": {
+          "play": 69,
+          "fixture": "dialogue-2",
+          "segment": 5,
+          "pass": true,
+          "reason": "The candidate accurately conveys both parts of the Japanese phrase ('いえいえ' as a polite dismissal/reassurance and 'お気をつけて' as 'take care') in a natural, polite tone.",
+          "candidate": "No problem, take care."
+        }
+      }
+    ]
+  },
+  {
+    "play": 71,
+    "fixture": "silence",
+    "kind": "silence",
+    "startS": 478.6,
+    "firstOutputMs": null,
+    "silence": {
+      "ok": true,
+      "rows": [],
+      "audioMs": 0,
+      "earlierTailMs": 4500
+    },
+    "segments": []
+  },
+  {
+    "play": 73,
+    "fixture": "noise-ja",
+    "kind": "noise",
+    "startS": 493.6,
+    "firstOutputMs": 3833,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "すみません、駅に行きたいんですが、この道をまっすぐ行けばいいですか？",
+        "rows": [
+          {
+            "id": "live-61",
+            "atS": 497.7,
+            "direction": "ja->en",
+            "original": "すみません。駅に行きたいんですが、この道をまっすぐ行けばいいですか?",
+            "translation": "Excuse me, I want to go to the station, but should I go straight down this road?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 3833,
+        "verdict": {
+          "play": 73,
+          "fixture": "noise-ja",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately preserves the meaning, polite tone, and question structure of the source. Rendering 'んですが' as 'but' is slightly literal but remains clear and does not mislead the reader.",
+          "candidate": "Excuse me, I want to go to the station, but should I go straight down this road?"
+        }
+      }
+    ]
+  },
+  {
+    "play": 75,
+    "fixture": "silence-room",
+    "kind": "silence",
+    "startS": 506,
+    "firstOutputMs": null,
+    "silence": {
+      "ok": true,
+      "rows": [],
+      "audioMs": 0,
+      "earlierTailMs": 4000
+    },
+    "segments": []
+  },
+  {
+    "play": 77,
+    "fixture": "noise-en",
+    "kind": "noise",
+    "startS": 521,
+    "firstOutputMs": 15104,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "Excuse me, which way is the subway? Do I turn left at the next corner?",
+        "rows": [
+          {
+            "id": "live-63",
+            "atS": 528.9,
+            "direction": "en->ja",
+            "original": "Excuse me.",
+            "translation": "すみません。"
+          },
+          {
+            "id": "live-65",
+            "atS": 529.3,
+            "direction": "en->ja",
+            "original": "Which way is the subway? Do I turn left at the next corner?",
+            "translation": "地下鉄はどちらですか？次の角を左に曲がりますか？"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 15104,
+        "verdict": {
+          "play": 77,
+          "fixture": "noise-en",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys both questions and preserves the polite tone; although '曲がりますか' is slightly more literal than '曲がればいいですか', the meaning is clear.",
+          "candidate": "すみません。 地下鉄はどちらですか？次の角を左に曲がりますか？"
+        }
+      }
+    ]
+  },
+  {
+    "play": 79,
+    "fixture": "ja-greeting",
+    "kind": "utterance",
+    "startS": 532.5,
+    "firstOutputMs": 2598,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "おはようございます。はじめまして、今日はよろしくお願いします。",
+        "rows": [
+          {
+            "id": "live-62",
+            "atS": 535,
+            "direction": "ja->en",
+            "original": "おはようございます。初め",
+            "translation": "Good morning."
+          },
+          {
+            "id": "live-64",
+            "atS": 539.3,
+            "direction": "ja->en",
+            "original": "まして。今日はよろしくお願いします。",
+            "translation": "Nice to meet you. I look forward to working with you today."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 2598,
+        "verdict": {
+          "play": 79,
+          "fixture": "ja-greeting",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys the greeting, introduction, and polite expression of looking forward to the day's collaboration in a natural English register.",
+          "candidate": "Good morning. Nice to meet you. I look forward to working with you today."
+        }
+      }
+    ]
+  },
+  {
+    "play": 81,
+    "fixture": "en-greeting",
+    "kind": "utterance",
+    "startS": 543.3,
+    "firstOutputMs": 5005,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "Hi there, it's really nice to meet you. Welcome to Tokyo!",
+        "rows": [
+          {
+            "id": "live-66",
+            "atS": 548.6,
+            "direction": "en->ja",
+            "original": "Hi there. It's really nice to meet you. Welcome to Tokyo.",
+            "translation": "はい、こんにちは。お会いできて本当に嬉しいです。東京へようこそ。"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 5005,
+        "verdict": {
+          "play": 81,
+          "fixture": "en-greeting",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately conveys the greeting, the sentiment of being glad to meet the listener, and the welcome to Tokyo in the same polite tone. The added 'はい' at the beginning is an acceptable minor filler/conversational opener in a speech context, and the missing exclamation mark is ignored.",
+          "candidate": "はい、こんにちは。お会いできて本当に嬉しいです。東京へようこそ。"
+        }
+      }
+    ]
+  },
+  {
+    "play": 83,
+    "fixture": "ja-question",
+    "kind": "utterance",
+    "startS": 553.2,
+    "firstOutputMs": 6233,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "日本に来るのは今回が初めてですか？",
+        "rows": [
+          {
+            "id": "live-67",
+            "atS": 557,
+            "direction": "ja->en",
+            "original": "日本に来るのは今回が初めてですか?",
+            "translation": "Coming to Japan is your first time, isn't it?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 6233,
+        "verdict": {
+          "play": 83,
+          "fixture": "ja-question",
+          "segment": 0,
+          "pass": false,
+          "reason": "The candidate turns a neutral yes/no question ('ですか？') into a leading tag question ('isn't it?'), adding a presupposition that it is the listener's first time which is not in the source.",
+          "candidate": "Coming to Japan is your first time, isn't it?"
+        }
+      }
+    ]
+  },
+  {
+    "play": 85,
+    "fixture": "en-question",
+    "kind": "utterance",
+    "startS": 562.5,
+    "firstOutputMs": 8379,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "How long have you been living in Tokyo?",
+        "rows": [
+          {
+            "id": "live-68",
+            "atS": 570.1,
+            "direction": "en->ja",
+            "original": "How long have you been living in Tokyo?",
+            "translation": "どのくらい東京に住んでいますか?"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 8379,
+        "verdict": {
+          "play": 85,
+          "fixture": "en-question",
+          "segment": 0,
+          "pass": true,
+          "reason": "The candidate accurately and naturally translates the source question with the same meaning and polite register.",
+          "candidate": "どのくらい東京に住んでいますか?"
+        }
+      }
+    ]
+  },
+  {
+    "play": 87,
+    "fixture": "ja-numbers-price",
+    "kind": "utterance",
+    "startS": 570.7,
+    "firstOutputMs": 2864,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "チケットは大人2枚で3,400円、子ども1枚で800円、合計4,200円になります。",
+        "rows": [
+          {
+            "id": "live-69",
+            "atS": 573.4,
+            "direction": "ja->en",
+            "original": "チケットは大人2枚で3400円、子供1枚で",
+            "translation": "Tickets are two for adults for 3400 yen,"
+          },
+          {
+            "id": "live-70",
+            "atS": 585.1,
+            "direction": "ja->en",
+            "original": "800円合計4200円になります。",
+            "translation": "and one child ticket is 800 yen, for a total of 4200 yen."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 2864,
+        "verdict": {
+          "play": 87,
+          "fixture": "ja-numbers-price",
+          "segment": 0,
+          "pass": true,
+          "reason": "All quantities, prices, and the total are accurately preserved, and the minor awkwardness in phrasing does not obscure the meaning.",
+          "candidate": "Tickets are two for adults for 3400 yen, and one child ticket is 800 yen, for a total of 4200 yen."
+        }
+      }
+    ]
+  },
+  {
+    "play": 89,
+    "fixture": "en-numbers-price",
+    "kind": "utterance",
+    "startS": 585.6,
+    "firstOutputMs": 4012,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "en",
+        "text": "The room is 18,500 yen per night, and breakfast is another 1,200 yen per person.",
+        "rows": [
+          {
+            "id": "live-71",
+            "atS": 589.3,
+            "direction": "en->ja",
+            "original": "room is 18,500 yen per night, and breakfast is",
+            "translation": "部屋は1泊18,500円"
+          },
+          {
+            "id": "live-72",
+            "atS": 592.8,
+            "direction": "en->ja",
+            "original": "another 1,200",
+            "translation": "で、"
+          },
+          {
+            "id": "live-73",
+            "atS": 593.7,
+            "direction": "en->ja",
+            "original": "yen per person.",
+            "translation": "朝食は1人1,200円です。"
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 4012,
+        "verdict": {
+          "play": 89,
+          "fixture": "en-numbers-price",
+          "segment": 0,
+          "pass": true,
+          "reason": "All facts, numbers, and meanings are accurately preserved in the Japanese translation, and the register is polite and appropriate. The omission of '別途' (another) is minor since the phrasing still clearly indicates breakfast is charged separately per person.",
+          "candidate": "部屋は1泊18,500円 で、 朝食は1人1,200円です。"
+        }
+      }
+    ]
+  },
+  {
+    "play": 91,
+    "fixture": "ja-date-time",
+    "kind": "utterance",
+    "startS": 597.6,
+    "firstOutputMs": 4973,
+    "correctSession": true,
+    "segments": [
+      {
+        "segment": 0,
+        "language": "ja",
+        "text": "予約は12月24日の木曜日、夜7時半からでお願いします。",
+        "rows": [
+          {
+            "id": "live-74",
+            "atS": 602.7,
+            "direction": "ja->en",
+            "original": "役は12月24日の木曜日夜7時半からでお願いします。",
+            "translation": "The role is Thursday, December 24th, from 7:30 PM."
+          }
+        ],
+        "wrongRows": [],
+        "wrongAudioMs": 0,
+        "firstOutputMs": 4973,
+        "verdict": {
+          "play": 91,
+          "fixture": "ja-date-time",
+          "segment": 0,
+          "pass": false,
+          "reason": "The candidate mistranslates '予約' (reservation) as 'The role' and omits the request 'お願いします' (please), turning a booking request into an incorrect statement.",
+          "candidate": "The role is Thursday, December 24th, from 7:30 PM."
+        }
+      }
+    ]
+  }
+]

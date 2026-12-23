@@ -1,0 +1,263 @@
+{
+  "id": "light-11-yokohama-weekend",
+  "file": "tests/fixtures/screens/light-11-yokohama-weekend.png",
+  "theme": "light",
+  "features": [
+    "casual",
+    "emoji",
+    "emoji-only",
+    "layout-anchor-bottom",
+    "layout-big-emoji",
+    "layout-no-avatars",
+    "layout-scheme-teal",
+    "layout-timestamps-beside",
+    "numbers",
+    "particles",
+    "place-name",
+    "time"
+  ],
+  "output": {
+    "gist": "The two are confirming their Saturday plans to meet at the Ishikawacho Station ticket gates at 11:00 for lunch in Yokohama Chinatown. They remind each other to dress warmly and agree to go somewhere indoors if it rains.",
+    "messages": [
+      {
+        "speaker": "them",
+        "original": "土曜日って横浜だったよね？",
+        "english": "Saturday was Yokohama, right?"
+      },
+      {
+        "speaker": "me",
+        "original": "そうそう、中華街でお昼食べようって話だったじゃん",
+        "english": "Yeah, we talked about getting lunch in Chinatown, remember?"
+      },
+      {
+        "speaker": "them",
+        "original": "何時集合だっけ？",
+        "english": "What time are we meeting again?"
+      },
+      {
+        "speaker": "me",
+        "original": "１１時に石川町駅の改札！",
+        "english": "11 o'clock at the Ishikawacho Station ticket gates!"
+      },
+      {
+        "speaker": "them",
+        "original": "おけ！寒いらしいからあったかくして来てね⛄",
+        "english": "Okay! It's supposed to be cold, so dress warm! ⛄"
+      },
+      {
+        "speaker": "me",
+        "original": "🙆‍♀️",
+        "english": "🙆‍♀️",
+        "note": "Making an 'O' over the head with your arms means 'OK' or 'got it.'"
+      },
+      {
+        "speaker": "them",
+        "original": "あ、雨降ったら屋内のとこにしよ",
+        "english": "Oh, if it rains, let's go somewhere indoors."
+      }
+    ]
+  },
+  "latencyMs": 1,
+  "checks": {
+    "countOk": true,
+    "expectedCount": 7,
+    "returnedCount": 7,
+    "missing": [],
+    "extra": [],
+    "sideErrors": [],
+    "aggregateAccuracy": 0.979,
+    "exactOk": true
+  },
+  "messages": [
+    {
+      "index": 1,
+      "expected": {
+        "side": "them",
+        "text": "土曜日って横浜だったよね？",
+        "referenceEnglish": "Saturday was Yokohama, right?"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "土曜日って横浜だったよね？",
+        "english": "Saturday was Yokohama, right?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "土曜日って横浜だったよね？",
+          "reference": "Saturday was Yokohama, right?",
+          "candidate": "Saturday was Yokohama, right?"
+        },
+        "pass": true,
+        "reason": "The candidate matches the reference exactly and accurately conveys the casual confirmation question from the Japanese source."
+      }
+    },
+    {
+      "index": 2,
+      "expected": {
+        "side": "me",
+        "text": "そうそう、中華街でお昼食べようって話だったじゃん",
+        "referenceEnglish": "Yeah, we said we'd have lunch in Chinatown, remember?"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "そうそう、中華街でお昼食べようって話だったじゃん",
+        "english": "Yeah, we talked about getting lunch in Chinatown, remember?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "そうそう、中華街でお昼食べようって話だったじゃん",
+          "reference": "Yeah, we said we'd have lunch in Chinatown, remember?",
+          "candidate": "Yeah, we talked about getting lunch in Chinatown, remember?"
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves all facts and the casual tone of the source, including the reminder nuance of じゃん."
+      }
+    },
+    {
+      "index": 3,
+      "expected": {
+        "side": "them",
+        "text": "何時集合だっけ？",
+        "referenceEnglish": "What time were we meeting again?"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "何時集合だっけ？",
+        "english": "What time are we meeting again?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "何時集合だっけ？",
+          "reference": "What time were we meeting again?",
+          "candidate": "What time are we meeting again?"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the question about the meeting time and the casual, seeking-a-reminder tone of the Japanese particle 'だっけ'."
+      }
+    },
+    {
+      "index": 4,
+      "expected": {
+        "side": "me",
+        "text": "11時に石川町駅の改札！",
+        "referenceEnglish": "11 at the Ishikawacho Station ticket gates!"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "１１時に石川町駅の改札！",
+        "english": "11 o'clock at the Ishikawacho Station ticket gates!"
+      },
+      "accuracy": 0.833,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "11時に石川町駅の改札！",
+          "reference": "11 at the Ishikawacho Station ticket gates!",
+          "candidate": "11 o'clock at the Ishikawacho Station ticket gates!"
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves the time, location, and casual tone of the source."
+      }
+    },
+    {
+      "index": 5,
+      "expected": {
+        "side": "them",
+        "text": "おけ！寒いらしいからあったかくして来てね⛄",
+        "referenceEnglish": "OK! Apparently it is going to be cold, so dress warmly ⛄"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "おけ！寒いらしいからあったかくして来てね⛄",
+        "english": "Okay! It's supposed to be cold, so dress warm! ⛄"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "おけ！寒いらしいからあったかくして来てね⛄",
+          "reference": "OK! Apparently it is going to be cold, so dress warmly ⛄",
+          "candidate": "Okay! It's supposed to be cold, so dress warm! ⛄"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the meaning, casual tone, and hearsay nuance of the Japanese source, including the snowman emoji."
+      }
+    },
+    {
+      "index": 6,
+      "expected": {
+        "side": "me",
+        "text": "🙆‍♀️",
+        "referenceEnglish": "🙆‍♀️ (OK!)"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "🙆‍♀️",
+        "english": "🙆‍♀️",
+        "note": "Making an 'O' over the head with your arms means 'OK' or 'got it.'"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "🙆‍♀️",
+          "reference": "🙆‍♀️ (OK!)",
+          "candidate": "🙆‍♀️"
+        },
+        "pass": true,
+        "reason": "The source consists solely of the emoji '🙆‍♀️', and the candidate preserves it verbatim without losing its meaning."
+      }
+    },
+    {
+      "index": 7,
+      "expected": {
+        "side": "them",
+        "text": "あ、雨降ったら屋内のとこにしよ",
+        "referenceEnglish": "Oh, if it rains, let's go somewhere indoors."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "あ、雨降ったら屋内のとこにしよ",
+        "english": "Oh, if it rains, let's go somewhere indoors."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "あ、雨降ったら屋内のとこにしよ",
+          "reference": "Oh, if it rains, let's go somewhere indoors.",
+          "candidate": "Oh, if it rains, let's go somewhere indoors."
+        },
+        "pass": true,
+        "reason": "The candidate matches the reference exactly and accurately conveys the meaning and casual tone of the Japanese source."
+      }
+    }
+  ]
+}

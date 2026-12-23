@@ -1,0 +1,66 @@
+{
+  "id": "ja-shopping",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "このシャツのMサイズはありますか？できれば青がいいんですけど。",
+      "referenceTranslation": "Do you have this shirt in a medium? Blue would be best, if you have it.",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "このシャツのMサイズはありますか?できれば青がいいんですけど。",
+          "translation": "Do you have this shirt in size M? Preferably in blue, if you have it."
+        }
+      ],
+      "original": "このシャツのMサイズはありますか?できれば青がいいんですけど。",
+      "translation": "Do you have this shirt in size M? Preferably in blue, if you have it.",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the question about the availability of the shirt in size M and the polite preference for blue. All facts, the sentence type, and the polite tone are preserved."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0.08,
+      "endSec": 5.08,
+      "durationSec": 5,
+      "direction": "auto",
+      "rowIds": [
+        "std-d684f5c2-d557-4947-bd6e-4389cc8cef5e"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "このシャツのMサイズはありますか?できれば青がいいんですけど。",
+        "translation": "Do you have this shirt in size M? Preferably in blue, if you have it."
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "このシャツのMサイズはありますか?できれば青がいいんですけど。",
+      "translation": "Do you have this shirt in size M? Preferably in blue, if you have it."
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

@@ -1,0 +1,259 @@
+{
+  "id": "dark-02-running-late",
+  "file": "tests/fixtures/screens/dark-02-running-late.png",
+  "theme": "dark",
+  "features": [
+    "casual",
+    "consecutive-same-side",
+    "emoji",
+    "layout-anchor-top",
+    "layout-avatars",
+    "layout-scheme-teal",
+    "layout-timestamps-beside",
+    "numbers",
+    "particles",
+    "time"
+  ],
+  "output": {
+    "gist": "The reader lets their friend know they will be about 10 minutes late because of a train delay. The friend goes into the restaurant ahead of them to sit by the window and reassures the reader not to rush as they update that they are two stops away.",
+    "messages": [
+      {
+        "speaker": "me",
+        "original": "ごめん、電車が遅れてて10分くらい遅れそう🙏",
+        "english": "Sorry, my train is delayed so I'll probably be about 10 minutes late🙏"
+      },
+      {
+        "speaker": "them",
+        "original": "了解！",
+        "english": "Got it!"
+      },
+      {
+        "speaker": "them",
+        "original": "先にお店入っとくね",
+        "english": "I'll head inside first."
+      },
+      {
+        "speaker": "them",
+        "original": "窓側の席にいるよ",
+        "english": "I'm at a window seat."
+      },
+      {
+        "speaker": "me",
+        "original": "ありがとう！今やっと乗り換えた",
+        "english": "Thanks! I finally just transferred trains."
+      },
+      {
+        "speaker": "me",
+        "original": "あと2駅",
+        "english": "Two more stops."
+      },
+      {
+        "speaker": "them",
+        "original": "急がなくていいからね〜😊",
+        "english": "No need to rush~😊"
+      }
+    ]
+  },
+  "latencyMs": 1,
+  "checks": {
+    "countOk": true,
+    "expectedCount": 7,
+    "returnedCount": 7,
+    "missing": [],
+    "extra": [],
+    "sideErrors": [],
+    "aggregateAccuracy": 1,
+    "exactOk": true
+  },
+  "messages": [
+    {
+      "index": 1,
+      "expected": {
+        "side": "me",
+        "text": "ごめん、電車が遅れてて10分くらい遅れそう🙏",
+        "referenceEnglish": "Sorry, my train is delayed, so I'll probably be about 10 minutes late 🙏"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "ごめん、電車が遅れてて10分くらい遅れそう🙏",
+        "english": "Sorry, my train is delayed so I'll probably be about 10 minutes late🙏"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "ごめん、電車が遅れてて10分くらい遅れそう🙏",
+          "reference": "Sorry, my train is delayed, so I'll probably be about 10 minutes late 🙏",
+          "candidate": "Sorry, my train is delayed so I'll probably be about 10 minutes late🙏"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the apology, the reason (delayed train), the estimated delay (about 10 minutes), and the casual tone with the emoji."
+      }
+    },
+    {
+      "index": 2,
+      "expected": {
+        "side": "them",
+        "text": "了解！",
+        "referenceEnglish": "Got it!"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "了解！",
+        "english": "Got it!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "了解！",
+          "reference": "Got it!",
+          "candidate": "Got it!"
+        },
+        "pass": true,
+        "reason": "The candidate matches the reference exactly and accurately conveys the meaning and casual, affirmative tone of the source."
+      }
+    },
+    {
+      "index": 3,
+      "expected": {
+        "side": "them",
+        "text": "先にお店入っとくね",
+        "referenceEnglish": "I'll go into the restaurant first."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "先にお店入っとくね",
+        "english": "I'll head inside first."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "先にお店入っとくね",
+          "reference": "I'll go into the restaurant first.",
+          "candidate": "I'll head inside first."
+        },
+        "pass": true,
+        "reason": "The candidate naturally captures the meaning and casual tone of the Japanese source, using 'inside' as a natural contextual reference to the shop or restaurant."
+      }
+    },
+    {
+      "index": 4,
+      "expected": {
+        "side": "them",
+        "text": "窓側の席にいるよ",
+        "referenceEnglish": "I'm at a table by the window."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "窓側の席にいるよ",
+        "english": "I'm at a window seat."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "窓側の席にいるよ",
+          "reference": "I'm at a table by the window.",
+          "candidate": "I'm at a window seat."
+        },
+        "pass": true,
+        "reason": "The candidate accurately translates the meaning of being at a window seat and preserves the casual tone."
+      }
+    },
+    {
+      "index": 5,
+      "expected": {
+        "side": "me",
+        "text": "ありがとう！今やっと乗り換えた",
+        "referenceEnglish": "Thanks! I finally just changed trains."
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "ありがとう！今やっと乗り換えた",
+        "english": "Thanks! I finally just transferred trains."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "ありがとう！今やっと乗り換えた",
+          "reference": "Thanks! I finally just changed trains.",
+          "candidate": "Thanks! I finally just transferred trains."
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the full meaning and casual tone of the source, with 'transferred trains' being a natural equivalent to 'changed trains'."
+      }
+    },
+    {
+      "index": 6,
+      "expected": {
+        "side": "me",
+        "text": "あと2駅",
+        "referenceEnglish": "Two more stops."
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "あと2駅",
+        "english": "Two more stops."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "あと2駅",
+          "reference": "Two more stops.",
+          "candidate": "Two more stops."
+        },
+        "pass": true,
+        "reason": "The candidate matches the reference exactly and accurately conveys the meaning and casual tone of the source."
+      }
+    },
+    {
+      "index": 7,
+      "expected": {
+        "side": "them",
+        "text": "急がなくていいからね〜😊",
+        "referenceEnglish": "There's no need to rush 😊"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "急がなくていいからね〜😊",
+        "english": "No need to rush~😊"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "急がなくていいからね〜😊",
+          "reference": "There's no need to rush 😊",
+          "candidate": "No need to rush~😊"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the meaning, casual friendly tone, and emoji of the source."
+      }
+    }
+  ]
+}

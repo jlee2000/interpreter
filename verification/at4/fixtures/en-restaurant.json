@@ -1,0 +1,66 @@
+{
+  "id": "en-restaurant",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "Could we get a table for two? And do you have an English menu?",
+      "referenceTranslation": "2人なんですが、席はありますか？それと、英語のメニューはありますか？",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Could we get a table for 2, and do you have an English menu?",
+          "translation": "2名でテーブルをお願いできますか？あと、英語のメニューはありますか？"
+        }
+      ],
+      "original": "Could we get a table for 2, and do you have an English menu?",
+      "translation": "2名でテーブルをお願いできますか？あと、英語のメニューはありますか？",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately translates both questions with the right number of people, a natural request for a table, and the same polite register as the source."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 3.92,
+      "durationSec": 3.92,
+      "direction": "auto",
+      "rowIds": [
+        "std-39d292e1-af94-49e9-b45b-681a9c09cab9"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Could we get a table for 2, and do you have an English menu?",
+        "translation": "2名でテーブルをお願いできますか？あと、英語のメニューはありますか？"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Could we get a table for 2, and do you have an English menu?",
+      "translation": "2名でテーブルをお願いできますか？あと、英語のメニューはありますか？"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

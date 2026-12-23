@@ -1,0 +1,66 @@
+{
+  "id": "ja-restaurant",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "すみません、注文いいですか？唐揚げ定食を一つと、ビールを二つお願いします。",
+      "referenceTranslation": "Excuse me, can I order? One fried chicken set meal and two beers, please.",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "すみません、注文いいですか? から揚げ定食を1つとビールを2つお願いします。",
+          "translation": "Excuse me, can I order? One fried chicken set meal and two beers, please."
+        }
+      ],
+      "original": "すみません、注文いいですか? から揚げ定食を1つとビールを2つお願いします。",
+      "translation": "Excuse me, can I order? One fried chicken set meal and two beers, please.",
+      "languageOk": true,
+      "similarity": 0.941,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate matches the reference exactly and accurately conveys all facts, quantities, and the polite tone of the source."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0.02,
+      "endSec": 7.02,
+      "durationSec": 7,
+      "direction": "auto",
+      "rowIds": [
+        "std-a64073f8-5513-418e-bc33-a30aa4442185"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "すみません、注文いいですか? から揚げ定食を1つとビールを2つお願いします。",
+        "translation": "Excuse me, can I order? One fried chicken set meal and two beers, please."
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "すみません、注文いいですか? から揚げ定食を1つとビールを2つお願いします。",
+      "translation": "Excuse me, can I order? One fried chicken set meal and two beers, please."
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

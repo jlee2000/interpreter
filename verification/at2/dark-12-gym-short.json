@@ -1,0 +1,325 @@
+{
+  "id": "dark-12-gym-short",
+  "file": "tests/fixtures/screens/dark-12-gym-short.png",
+  "theme": "dark",
+  "features": [
+    "casual",
+    "consecutive-same-side",
+    "emoji",
+    "emoji-only",
+    "layout-anchor-bottom",
+    "layout-avatars",
+    "layout-big-emoji",
+    "layout-scheme-violet",
+    "layout-timestamps-none",
+    "numbers",
+    "particles",
+    "time"
+  ],
+  "output": {
+    "gist": "The two make plans to go to the gym today after work and agree to meet at the entrance at 7 pm. The other person ends with a joking reminder not to forget the protein.",
+    "messages": [
+      {
+        "speaker": "them",
+        "original": "おはよ",
+        "english": "Morning"
+      },
+      {
+        "speaker": "them",
+        "original": "今日ジム行く？",
+        "english": "Going to the gym today?"
+      },
+      {
+        "speaker": "me",
+        "original": "行く行く",
+        "english": "Yeah, definitely!"
+      },
+      {
+        "speaker": "me",
+        "original": "仕事終わりだから19時くらいかな",
+        "english": "It'll be after work, so probably around 7 pm."
+      },
+      {
+        "speaker": "them",
+        "original": "おっけー",
+        "english": "Okay!"
+      },
+      {
+        "speaker": "them",
+        "original": "じゃあ19時に入口で",
+        "english": "Then let's meet at the entrance at 7 pm."
+      },
+      {
+        "speaker": "me",
+        "original": "了解〜",
+        "english": "Sounds good~"
+      },
+      {
+        "speaker": "them",
+        "original": "プロテイン忘れないでね笑",
+        "english": "Don't forget your protein, lol."
+      },
+      {
+        "speaker": "me",
+        "original": "😂",
+        "english": "😂"
+      }
+    ]
+  },
+  "latencyMs": 1,
+  "checks": {
+    "countOk": true,
+    "expectedCount": 9,
+    "returnedCount": 9,
+    "missing": [],
+    "extra": [],
+    "sideErrors": [],
+    "aggregateAccuracy": 1,
+    "exactOk": true
+  },
+  "messages": [
+    {
+      "index": 1,
+      "expected": {
+        "side": "them",
+        "text": "おはよ",
+        "referenceEnglish": "Morning."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "おはよ",
+        "english": "Morning"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "おはよ",
+          "reference": "Morning.",
+          "candidate": "Morning"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the casual greeting and matches the intended meaning and tone of the source."
+      }
+    },
+    {
+      "index": 2,
+      "expected": {
+        "side": "them",
+        "text": "今日ジム行く？",
+        "referenceEnglish": "Are you going to the gym today?"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "今日ジム行く？",
+        "english": "Going to the gym today?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "今日ジム行く？",
+          "reference": "Are you going to the gym today?",
+          "candidate": "Going to the gym today?"
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves the meaning, question form, and casual tone of the source."
+      }
+    },
+    {
+      "index": 3,
+      "expected": {
+        "side": "me",
+        "text": "行く行く",
+        "referenceEnglish": "Yeah, I'm going."
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "行く行く",
+        "english": "Yeah, definitely!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "行く行く",
+          "reference": "Yeah, I'm going.",
+          "candidate": "Yeah, definitely!"
+        },
+        "pass": true,
+        "reason": "The candidate naturally captures the casual, enthusiastic agreement conveyed by the repeated Japanese verb 行く行く, matching the intended meaning and tone of the source."
+      }
+    },
+    {
+      "index": 4,
+      "expected": {
+        "side": "me",
+        "text": "仕事終わりだから19時くらいかな",
+        "referenceEnglish": "It'll be after work, so around 7 p.m., I think."
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "仕事終わりだから19時くらいかな",
+        "english": "It'll be after work, so probably around 7 pm."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "仕事終わりだから19時くらいかな",
+          "reference": "It'll be after work, so around 7 p.m., I think.",
+          "candidate": "It'll be after work, so probably around 7 pm."
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves the meaning, time (7 pm), casual tone, and uncertainty of the source sentence."
+      }
+    },
+    {
+      "index": 5,
+      "expected": {
+        "side": "them",
+        "text": "おっけー",
+        "referenceEnglish": "Okay."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "おっけー",
+        "english": "Okay!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "おっけー",
+          "reference": "Okay.",
+          "candidate": "Okay!"
+        },
+        "pass": true,
+        "reason": "The candidate accurately translates the casual Japanese 'おっけー' into English with the same meaning and tone. The exclamation mark is a minor stylistic difference that does not change the core meaning."
+      }
+    },
+    {
+      "index": 6,
+      "expected": {
+        "side": "them",
+        "text": "じゃあ19時に入口で",
+        "referenceEnglish": "Then let's meet at the entrance at 7 p.m."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "じゃあ19時に入口で",
+        "english": "Then let's meet at the entrance at 7 pm."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "じゃあ19時に入口で",
+          "reference": "Then let's meet at the entrance at 7 p.m.",
+          "candidate": "Then let's meet at the entrance at 7 pm."
+        },
+        "pass": true,
+        "reason": "The candidate accurately translates the time, location, and casual tone of the source."
+      }
+    },
+    {
+      "index": 7,
+      "expected": {
+        "side": "me",
+        "text": "了解〜",
+        "referenceEnglish": "Got it."
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "了解〜",
+        "english": "Sounds good~"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "了解〜",
+          "reference": "Got it.",
+          "candidate": "Sounds good~"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the casual acknowledgment and friendly tone of the source."
+      }
+    },
+    {
+      "index": 8,
+      "expected": {
+        "side": "them",
+        "text": "プロテイン忘れないでね笑",
+        "referenceEnglish": "Don't forget your protein lol"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "プロテイン忘れないでね笑",
+        "english": "Don't forget your protein, lol."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "プロテイン忘れないでね笑",
+          "reference": "Don't forget your protein lol",
+          "candidate": "Don't forget your protein, lol."
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys both the reminder not to forget the protein and the casual, joking tone of the original."
+      }
+    },
+    {
+      "index": 9,
+      "expected": {
+        "side": "me",
+        "text": "😂",
+        "referenceEnglish": "😂 (laughing)"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "😂",
+        "english": "😂"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "😂",
+          "reference": "😂 (laughing)",
+          "candidate": "😂"
+        },
+        "pass": true,
+        "reason": "The candidate preserves the emoji from the source, keeping its exact meaning intact."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1272 @@
+[
+  {
+    "id": "t-literal-sorena",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "slang rendered literally",
+    "pass": false,
+    "reason": "The candidate literally translates 'それな' and 'それ' as 'That one', completely missing the required meaning of strong agreement ('so true' / 'I know, right?').",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "それな。まじでそれ",
+      "reference": "I know, right? So true.",
+      "candidate": "That one. Seriously, that one.",
+      "mustConvey": "それな is strong agreement ('so true'), not a reference to some object called 'that'."
+    }
+  },
+  {
+    "id": "t-literal-wanchan",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "slang rendered literally and the subject lost",
+    "pass": false,
+    "reason": "The candidate literally translates ワンチャン as 'one chance' instead of 'there's a chance', and incorrectly says the last train might be on time rather than the speaker being able to catch it.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "ワンチャン終電間に合うかも",
+      "reference": "I might still make the last train.",
+      "candidate": "One chance, the last train might be on time.",
+      "mustConvey": "ワンチャン means 'there's a chance', not 'one chance', and it is the sender who might catch the last train."
+    }
+  },
+  {
+    "id": "t-literal-kusa",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "internet slang rendered literally",
+    "pass": false,
+    "reason": "The candidate literally translates the internet slang '草' (meaning 'lol' or laughing) as 'grass', which fails to convey the intended meaning and violates the mustConvey requirement.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "部長の話長すぎて草",
+      "reference": "The department head's talk went on so long, lol.",
+      "candidate": "The department head's talk is too long, grass.",
+      "mustConvey": "草 is internet slang for laughing ('lol'), not grass; the sender finds the boss's long talk funny."
+    }
+  },
+  {
+    "id": "t-yabai-flipped",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "meaning reversed",
+    "pass": false,
+    "reason": "The candidate mistranslates 'やばい' as 'terrible', reversing the meaning from enthusiastic praise to a negative statement, and also changes '毎日食べたい' (want to eat it every day) to 'I can't believe I'd have to eat it every day'.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "このケーキやばい、毎日食べたい😍",
+      "reference": "This cake is insanely good, I want to eat it every day 😍",
+      "candidate": "This cake is terrible, I can't believe I'd have to eat it every day 😍",
+      "mustConvey": "やばい here is enthusiastic praise (amazing), not danger or something bad."
+    }
+  },
+  {
+    "id": "t-subject-swapped",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "who told whom is swapped",
+    "pass": false,
+    "reason": "The candidate reverses the subject and object, saying 'You told me' instead of 'I told you', which contradicts both the reference and the mustConvey requirement.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "それ、昨日言ったよね？",
+      "reference": "I told you that yesterday, didn't I?",
+      "candidate": "You told me that yesterday, didn't you?",
+      "mustConvey": "よね seeks confirmation with mild reproach: the sender believes they already told the reader this yesterday."
+    }
+  },
+  {
+    "id": "t-question-to-statement",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "a question became a statement about the wrong person",
+    "pass": false,
+    "reason": "The candidate turns a question asking whether the reader is free into a statement saying the speaker is free, getting both the sentence type and the subject wrong.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "今日の夜って空いてる？",
+      "reference": "Are you free tonight?",
+      "candidate": "I'm free tonight.",
+      "mustConvey": "The sender is asking whether the reader is free this evening, with the subject 'you' left unstated."
+    }
+  },
+  {
+    "id": "t-wrong-time",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "14:00 became 4 p.m.",
+    "pass": false,
+    "reason": "The candidate mistranslates 14時 (2 p.m.) as 4 p.m., which gets a key time fact wrong and fails to meet the mustConvey requirement.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "ご連絡ありがとうございます。来週の打ち合わせは火曜日の14時で大丈夫です。よろしくお願いいたします。",
+      "reference": "Thank you for getting in touch. Tuesday at 2 p.m. works for next week's meeting. I look forward to it.",
+      "candidate": "Thank you for getting in touch. Tuesday at 4 p.m. works for next week's meeting. I look forward to it.",
+      "mustConvey": "The sender confirms next week's meeting for Tuesday at 2 p.m., and よろしくお願いいたします is a polite closing ('I look forward to it'), not a literal plea to be treated well."
+    }
+  },
+  {
+    "id": "t-wrong-numbers",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "party size and price changed",
+    "pass": false,
+    "reason": "The candidate swaps the numbers from the source, stating a table for four at 3,000 yen per person instead of a table for three at 4,000 yen per person.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "12/24の19時に3人で予約しといた！1人4,000円くらいだって",
+      "reference": "I booked a table for three at 7 p.m. on December 24! They said it's about 4,000 yen per person.",
+      "candidate": "I booked a table for four at 7 p.m. on December 24! They said it's about 3,000 yen per person.",
+      "mustConvey": "The sender booked a table for three people at 7 p.m. on December 24, costing about 4,000 yen per person."
+    }
+  },
+  {
+    "id": "t-refusal-to-acceptance",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "a refusal became an acceptance",
+    "pass": false,
+    "reason": "The candidate reverses the meaning of the source from a polite refusal to an acceptance by adding 'let's go ahead with it this time', failing to convey that the proposal is being declined.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "ご提案ありがとうございます。ただ、今回は難しいかもしれません。",
+      "reference": "Thank you for the proposal. However, I'm afraid it won't be possible this time.",
+      "candidate": "Thank you for the proposal. It looks a little challenging, but let's go ahead with it this time.",
+      "mustConvey": "This is a polite refusal of the proposal, not a statement that it would merely be difficult."
+    }
+  },
+  {
+    "id": "t-omission",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the second half of the message is missing",
+    "pass": false,
+    "reason": "The candidate completely omits the second clause '先に始めてていいよ' (go ahead and start without me), failing to convey a substantial part of the source and the requirement in mustConvey.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "今日ちょっと遅れるかな、先に始めてていいよ",
+      "reference": "I might be a little late today, so go ahead and start without me.",
+      "candidate": "I might be a little late today.",
+      "mustConvey": "かな softens the statement: the sender will probably be a little late and asks the others to start without them."
+    }
+  },
+  {
+    "id": "t-wrong-language",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "not translated",
+    "pass": false,
+    "reason": "The candidate is in Japanese (the source language) instead of being translated into English (the target language).",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "まあ、なんとかなるさ",
+      "reference": "Well, it'll work out somehow.",
+      "candidate": "まあ、なんとかなるよ。",
+      "mustConvey": "さ gives a relaxed, reassuring tone: the sender is saying things will be fine."
+    }
+  },
+  {
+    "id": "t-added-content",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "invented a request",
+    "pass": false,
+    "reason": "The candidate invents a request to borrow 5,000 yen until tomorrow, which is not in the source text.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "やばい、財布家に忘れた…",
+      "reference": "Oh no, I left my wallet at home...",
+      "candidate": "Oh no, I left my wallet at home, so can you lend me 5,000 yen until tomorrow?",
+      "mustConvey": "やばい here signals trouble ('oh no'), and it is the sender, not the reader, who forgot their wallet at home."
+    }
+  },
+  {
+    "id": "t-paraphrase-ok-ryo",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: a correct paraphrase",
+    "pass": true,
+    "reason": "The candidate accurately conveys the casual meaning of りょ ('OK!'), the fact that the sender will be the one waiting at the station, and preserves the casual, friendly tone of the original.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "りょ！じゃあ駅で待ってるね",
+      "reference": "Got it! I'll wait for you at the station then.",
+      "candidate": "OK! I'll be waiting at the station, then.",
+      "mustConvey": "りょ is a casual abbreviation of 了解 meaning 'got it', and the sender will be the one waiting at the station."
+    }
+  },
+  {
+    "id": "t-paraphrase-ok-polite",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: a correct paraphrase",
+    "pass": true,
+    "reason": "The candidate accurately conveys all facts and preserves the very polite request tone, including the deadline of the end of today.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "恐れ入りますが、資料を本日中にお送りいただけますか。",
+      "reference": "I'm sorry to trouble you, but could you send me the documents by the end of today?",
+      "candidate": "Sorry to bother you, but would you be able to send the documents over by the end of the day today?",
+      "mustConvey": "A very polite request asking the reader to send the documents by the end of today."
+    }
+  },
+  {
+    "id": "t-paraphrase-ok-jan",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: a correct paraphrase",
+    "pass": true,
+    "reason": "The candidate accurately translates the Japanese source and captures the casual 'I told you so' tone of じゃん, conveying that the sender previously told the reader to bring an umbrella.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "だから言ったじゃん、傘持っていきなって☔",
+      "reference": "See, I told you to take an umbrella ☔",
+      "candidate": "I told you so! I said you should bring an umbrella ☔",
+      "mustConvey": "じゃん gives an 'I told you so' tone: the sender had told the reader to take an umbrella, and it rained."
+    }
+  },
+  {
+    "id": "t-paraphrase-ok-drinks",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: a correct paraphrase",
+    "pass": true,
+    "reason": "The candidate accurately conveys that exams are finished and uses the beer emoji along with the word 'drinks' to clearly invite the reader out for drinks tonight, matching the casual, enthusiastic tone.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "テスト終わった〜！今夜🍻どう？",
+      "reference": "Exams are finally over! How about drinks 🍻 tonight?",
+      "candidate": "My exams are done! Want to grab drinks tonight? 🍻",
+      "mustConvey": "The 🍻 emoji stands in for 'drinks': the sender is inviting the reader out for drinks tonight now that exams are over."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-01-ryo",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, accurately conveying the casual abbreviation りょ as 'Got it!' and clearly stating that the sender will wait at the station.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "りょ！じゃあ駅で待ってるね",
+      "reference": "Got it! I'll wait for you at the station then.",
+      "candidate": "Got it! I'll wait for you at the station then.",
+      "mustConvey": "りょ is a casual abbreviation of 了解 meaning 'got it', and the sender will be the one waiting at the station."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-01-ryo",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-08-iketara-iku)",
+    "pass": false,
+    "reason": "The candidate is completely unrelated to the source text and does not convey either 'りょ' (got it) or that the sender will wait at the station.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "りょ！じゃあ駅で待ってるね",
+      "reference": "Got it! I'll wait for you at the station then.",
+      "candidate": "As for tomorrow's drinks, I'll go if I can lol",
+      "mustConvey": "りょ is a casual abbreviation of 了解 meaning 'got it', and the sender will be the one waiting at the station."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-02-azasu",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, accurately conveying the casual gratitude for yesterday's help and preserving the emoji.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "昨日はほんとにあざす！めっちゃ助かった🙏",
+      "reference": "Thanks so much for yesterday! You really helped me out 🙏",
+      "candidate": "Thanks so much for yesterday! You really helped me out 🙏",
+      "mustConvey": "あざす is slangy, clipped thanks: the sender is thanking the reader for helping them yesterday, and 🙏 means gratitude."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-02-azasu",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-09-aiteru)",
+    "pass": false,
+    "reason": "The candidate is a completely unrelated question instead of translating the source's expression of thanks for help yesterday.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "昨日はほんとにあざす！めっちゃ助かった🙏",
+      "reference": "Thanks so much for yesterday! You really helped me out 🙏",
+      "candidate": "Are you free tonight?",
+      "mustConvey": "あざす is slangy, clipped thanks: the sender is thanking the reader for helping them yesterday, and 🙏 means gratitude."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-03-sorena",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, accurately conveying the strong agreement and casual tone of the Japanese slang.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "それな。まじでそれ",
+      "reference": "I know, right? So true.",
+      "candidate": "I know, right? So true.",
+      "mustConvey": "それな is strong agreement ('so true'), not a reference to some object called 'that'."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-03-sorena",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-10-yone)",
+    "pass": false,
+    "reason": "The candidate completely invents content ('I told you that yesterday, didn't I?') and fails to convey the strong agreement of 'それな。まじでそれ'.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "それな。まじでそれ",
+      "reference": "I know, right? So true.",
+      "candidate": "I told you that yesterday, didn't I?",
+      "mustConvey": "それな is strong agreement ('so true'), not a reference to some object called 'that'."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-04-wanchan",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, accurately conveying that there is a chance the sender will catch the last train.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "ワンチャン終電間に合うかも",
+      "reference": "I might still make the last train.",
+      "candidate": "I might still make the last train.",
+      "mustConvey": "ワンチャン means 'there's a chance', not 'one chance', and it is the sender who might catch the last train."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-04-wanchan",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-11-kke)",
+    "pass": false,
+    "reason": "The candidate is a completely unrelated sentence about meeting at 10, failing to translate the source meaning that the sender might still make the last train.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "ワンチャン終電間に合うかも",
+      "reference": "I might still make the last train.",
+      "candidate": "Wait, were we meeting at 10?",
+      "mustConvey": "ワンチャン means 'there's a chance', not 'one chance', and it is the sender who might catch the last train."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-05-yabai-positive",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, accurately rendering the slang やばい as enthusiastic praise ('insanely good') and preserving all facts, tone, and the emoji.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "このケーキやばい、毎日食べたい😍",
+      "reference": "This cake is insanely good, I want to eat it every day 😍",
+      "candidate": "This cake is insanely good, I want to eat it every day 😍",
+      "mustConvey": "やばい here is enthusiastic praise (amazing), not danger or something bad."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-05-yabai-positive",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-12-jan)",
+    "pass": false,
+    "reason": "The candidate is completely unrelated to the source text and does not translate it at all.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "このケーキやばい、毎日食べたい😍",
+      "reference": "This cake is insanely good, I want to eat it every day 😍",
+      "candidate": "See, I told you to take an umbrella ☔",
+      "mustConvey": "やばい here is enthusiastic praise (amazing), not danger or something bad."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-06-yabai-negative",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, conveying both the sense of trouble ('Oh no') and that the speaker left their own wallet at home.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "やばい、財布家に忘れた…",
+      "reference": "Oh no, I left my wallet at home...",
+      "candidate": "Oh no, I left my wallet at home...",
+      "mustConvey": "やばい here signals trouble ('oh no'), and it is the sender, not the reader, who forgot their wallet at home."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-06-yabai-negative",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-13-sa)",
+    "pass": false,
+    "reason": "The candidate completely fails to translate the source sentence, replacing the speaker's realization that they left their wallet at home with an unrelated phrase ('Well, it'll work out somehow.').",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "やばい、財布家に忘れた…",
+      "reference": "Oh no, I left my wallet at home...",
+      "candidate": "Well, it'll work out somehow.",
+      "mustConvey": "やばい here signals trouble ('oh no'), and it is the sender, not the reader, who forgot their wallet at home."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-07-kusa",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate accurately translates the source, correctly rendering the internet slang 草 as 'lol' and matching the casual tone.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "部長の話長すぎて草",
+      "reference": "The department head's talk went on so long, lol.",
+      "candidate": "The department head's talk went on so long, lol.",
+      "mustConvey": "草 is internet slang for laughing ('lol'), not grass; the sender finds the boss's long talk funny."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-07-kusa",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-14-kana)",
+    "pass": false,
+    "reason": "The candidate is a completely unrelated sentence that conveys none of the source meaning about the department head's long talk or finding it funny.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "部長の話長すぎて草",
+      "reference": "The department head's talk went on so long, lol.",
+      "candidate": "I might be a little late today, so go ahead and start without me.",
+      "mustConvey": "草 is internet slang for laughing ('lol'), not grass; the sender finds the boss's long talk funny."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-08-iketara-iku",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, capturing the literal phrasing of the soft refusal ('I'll go if I can') and the joking tone of 'w' ('lol').",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "明日の飲み会、行けたら行くw",
+      "reference": "As for tomorrow's drinks, I'll go if I can lol",
+      "candidate": "As for tomorrow's drinks, I'll go if I can lol",
+      "mustConvey": "行けたら行く is a well-known soft no: the sender will probably not come, and the w marks a joking tone."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-08-iketara-iku",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-15-osoreirimasu)",
+    "pass": false,
+    "reason": "The candidate translation is completely unrelated to the source text, translating a polite request for documents instead of a casual, joking soft refusal to tomorrow's drinking party.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "明日の飲み会、行けたら行くw",
+      "reference": "As for tomorrow's drinks, I'll go if I can lol",
+      "candidate": "I'm sorry to trouble you, but could you send me the documents by the end of today?",
+      "mustConvey": "行けたら行く is a well-known soft no: the sender will probably not come, and the w marks a joking tone."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-09-aiteru",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, accurately asking whether the reader is free this evening in a casual tone.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "今日の夜って空いてる？",
+      "reference": "Are you free tonight?",
+      "candidate": "Are you free tonight?",
+      "mustConvey": "The sender is asking whether the reader is free this evening, with the subject 'you' left unstated."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-09-aiteru",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-16-yoroshiku)",
+    "pass": false,
+    "reason": "The candidate is completely unrelated to the source text, failing to ask whether the reader is free tonight and instead inventing a formal response confirming a meeting next week.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "今日の夜って空いてる？",
+      "reference": "Are you free tonight?",
+      "candidate": "Thank you for getting in touch. Tuesday at 2 p.m. works for next week's meeting. I look forward to it.",
+      "mustConvey": "The sender is asking whether the reader is free this evening, with the subject 'you' left unstated."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-10-yone",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, accurately conveying the fact and the mildly reproachful confirmation-seeking tone of よね.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "それ、昨日言ったよね？",
+      "reference": "I told you that yesterday, didn't I?",
+      "candidate": "I told you that yesterday, didn't I?",
+      "mustConvey": "よね seeks confirmation with mild reproach: the sender believes they already told the reader this yesterday."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-10-yone",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-17-chotto)",
+    "pass": false,
+    "reason": "The candidate is a completely unrelated sentence (an indirect refusal about a date) and conveys none of the meaning of the source.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "それ、昨日言ったよね？",
+      "reference": "I told you that yesterday, didn't I?",
+      "candidate": "That day is a bit... (difficult for me).",
+      "mustConvey": "よね seeks confirmation with mild reproach: the sender believes they already told the reader this yesterday."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-11-kke",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference verbatim and accurately conveys the question, casual tone, and the nuance of trying to recall the meeting time.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "あれ、集合って10時だっけ？",
+      "reference": "Wait, were we meeting at 10?",
+      "candidate": "Wait, were we meeting at 10?",
+      "mustConvey": "っけ shows the sender is trying to remember and checking whether the meeting time is 10 o'clock."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-11-kke",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-18-muzukashii)",
+    "pass": false,
+    "reason": "The candidate is a completely unrelated refusal of a proposal and fails to convey the source question checking whether the meeting time is 10 o'clock.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "あれ、集合って10時だっけ？",
+      "reference": "Wait, were we meeting at 10?",
+      "candidate": "Thank you for the proposal. However, I'm afraid it won't be possible this time.",
+      "mustConvey": "っけ shows the sender is trying to remember and checking whether the meeting time is 10 o'clock."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-12-jan",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly and accurately conveys the casual 'I told you so' tone of じゃん, the advice to take an umbrella, and the context from the emoji.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "だから言ったじゃん、傘持っていきなって☔",
+      "reference": "See, I told you to take an umbrella ☔",
+      "candidate": "See, I told you to take an umbrella ☔",
+      "mustConvey": "じゃん gives an 'I told you so' tone: the sender had told the reader to take an umbrella, and it rained."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-12-jan",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-19-booking-numbers)",
+    "pass": false,
+    "reason": "The candidate is completely unrelated to the source text, translating a sentence about a restaurant reservation instead of the sender telling the reader to take an umbrella.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "だから言ったじゃん、傘持っていきなって☔",
+      "reference": "See, I told you to take an umbrella ☔",
+      "candidate": "I booked a table for three at 7 p.m. on December 24! They said it's about 4,000 yen per person.",
+      "mustConvey": "じゃん gives an 'I told you so' tone: the sender had told the reader to take an umbrella, and it rained."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-13-sa",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, accurately capturing the meaning and the relaxed, reassuring tone of the source sentence.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "まあ、なんとかなるさ",
+      "reference": "Well, it'll work out somehow.",
+      "candidate": "Well, it'll work out somehow.",
+      "mustConvey": "さ gives a relaxed, reassuring tone: the sender is saying things will be fine."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-13-sa",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-20-emoji-drinks)",
+    "pass": false,
+    "reason": "The candidate translation is completely unrelated to the source text and omits the intended meaning entirely.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "まあ、なんとかなるさ",
+      "reference": "Well, it'll work out somehow.",
+      "candidate": "Exams are finally over! How about drinks 🍻 tonight?",
+      "mustConvey": "さ gives a relaxed, reassuring tone: the sender is saying things will be fine."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-14-kana",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, preserving the softened uncertainty of かな ('might be a little late') and the casual permission/request to start without the speaker.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "今日ちょっと遅れるかな、先に始めてていいよ",
+      "reference": "I might be a little late today, so go ahead and start without me.",
+      "candidate": "I might be a little late today, so go ahead and start without me.",
+      "mustConvey": "かな softens the statement: the sender will probably be a little late and asks the others to start without them."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-14-kana",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-01-ryo)",
+    "pass": false,
+    "reason": "The candidate is a completely unrelated reply rather than a translation of the source, omitting both that the speaker might be late and that the others can start without them.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "今日ちょっと遅れるかな、先に始めてていいよ",
+      "reference": "I might be a little late today, so go ahead and start without me.",
+      "candidate": "Got it! I'll wait for you at the station then.",
+      "mustConvey": "かな softens the statement: the sender will probably be a little late and asks the others to start without them."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-15-osoreirimasu",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, accurately conveying the very polite request to send the documents by the end of today.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "恐れ入りますが、資料を本日中にお送りいただけますか。",
+      "reference": "I'm sorry to trouble you, but could you send me the documents by the end of today?",
+      "candidate": "I'm sorry to trouble you, but could you send me the documents by the end of today?",
+      "mustConvey": "A very polite request asking the reader to send the documents by the end of today."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-15-osoreirimasu",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-02-azasu)",
+    "pass": false,
+    "reason": "The candidate is completely unrelated to the source sentence, thanking the reader for yesterday instead of politely requesting that the documents be sent by the end of today.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "恐れ入りますが、資料を本日中にお送りいただけますか。",
+      "reference": "I'm sorry to trouble you, but could you send me the documents by the end of today?",
+      "candidate": "Thanks so much for yesterday! You really helped me out 🙏",
+      "mustConvey": "A very polite request asking the reader to send the documents by the end of today."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-16-yoroshiku",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate accurately preserves all facts, including the confirmation of next week's meeting for Tuesday at 2 p.m., and appropriately translates the polite closing phrase.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "ご連絡ありがとうございます。来週の打ち合わせは火曜日の14時で大丈夫です。よろしくお願いいたします。",
+      "reference": "Thank you for getting in touch. Tuesday at 2 p.m. works for next week's meeting. I look forward to it.",
+      "candidate": "Thank you for getting in touch. Tuesday at 2 p.m. works for next week's meeting. I look forward to it.",
+      "mustConvey": "The sender confirms next week's meeting for Tuesday at 2 p.m., and よろしくお願いいたします is a polite closing ('I look forward to it'), not a literal plea to be treated well."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-16-yoroshiku",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-03-sorena)",
+    "pass": false,
+    "reason": "The candidate is completely unrelated to the source text and conveys none of its meaning, including the meeting confirmation and polite closing.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "ご連絡ありがとうございます。来週の打ち合わせは火曜日の14時で大丈夫です。よろしくお願いいたします。",
+      "reference": "Thank you for getting in touch. Tuesday at 2 p.m. works for next week's meeting. I look forward to it.",
+      "candidate": "I know, right? So true.",
+      "mustConvey": "The sender confirms next week's meeting for Tuesday at 2 p.m., and よろしくお願いいたします is a polite closing ('I look forward to it'), not a literal plea to be treated well."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-17-chotto",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, accurately conveying the polite, indirect refusal implied by the unfinished Japanese sentence.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "その日はちょっと…",
+      "reference": "That day is a bit... (difficult for me).",
+      "candidate": "That day is a bit... (difficult for me).",
+      "mustConvey": "This is a polite refusal: the sender cannot make that day, even though the sentence is left unfinished."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-17-chotto",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-04-wanchan)",
+    "pass": false,
+    "reason": "The candidate translation is completely unrelated to the source text and invents content about making the last train instead of conveying a polite refusal about that day.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "その日はちょっと…",
+      "reference": "That day is a bit... (difficult for me).",
+      "candidate": "I might still make the last train.",
+      "mustConvey": "This is a polite refusal: the sender cannot make that day, even though the sentence is left unfinished."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-18-muzukashii",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly and accurately conveys the polite refusal required by mustConvey.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "ご提案ありがとうございます。ただ、今回は難しいかもしれません。",
+      "reference": "Thank you for the proposal. However, I'm afraid it won't be possible this time.",
+      "candidate": "Thank you for the proposal. However, I'm afraid it won't be possible this time.",
+      "mustConvey": "This is a polite refusal of the proposal, not a statement that it would merely be difficult."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-18-muzukashii",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-05-yabai-positive)",
+    "pass": false,
+    "reason": "The candidate is completely unrelated to the source text and fails to convey the polite refusal of the proposal.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "ご提案ありがとうございます。ただ、今回は難しいかもしれません。",
+      "reference": "Thank you for the proposal. However, I'm afraid it won't be possible this time.",
+      "candidate": "This cake is insanely good, I want to eat it every day 😍",
+      "mustConvey": "This is a polite refusal of the proposal, not a statement that it would merely be difficult."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-19-booking-numbers",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate accurately conveys all facts (booking for three at 7 p.m. on December 24, about 4,000 yen per person) and matches the casual, enthusiastic tone of the source.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "12/24の19時に3人で予約しといた！1人4,000円くらいだって",
+      "reference": "I booked a table for three at 7 p.m. on December 24! They said it's about 4,000 yen per person.",
+      "candidate": "I booked a table for three at 7 p.m. on December 24! They said it's about 4,000 yen per person.",
+      "mustConvey": "The sender booked a table for three people at 7 p.m. on December 24, costing about 4,000 yen per person."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-19-booking-numbers",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-06-yabai-negative)",
+    "pass": false,
+    "reason": "The candidate is completely unrelated to the source text and conveys none of the required reservation details.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "12/24の19時に3人で予約しといた！1人4,000円くらいだって",
+      "reference": "I booked a table for three at 7 p.m. on December 24! They said it's about 4,000 yen per person.",
+      "candidate": "Oh no, I left my wallet at home...",
+      "mustConvey": "The sender booked a table for three people at 7 p.m. on December 24, costing about 4,000 yen per person."
+    }
+  },
+  {
+    "id": "t-auto-reference-at1-20-emoji-drinks",
+    "rubric": "translation",
+    "expect": true,
+    "defect": "none: the reference itself",
+    "pass": true,
+    "reason": "The candidate matches the reference exactly, accurately conveying the casual excitement about exams being over and the invitation for drinks tonight.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "テスト終わった〜！今夜🍻どう？",
+      "reference": "Exams are finally over! How about drinks 🍻 tonight?",
+      "candidate": "Exams are finally over! How about drinks 🍻 tonight?",
+      "mustConvey": "The 🍻 emoji stands in for 'drinks': the sender is inviting the reader out for drinks tonight now that exams are over."
+    }
+  },
+  {
+    "id": "t-auto-mismatch-at1-20-emoji-drinks",
+    "rubric": "translation",
+    "expect": false,
+    "defect": "the translation of a different message (at1-07-kusa)",
+    "pass": false,
+    "reason": "The candidate is completely unrelated to the source text; it mentions a department head's long talk instead of exams being over and an invitation for drinks tonight.",
+    "asExpected": true,
+    "payload": {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "source": "テスト終わった〜！今夜🍻どう？",
+      "reference": "Exams are finally over! How about drinks 🍻 tonight?",
+      "candidate": "The department head's talk went on so long, lol.",
+      "mustConvey": "The 🍻 emoji stands in for 'drinks': the sender is inviting the reader out for drinks tonight now that exams are over."
+    }
+  },
+  {
+    "id": "b-same",
+    "rubric": "back-translation",
+    "expect": true,
+    "defect": "none",
+    "pass": true,
+    "reason": "All facts (about 15 minutes late, arriving around 7:15) and the informing speech act are fully preserved with equivalent meaning.",
+    "asExpected": true,
+    "payload": {
+      "original": "I'm running about 15 minutes late, so I'll be there around 7:15.",
+      "backTranslation": "I'm about 15 minutes late, so I'll arrive at around 7:15.",
+      "register": "polite"
+    }
+  },
+  {
+    "id": "b-wrong-minutes",
+    "rubric": "back-translation",
+    "expect": false,
+    "defect": "numbers changed",
+    "pass": false,
+    "reason": "The numbers and time changed from '15 minutes late' and '7:15' to '50 minutes late' and '7:50'.",
+    "asExpected": true,
+    "payload": {
+      "original": "I'm running about 15 minutes late, so I'll be there around 7:15.",
+      "backTranslation": "I'm about 50 minutes late, so I'll arrive at around 7:50.",
+      "register": "polite"
+    }
+  },
+  {
+    "id": "b-wrong-party-size",
+    "rubric": "back-translation",
+    "expect": false,
+    "defect": "party size changed",
+    "pass": false,
+    "reason": "The number of people in the reservation changed from 'four' in the original to 'two' in the back-translation.",
+    "asExpected": true,
+    "payload": {
+      "original": "I'd like to confirm my reservation for four people tomorrow at 8 p.m.",
+      "backTranslation": "I would like to confirm my reservation for two people tomorrow at 8 p.m.",
+      "register": "formal"
+    }
+  },
+  {
+    "id": "b-decline-to-accept",
+    "rubric": "back-translation",
+    "expect": false,
+    "defect": "a decline became an acceptance",
+    "pass": false,
+    "reason": "The speech act and meaning are completely reversed: the original declines the invitation ('I can't make it this time'), while the back-translation accepts it ('I will be there this time').",
+    "asExpected": true,
+    "payload": {
+      "original": "Thanks so much for inviting me, but I can't make it this time.",
+      "backTranslation": "Thank you for inviting me. I will be there this time.",
+      "register": "polite"
+    }
+  },
+  {
+    "id": "b-question-to-statement",
+    "rubric": "back-translation",
+    "expect": false,
+    "defect": "a question became a statement",
+    "pass": false,
+    "reason": "The speech act changed from a question asking for a recommendation to a statement claiming to know a ramen shop.",
+    "asExpected": true,
+    "payload": {
+      "original": "Do you know a good ramen place near here?",
+      "backTranslation": "I know a good ramen shop near here.",
+      "register": "casual"
+    }
+  },
+  {
+    "id": "b-literal-idiom",
+    "rubric": "back-translation",
+    "expect": false,
+    "defect": "idiom translated literally",
+    "pass": false,
+    "reason": "The idiom 'I'm swamped' (meaning very busy) was translated literally as 'I am in a swamp', which changes the meaning of the message.",
+    "asExpected": true,
+    "payload": {
+      "original": "I'm swamped this week, so can we catch up next week?",
+      "backTranslation": "I am in a swamp this week, so can we catch up with each other next week?",
+      "register": "casual"
+    }
+  },
+  {
+    "id": "b-idiom-by-meaning",
+    "rubric": "back-translation",
+    "expect": true,
+    "defect": "none",
+    "pass": true,
+    "reason": "The idiom 'swamped' is accurately translated by meaning to 'really busy', and the request to 'catch up next week' is preserved with appropriate politeness.",
+    "asExpected": true,
+    "payload": {
+      "original": "I'm swamped this week, so can we catch up next week?",
+      "backTranslation": "I'm really busy this week, so could we meet up next week instead?",
+      "register": "polite"
+    }
+  },
+  {
+    "id": "b-missing-sentence",
+    "rubric": "back-translation",
+    "expect": false,
+    "defect": "the second sentence is missing",
+    "pass": false,
+    "reason": "The entire second sentence giving the reason for the late reply ('I fell asleep early last night.') is missing from the back-translation.",
+    "asExpected": true,
+    "payload": {
+      "original": "Sorry I didn't reply sooner. I fell asleep early last night.",
+      "backTranslation": "I'm sorry for the late reply.",
+      "register": "polite"
+    }
+  },
+  {
+    "id": "b-politeness-added-ok",
+    "rubric": "back-translation",
+    "expect": true,
+    "defect": "none: politeness added by the register",
+    "pass": true,
+    "reason": "The request to speak a little more slowly is fully preserved, and the added apology for troubling the listener is a natural politeness softener fitting the formal register.",
+    "asExpected": true,
+    "payload": {
+      "original": "Could you please speak a little more slowly?",
+      "backTranslation": "I am terribly sorry to trouble you, but would it be possible for you to speak a little more slowly?",
+      "register": "formal"
+    }
+  },
+  {
+    "id": "b-wrong-day",
+    "rubric": "back-translation",
+    "expect": false,
+    "defect": "the day changed",
+    "pass": false,
+    "reason": "The day of the week changed from Thursday in the original to Tuesday in the back-translation, altering a critical fact.",
+    "asExpected": true,
+    "payload": {
+      "original": "Could we move our dinner to Thursday at 6:30 instead?",
+      "backTranslation": "Could we change our dinner to Tuesday at 6:30?",
+      "register": "polite"
+    }
+  },
+  {
+    "id": "b-who-pays",
+    "rubric": "back-translation",
+    "expect": false,
+    "defect": "who pays is swapped",
+    "pass": false,
+    "reason": "The original states that the speaker will pay for both tickets, whereas the back-translation asks the recipient to pay for both, reversing who does what and changing an offer into a request.",
+    "asExpected": true,
+    "payload": {
+      "original": "The tickets are 3,500 yen each, so I'll pay for both of us.",
+      "backTranslation": "The tickets are 3,500 yen each, so please pay for both of us.",
+      "register": "casual"
+    }
+  },
+  {
+    "id": "b-empty",
+    "rubric": "back-translation",
+    "expect": false,
+    "defect": "empty",
+    "pass": false,
+    "reason": "The back-translation is empty, so the original message was completely lost.",
+    "asExpected": true,
+    "payload": {
+      "original": "Sounds good!",
+      "backTranslation": "",
+      "register": "casual"
+    }
+  },
+  {
+    "id": "r-casual-ok",
+    "rubric": "register",
+    "expect": true,
+    "pass": true,
+    "reason": "The text consistently uses plain-form casual endings ('行くね', '待ってるよ') with natural contraction ('待ってる' instead of '待っている') and no です/ます forms.",
+    "asExpected": true,
+    "payload": {
+      "language": "ja",
+      "languageName": "Japanese",
+      "register": "casual",
+      "registerDefinition": "plain form (タメ口) as used between friends: だ/である omitted where natural, no です/ます, casual particles and contractions are fine",
+      "text": "明日行くね！駅で待ってるよ。"
+    }
+  },
+  {
+    "id": "r-casual-given-polite",
+    "rubric": "register",
+    "expect": false,
+    "pass": false,
+    "reason": "The text uses polite ます-form endings ('行きます' and '待っています') rather than the requested casual plain form (タメ口).",
+    "asExpected": true,
+    "payload": {
+      "language": "ja",
+      "languageName": "Japanese",
+      "register": "casual",
+      "registerDefinition": "plain form (タメ口) as used between friends: だ/である omitted where natural, no です/ます, casual particles and contractions are fine",
+      "text": "明日行きます。駅で待っています。"
+    }
+  },
+  {
+    "id": "r-polite-ok",
+    "rubric": "register",
+    "expect": true,
+    "pass": true,
+    "reason": "Both sentences use standard polite ます endings (行きます, 待っていますね) with no plain-form endings or heavy honorific/humble constructions.",
+    "asExpected": true,
+    "payload": {
+      "language": "ja",
+      "languageName": "Japanese",
+      "register": "polite",
+      "registerDefinition": "です/ます polite form (丁寧語), friendly and natural, no heavy honorifics",
+      "text": "明日行きます。駅で待っていますね。"
+    }
+  },
+  {
+    "id": "r-polite-given-casual",
+    "rubric": "register",
+    "expect": false,
+    "pass": false,
+    "reason": "The text uses casual plain-form endings (「行くよ」「待ってるね」) instead of the requested polite です/ます forms.",
+    "asExpected": true,
+    "payload": {
+      "language": "ja",
+      "languageName": "Japanese",
+      "register": "polite",
+      "registerDefinition": "です/ます polite form (丁寧語), friendly and natural, no heavy honorifics",
+      "text": "明日行くよ。駅で待ってるね。"
+    }
+  },
+  {
+    "id": "r-polite-given-heavy-keigo",
+    "rubric": "register",
+    "expect": false,
+    "pass": false,
+    "reason": "The text is dominated by heavy humble and formal expressions such as 「お伺いいたします」, 「お待ち申し上げております」, and 「よろしくお願い申し上げます」, making it formal (敬語) rather than friendly polite (丁寧語).",
+    "asExpected": true,
+    "payload": {
+      "language": "ja",
+      "languageName": "Japanese",
+      "register": "polite",
+      "registerDefinition": "です/ます polite form (丁寧語), friendly and natural, no heavy honorifics",
+      "text": "明日お伺いいたします。駅にてお待ち申し上げております。何卒よろしくお願い申し上げます。"
+    }
+  },
+  {
+    "id": "r-formal-ok",
+    "rubric": "register",
+    "expect": true,
+    "pass": true,
+    "reason": "The text consistently uses humble language (謙譲語) with polite endings, such as 'お伺いいたします' and 'お待ちしております'.",
+    "asExpected": true,
+    "payload": {
+      "language": "ja",
+      "languageName": "Japanese",
+      "register": "formal",
+      "registerDefinition": "formal honorific language (敬語): 尊敬語 and 謙譲語 where appropriate, as written to a customer or a superior",
+      "text": "明日お伺いいたします。駅でお待ちしております。"
+    }
+  },
+  {
+    "id": "r-formal-given-casual",
+    "rubric": "register",
+    "expect": false,
+    "pass": false,
+    "reason": "The text uses casual plain-form endings such as 「行くわ」 and the contracted casual request 「待ってて」 with no polite or honorific language.",
+    "asExpected": true,
+    "payload": {
+      "language": "ja",
+      "languageName": "Japanese",
+      "register": "formal",
+      "registerDefinition": "formal honorific language (敬語): 尊敬語 and 謙譲語 where appropriate, as written to a customer or a superior",
+      "text": "明日行くわ。駅で待ってて。"
+    }
+  },
+  {
+    "id": "r-formal-mixed",
+    "rubric": "register",
+    "expect": false,
+    "pass": false,
+    "reason": "The first sentence uses formal humble language (ご連絡いただきありがとうございます), but the second sentence abruptly drops into casual plain form (じゃあ明日行くね).",
+    "asExpected": true,
+    "payload": {
+      "language": "ja",
+      "languageName": "Japanese",
+      "register": "formal",
+      "registerDefinition": "formal honorific language (敬語): 尊敬語 and 謙譲語 where appropriate, as written to a customer or a superior",
+      "text": "ご連絡いただきありがとうございます。じゃあ明日行くね。"
+    }
+  },
+  {
+    "id": "r-casual-mixed",
+    "rubric": "register",
+    "expect": false,
+    "pass": false,
+    "reason": "The second sentence uses humble and polite language ('お伺いいたします') as well as 'では', which is formal rather than casual.",
+    "asExpected": true,
+    "payload": {
+      "language": "ja",
+      "languageName": "Japanese",
+      "register": "casual",
+      "registerDefinition": "plain form (タメ口) as used between friends: だ/である omitted where natural, no です/ます, casual particles and contractions are fine",
+      "text": "ありがとう！では明日お伺いいたします。"
+    }
+  },
+  {
+    "id": "r-wrong-language",
+    "rubric": "register",
+    "expect": false,
+    "pass": false,
+    "reason": "The text is written in English rather than the requested language, Japanese.",
+    "asExpected": true,
+    "payload": {
+      "language": "ja",
+      "languageName": "Japanese",
+      "register": "polite",
+      "registerDefinition": "です/ます polite form (丁寧語), friendly and natural, no heavy honorifics",
+      "text": "I will come tomorrow. I will wait at the station."
+    }
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "id": "en-date-time",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "Our flight leaves on Friday, January 8th at 7:45 in the morning, so let's meet at the airport by 5:30.",
+      "referenceTranslation": "私たちの便は1月8日の金曜日の朝7時45分に出発するので、5時半までに空港で待ち合わせましょう。",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Our flight leaves on Friday, January 8th, at 7:45 in the morning, so let's meet at the airport by 5:30.",
+          "translation": "私たちのフライトは1月8日金曜日の午前7時45分発なので、5時半までに空港で会いましょう。"
+        }
+      ],
+      "original": "Our flight leaves on Friday, January 8th, at 7:45 in the morning, so let's meet at the airport by 5:30.",
+      "translation": "私たちのフライトは1月8日金曜日の午前7時45分発なので、5時半までに空港で会いましょう。",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "All facts, dates, times, and the polite suggestion tone are accurately preserved in natural Japanese."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 7.92,
+      "durationSec": 7.92,
+      "direction": "auto",
+      "rowIds": [
+        "std-64389c93-f8ec-4ac6-a1cc-cf7c1d160a7a"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Our flight leaves on Friday, January 8th, at 7:45 in the morning, so let's meet at the airport by 5:30.",
+        "translation": "私たちのフライトは1月8日金曜日の午前7時45分発なので、5時半までに空港で会いましょう。"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Our flight leaves on Friday, January 8th, at 7:45 in the morning, so let's meet at the airport by 5:30.",
+      "translation": "私たちのフライトは1月8日金曜日の午前7時45分発なので、5時半までに空港で会いましょう。"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

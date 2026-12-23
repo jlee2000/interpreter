@@ -1,0 +1,194 @@
+{
+  "id": "light-09-parcel-neighbour",
+  "file": "tests/fixtures/screens/light-09-parcel-neighbour.png",
+  "theme": "light",
+  "features": [
+    "emoji",
+    "layout-anchor-top",
+    "layout-no-avatars",
+    "layout-scheme-violet",
+    "layout-timestamps-beside",
+    "multiline",
+    "numbers",
+    "polite",
+    "time"
+  ],
+  "output": {
+    "gist": "A neighbour let the reader know they accepted a package for them and will bring it over tomorrow morning. They agreed on dropping it off around 7:30 before the reader leaves at 8.",
+    "messages": [
+      {
+        "speaker": "them",
+        "original": "こんばんは。\n先ほどお荷物をお預かりしました。\n明日の朝お届けしますね。",
+        "english": "Good evening.\nI took in a package for you a little while ago.\nI'll bring it over tomorrow morning."
+      },
+      {
+        "speaker": "me",
+        "original": "わざわざすみません！ありがとうございます🙇",
+        "english": "Sorry for the trouble! Thank you so much🙇"
+      },
+      {
+        "speaker": "them",
+        "original": "いえいえ、お互いさまですから。",
+        "english": "Not at all, we all help each other out."
+      },
+      {
+        "speaker": "me",
+        "original": "明日は8時ごろ家を出るので、それより前でも大丈夫です。",
+        "english": "I'm heading out around 8 tomorrow, so anytime before that works for me."
+      },
+      {
+        "speaker": "them",
+        "original": "わかりました。7時半ごろ伺いますね。",
+        "english": "Got it. I'll drop by around 7:30 then."
+      }
+    ]
+  },
+  "latencyMs": 1,
+  "checks": {
+    "countOk": true,
+    "expectedCount": 5,
+    "returnedCount": 5,
+    "missing": [],
+    "extra": [],
+    "sideErrors": [],
+    "aggregateAccuracy": 1,
+    "exactOk": true
+  },
+  "messages": [
+    {
+      "index": 1,
+      "expected": {
+        "side": "them",
+        "text": "こんばんは。\n先ほどお荷物をお預かりしました。\n明日の朝お届けしますね。",
+        "referenceEnglish": "Good evening.\nI took in a package for you a little while ago.\nI'll bring it over tomorrow morning."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "こんばんは。\n先ほどお荷物をお預かりしました。\n明日の朝お届けしますね。",
+        "english": "Good evening.\nI took in a package for you a little while ago.\nI'll bring it over tomorrow morning."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "こんばんは。\n先ほどお荷物をお預かりしました。\n明日の朝お届けしますね。",
+          "reference": "Good evening.\nI took in a package for you a little while ago.\nI'll bring it over tomorrow morning.",
+          "candidate": "Good evening.\nI took in a package for you a little while ago.\nI'll bring it over tomorrow morning."
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves all facts and the polite tone of the source text, matching the reference translation."
+      }
+    },
+    {
+      "index": 2,
+      "expected": {
+        "side": "me",
+        "text": "わざわざすみません！ありがとうございます🙇",
+        "referenceEnglish": "Sorry for the trouble! Thank you so much 🙇"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "わざわざすみません！ありがとうございます🙇",
+        "english": "Sorry for the trouble! Thank you so much🙇"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "わざわざすみません！ありがとうございます🙇",
+          "reference": "Sorry for the trouble! Thank you so much 🙇",
+          "candidate": "Sorry for the trouble! Thank you so much🙇"
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves the meaning, polite apologetic/grateful tone, and emoji of the Japanese source, matching the reference almost verbatim."
+      }
+    },
+    {
+      "index": 3,
+      "expected": {
+        "side": "them",
+        "text": "いえいえ、お互いさまですから。",
+        "referenceEnglish": "Not at all, we're all in this together."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "いえいえ、お互いさまですから。",
+        "english": "Not at all, we all help each other out."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "いえいえ、お互いさまですから。",
+          "reference": "Not at all, we're all in this together.",
+          "candidate": "Not at all, we all help each other out."
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the polite refusal and the reciprocal sentiment of 'お互いさまですから' in natural English."
+      }
+    },
+    {
+      "index": 4,
+      "expected": {
+        "side": "me",
+        "text": "明日は8時ごろ家を出るので、それより前でも大丈夫です。",
+        "referenceEnglish": "I'm leaving home around 8 tomorrow, so any time before then is fine."
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "明日は8時ごろ家を出るので、それより前でも大丈夫です。",
+        "english": "I'm heading out around 8 tomorrow, so anytime before that works for me."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "明日は8時ごろ家を出るので、それより前でも大丈夫です。",
+          "reference": "I'm leaving home around 8 tomorrow, so any time before then is fine.",
+          "candidate": "I'm heading out around 8 tomorrow, so anytime before that works for me."
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys all facts (leaving home around 8 tomorrow, any time before that is fine) and maintains the polite, natural tone of the source."
+      }
+    },
+    {
+      "index": 5,
+      "expected": {
+        "side": "them",
+        "text": "わかりました。7時半ごろ伺いますね。",
+        "referenceEnglish": "Understood. I'll come by around 7:30."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "わかりました。7時半ごろ伺いますね。",
+        "english": "Got it. I'll drop by around 7:30 then."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "わかりました。7時半ごろ伺いますね。",
+          "reference": "Understood. I'll come by around 7:30.",
+          "candidate": "Got it. I'll drop by around 7:30 then."
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves the acknowledgment, the action of visiting, and the approximate time of 7:30."
+      }
+    }
+  ]
+}

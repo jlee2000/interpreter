@@ -1,0 +1,66 @@
+{
+  "id": "ja-polite",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "恐れ入りますが、こちらの用紙にお名前とご連絡先をご記入いただけますでしょうか。",
+      "referenceTranslation": "I'm sorry to trouble you, but could you please write your name and contact details on this form?",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "恐れ入りますが、こちらの用紙にお名前とご連絡先をご記入いただけますでしょうか？",
+          "translation": "I'm sorry to trouble you, but could you please fill in your name and contact information on this form?"
+        }
+      ],
+      "original": "恐れ入りますが、こちらの用紙にお名前とご連絡先をご記入いただけますでしょうか？",
+      "translation": "I'm sorry to trouble you, but could you please fill in your name and contact information on this form?",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately preserves all facts, the request structure, and the polite tone of the Japanese source, using natural English phrasing."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 7.3,
+      "durationSec": 7.3,
+      "direction": "auto",
+      "rowIds": [
+        "std-42d0205d-ad65-433a-98d2-a787f0560332"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "恐れ入りますが、こちらの用紙にお名前とご連絡先をご記入いただけますでしょうか？",
+        "translation": "I'm sorry to trouble you, but could you please fill in your name and contact information on this form?"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "恐れ入りますが、こちらの用紙にお名前とご連絡先をご記入いただけますでしょうか？",
+      "translation": "I'm sorry to trouble you, but could you please fill in your name and contact information on this form?"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

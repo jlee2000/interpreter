@@ -1,0 +1,109 @@
+
+ RUN  v5.1.2 <project>
+
+ ✓ tests/unit/live/session.test.ts > Live session > connects to the documented URL and sends the setup message first 2ms
+ ✓ tests/unit/live/session.test.ts > Live session > is ready only after setupComplete, and only then sends frames 1ms
+ ✓ tests/unit/live/session.test.ts > Live session > decodes string, ArrayBuffer and Blob messages, in arrival order 0ms
+ ✓ tests/unit/live/session.test.ts > Live session > turns inline audio into samples and reports goAway 1ms
+ ✓ tests/unit/live/session.test.ts > Live session > reports a close before setup, and a requested close 0ms
+ ✓ tests/unit/live/session.test.ts > Live session > kill() drops the socket abruptly: terminate when available, otherwise a local 1006 0ms
+ ✓ tests/unit/live/session.test.ts > Live session > never lets the key reach an event, a trace or an error 0ms
+ ✓ tests/at6/gate.test.ts > half-duplex gate > has a default tail of about half a second 1ms
+ ✓ tests/at6/gate.test.ts > half-duplex gate > is open when nothing has played 0ms
+ ✓ tests/at6/gate.test.ts > half-duplex gate > blocks during playback, through the tail, and opens after it 1ms
+ ✓ tests/at6/gate.test.ts > half-duplex gate > uses the default tail when none is given 0ms
+ ✓ tests/at6/gate.test.ts > half-duplex gate > stays blocked while any of several overlapping sources plays, and starts the tail after the last 0ms
+ ✓ tests/at6/gate.test.ts > half-duplex gate > restarts cleanly when a sound starts again during the tail 0ms
+ ✓ tests/at6/gate.test.ts > half-duplex gate > ignores a stop for a source that was not playing, and repeated starts 0ms
+ ✓ tests/at6/gate.test.ts > half-duplex gate > reset clears every source and the tail at once 0ms
+ ✓ tests/at6/gate.test.ts > half-duplex gate > opens at once with a zero tail 1ms
+ ✓ tests/at6/gate.test.ts > half-duplex gate > accepts injected timers 0ms
+ ✓ tests/at6/gate.test.ts > half-duplex gate > stops notifying a listener that unsubscribed 0ms
+ ✓ tests/unit/live/protocol.test.ts > Live protocol > builds the documented endpoint with the key only in the key parameter 1ms
+ ✓ tests/unit/live/protocol.test.ts > Live protocol > builds the setup message exactly as in the notes (translationConfig inside generationConfig) 0ms
+ ✓ tests/unit/live/protocol.test.ts > Live protocol > puts an optional system instruction directly under setup 0ms
+ ✓ tests/unit/live/protocol.test.ts > Live protocol > sends 16 kHz PCM16 frames as realtimeInput audio 0ms
+ ✓ tests/unit/live/protocol.test.ts > Live protocol > parses each kind of server message and skips deltas without text 0ms
+ ✓ tests/unit/live/protocol.test.ts > Live protocol > reads protobuf durations 0ms
+ ✓ tests/unit/live/protocol.test.ts > Live protocol > scrubs the key in plain and URL-encoded form and any key parameter 0ms
+ ✓ tests/unit/live/protocol.test.ts > Live protocol > classifies close codes 1ms
+ ✓ tests/unit/live/protocol.test.ts > PCM helpers > round-trips base64, drops an odd trailing byte, and measures levels 3ms
+ ✓ tests/unit/live/protocol.test.ts > transcript text > removes the spaces the Live API puts between words of scripts that use none 1ms
+ ✓ tests/unit/live/protocol.test.ts > transcript text > keeps spaces in scripts that use them 0ms
+ ✓ tests/unit/live/protocol.test.ts > transcript text > joins deltas and tells words from punctuation 1ms
+ ✓ tests/unit/live/protocol.test.ts > silent-audio filtering > drops silent parts and leading and trailing silence 1ms
+ ✓ tests/unit/live/protocol.test.ts > silent-audio filtering > keeps short pauses inside a phrase 1ms
+ ✓ tests/unit/live/protocol.test.ts > speech-activity meter > learns a steady noise floor and still hears speech over it 1ms
+ ✓ tests/unit/live/protocol.test.ts > speech-activity meter > calls digital silence quiet 0ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: lifecycle > runs two sessions in two-way mode and is listening only when both have completed setup 2ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: lifecycle > runs one session targeting the home language in Listen mode 1ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: lifecycle > stop closes every session with 1000 and finalizes open rows 2ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: routing > auto: both sessions get the same real frames 1ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: routing > to-partner: only the partner-target session gets real frames; the other gets zeros and stays open 1ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: routing > to-home: only the home-target session gets real frames; switching back is instant 2ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: routing > forwards only translated audio with speech in it, tagged with its row and target 2ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: reconnection > reconnects a dropped session at once, without queueing its audio 1ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: reconnection > reconnects after 1011 and after a 1008 inactivity close 1ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: reconnection > gives up with live-unavailable after three failed attempts in a row, with short backoff 1ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: reconnection > a bad key (1007) is fatal at once: gemini bad-key, no retry 0ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: reconnection > other 1007 and an unknown model are fatal live-unavailable without retry 0ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: reconnection > races a second connection when the first is slow, keeps the winner and closes the loser 0ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: reconnection > on goAway opens the replacement before the old session ends, then retires the old one 1ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: reconnection > replaces a session that stalls without closing (no transcripts or bookkeeping for 30 s) 13ms
+ ✓ tests/unit/live/coordinator.test.ts > coordinator: reconnection > a session that keeps dying right after setup ends the run 0ms
+ ✓ tests/unit/live/rows.test.ts > rows from recorded Live sessions > E3: two sessions on one dialogue give one row per utterance, in order and direction 37ms
+ ✓ tests/unit/live/rows.test.ts > rows from recorded Live sessions > E2: two sessions translating at once, interleaved, keep their rows apart 13ms
+ ✓ tests/unit/live/rows.test.ts > rows from recorded Live sessions > E1: speech already in the target language gives no rows 12ms
+ ✓ tests/unit/live/rows.test.ts > rows from recorded Live sessions > E4: silence gives no rows and no audio 1ms
+ ✓ tests/unit/live/rows.test.ts > rows from recorded Live sessions > keeps only translated audio with speech in it, tagged with its row 29ms
+ ✓ tests/unit/live/rows.test.ts > row rules > opens a row at the first text, stops taking speech after the quiet period, and is final after the tail window 1ms
+ ✓ tests/unit/live/rows.test.ts > row rules > new speech after the quiet period starts a new row and finalizes the old one 0ms
+ ✓ tests/unit/live/rows.test.ts > row rules > waits longer while the translation is behind its source 0ms
+ ✓ tests/unit/live/rows.test.ts > row rules > gives translated audio with no open row to the last row, even many seconds later 0ms
+ ✓ tests/unit/live/rows.test.ts > row rules > ignores own-language transcripts and text without words, and never emits rows for silence 0ms
+ ✓ tests/unit/live/rows.test.ts > row rules > accepts a translation that arrives without any source transcript 0ms
+ ✓ tests/unit/live/rows.test.ts > row rules > starts a new row when the other person spoke in between (own-language transcript), and seals across sessions 0ms
+ ✓ tests/unit/live/rows.test.ts > row rules > never dates a row by a stale transcript that the other session sent after this one 0ms
+ ✓ tests/unit/live/rows.test.ts > row rules > dates a row by the other session's earlier transcript of the same words 0ms
+ ✓ tests/unit/live/rows.test.ts > row rules > keeps a stalled row open while its speaker is still talking 0ms
+ ✓ tests/unit/live/rows.test.ts > row rules > ends any row at the upper bound 0ms
+ ✓ tests/unit/live/rows.test.ts > row rules > drops a third language in the partner-target session, so only one session answers 0ms
+ ✓ tests/unit/live/rows.test.ts > translation tails, from a real run > a late tail joins its unfinished row instead of becoming a stray row 0ms
+ ✓ tests/unit/live/rows.test.ts > translation tails, from a real run > when the model drops a tail, the next utterance keeps its first sentence 0ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: start > unlocks the player and speech and starts the microphone before its first await 2ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: start > reaches listening once both sessions have completed setup 1ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: start > turns a microphone error into a mic error event, tears down and resolves 1ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: start > a bad key ends the run with gemini bad-key, tears everything down, and says nothing after 1ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: start > a microphone that dies silently ends the run with a mic error 12ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: start > a microphone error while running ends the run with a mic error 1ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: start > a microphone that never starts does not leave the engine waiting for ever 46ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: start > is live-unavailable when the device is offline 0ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: stop > releases the microphone and the player before stop() returns its promise 1ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: stop > is idempotent and silent afterwards; open rows are final 2ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: stop > stop during start ends quietly 0ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: speech output > two-way: holds translated audio while someone talks and plays it once they pause 8ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: speech output > two-way: plays held audio anyway after the bound when the talk never pauses 23ms
+ ✓ tests/at6/standard.test.ts > AT-6 Standard engine: no microphone audio during playback or its tail > drops every frame delivered while the app speaks and during the tail; none reaches the VAD or the model 54ms
+ ✓ tests/at6/standard.test.ts > AT-6 Standard engine: no microphone audio during playback or its tail > the window covers the whole tail: the gate opens only after the tail has passed 24ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: speech output > two-way: rows play in the order they began, and chunks for the playing row are appended 8ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: speech output > listen mode: plays at once and never closes the gate 1ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: speech output > with speech output off, audio is dropped and the gate never closes; turning it off flushes 3ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: frames > replaces frames with zeros while the gate is closed and keeps the cadence when the microphone stalls 6ms
+ ✓ tests/unit/live/engine.test.ts > Live engine: frames > endTurn is a no-op and setDirection routes frames 0ms
+ ✓ tests/at6/live.test.ts > AT-6 half-duplex, Live engine > (1) sends only zero-filled frames to every session while the player plays and during the tail, and real frames afterwards 172ms
+ ✓ tests/at6/standard.test.ts > AT-6 Standard engine: no microphone audio during playback or its tail > control: with a gate that never blocks, the same room does leak the app’s own voice to the model 29ms
+ ✓ tests/at6/standard.test.ts > AT-6 Standard engine: hearing its own output does not start a loop > one utterance gives exactly one translation call and one row, however long the room keeps going 44ms
+ ✓ tests/at6/standard.test.ts > AT-6 Standard engine: hearing its own output does not start a loop > several turns give exactly one call and one row each, each from its own speaker only 68ms
+ ✓ tests/at6/standard.test.ts > AT-6 Standard engine: hearing its own output does not start a loop > control: with a gate that never blocks, the app translates itself again and again 42ms
+ ✓ tests/at6/standard.test.ts > AT-6 Standard engine: after the tail, new speech is translated normally > speech that starts after the tail is sent whole, with nothing of the app’s voice in it 31ms
+ ✓ tests/at6/standard.test.ts > AT-6 Standard engine with the real speech output (A-03) > a speech engine whose speaking flag lies cannot let the app’s voice through: the guard cancels the sound 26ms
+ ✓ tests/at6/live.test.ts > AT-6 half-duplex, Live engine > (2) feeding the app its own output does not start a loop: one row per real utterance 157ms
+ ✓ tests/at6/live.test.ts > AT-6 half-duplex, Live engine > control: with a gate that never closes, the same setup does loop 98ms
+ ✓ tests/at6/live.test.ts > AT-6 half-duplex, Live engine > (3) never stops sending frames while running, including during playback and a microphone stall 142ms
+
+ Test Files  8 passed (8)
+      Tests  99 passed (99)
+   Start at  00:09:48
+   Duration  649ms (tests 87%, import 6%, transform 5%, worker 1%)
+
+exit 0

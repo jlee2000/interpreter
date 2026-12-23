@@ -1,0 +1,233 @@
+{
+  "id": "dark-06-trip-plan-long",
+  "file": "tests/fixtures/screens/dark-06-trip-plan-long.png",
+  "theme": "dark",
+  "features": [
+    "casual",
+    "consecutive-same-side",
+    "emoji",
+    "layout-anchor-top",
+    "layout-no-avatars",
+    "layout-scheme-violet",
+    "layout-timestamps-separators",
+    "long",
+    "multiline",
+    "numbers",
+    "particles",
+    "place-name",
+    "price",
+    "time"
+  ],
+  "output": {
+    "gist": "One group member shares the Day 1 itinerary and hotel details for next month's trip to Nagoya, and asks everyone to let them know by Friday if there is anywhere they want to visit during Day 2's free morning so they can book tickets together.",
+    "messages": [
+      {
+        "speaker": "them",
+        "original": "来月の旅行の件、まとめておいたよ！",
+        "english": "I've put together the details for next month's trip!"
+      },
+      {
+        "speaker": "them",
+        "original": "1日目\n・10:00 東京駅集合\n・新幹線で名古屋へ\n・夜はひつまぶし",
+        "english": "Day 1\n• Meet at Tokyo Station at 10:00\n• Shinkansen to Nagoya\n• Hitsumabushi for dinner",
+        "note": "Hitsumabushi is a Nagoya specialty of grilled eel over rice."
+      },
+      {
+        "speaker": "me",
+        "original": "完璧！ありがとう",
+        "english": "Perfect! Thanks"
+      },
+      {
+        "speaker": "me",
+        "original": "ホテル代っていくらだっけ？",
+        "english": "How much was the hotel again?"
+      },
+      {
+        "speaker": "them",
+        "original": "1泊1人8,500円だよ。チェックインは15時からで、朝ごはん付き🍳",
+        "english": "It's 8,500 yen per person per night. Check-in starts at 3:00 PM, and breakfast is included 🍳"
+      },
+      {
+        "speaker": "them",
+        "original": "あと、2日目の午前中は自由行動にしようと思ってるんだけど、行きたいところがあったら金曜までに教えてくれる？美術館とか水族館とか、まとめて予約しちゃいたいから、よろしくね！",
+        "english": "Also, I'm thinking of making the morning of Day 2 free time, so if there's anywhere you want to go, could you let me know by Friday? I want to book things like art museums or aquariums all together, so let me know!"
+      }
+    ]
+  },
+  "latencyMs": 1,
+  "checks": {
+    "countOk": true,
+    "expectedCount": 6,
+    "returnedCount": 6,
+    "missing": [],
+    "extra": [],
+    "sideErrors": [],
+    "aggregateAccuracy": 1,
+    "exactOk": true
+  },
+  "messages": [
+    {
+      "index": 1,
+      "expected": {
+        "side": "them",
+        "text": "来月の旅行の件、まとめておいたよ！",
+        "referenceEnglish": "I put together the plan for next month's trip!"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "来月の旅行の件、まとめておいたよ！",
+        "english": "I've put together the details for next month's trip!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "来月の旅行の件、まとめておいたよ！",
+          "reference": "I put together the plan for next month's trip!",
+          "candidate": "I've put together the details for next month's trip!"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the meaning of the source, with 'details' being a natural rendering of 件, and preserves the casual, enthusiastic tone."
+      }
+    },
+    {
+      "index": 2,
+      "expected": {
+        "side": "them",
+        "text": "1日目\n・10:00 東京駅集合\n・新幹線で名古屋へ\n・夜はひつまぶし",
+        "referenceEnglish": "Day 1\n- Meet at Tokyo Station at 10:00\n- Take the shinkansen to Nagoya\n- Hitsumabushi (grilled eel over rice) for dinner"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "1日目\n・10:00 東京駅集合\n・新幹線で名古屋へ\n・夜はひつまぶし",
+        "english": "Day 1\n• Meet at Tokyo Station at 10:00\n• Shinkansen to Nagoya\n• Hitsumabushi for dinner",
+        "note": "Hitsumabushi is a Nagoya specialty of grilled eel over rice."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "1日目\n・10:00 東京駅集合\n・新幹線で名古屋へ\n・夜はひつまぶし",
+          "reference": "Day 1\n- Meet at Tokyo Station at 10:00\n- Take the shinkansen to Nagoya\n- Hitsumabushi (grilled eel over rice) for dinner",
+          "candidate": "Day 1\n• Meet at Tokyo Station at 10:00\n• Shinkansen to Nagoya\n• Hitsumabushi for dinner"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys all facts, times, places, and the concise itinerary tone of the source."
+      }
+    },
+    {
+      "index": 3,
+      "expected": {
+        "side": "me",
+        "text": "完璧！ありがとう",
+        "referenceEnglish": "Perfect! Thank you."
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "完璧！ありがとう",
+        "english": "Perfect! Thanks"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "完璧！ありがとう",
+          "reference": "Perfect! Thank you.",
+          "candidate": "Perfect! Thanks"
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves both the meaning and the casual tone of the source."
+      }
+    },
+    {
+      "index": 4,
+      "expected": {
+        "side": "me",
+        "text": "ホテル代っていくらだっけ？",
+        "referenceEnglish": "How much was the hotel again?"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "ホテル代っていくらだっけ？",
+        "english": "How much was the hotel again?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "ホテル代っていくらだっけ？",
+          "reference": "How much was the hotel again?",
+          "candidate": "How much was the hotel again?"
+        },
+        "pass": true,
+        "reason": "The candidate matches the reference exactly and accurately conveys the meaning, casual tone, and question form of the source."
+      }
+    },
+    {
+      "index": 5,
+      "expected": {
+        "side": "them",
+        "text": "1泊1人8,500円だよ。チェックインは15時からで、朝ごはん付き🍳",
+        "referenceEnglish": "It's 8,500 yen per person per night. Check-in is from 3 p.m., and breakfast is included 🍳"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "1泊1人8,500円だよ。チェックインは15時からで、朝ごはん付き🍳",
+        "english": "It's 8,500 yen per person per night. Check-in starts at 3:00 PM, and breakfast is included 🍳"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "1泊1人8,500円だよ。チェックインは15時からで、朝ごはん付き🍳",
+          "reference": "It's 8,500 yen per person per night. Check-in is from 3 p.m., and breakfast is included 🍳",
+          "candidate": "It's 8,500 yen per person per night. Check-in starts at 3:00 PM, and breakfast is included 🍳"
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves all facts, including the price (8,500 yen per person per night), check-in time (3:00 PM), included breakfast, and the emoji, in a natural casual tone."
+      }
+    },
+    {
+      "index": 6,
+      "expected": {
+        "side": "them",
+        "text": "あと、2日目の午前中は自由行動にしようと思ってるんだけど、行きたいところがあったら金曜までに教えてくれる？美術館とか水族館とか、まとめて予約しちゃいたいから、よろしくね！",
+        "referenceEnglish": "Also, I'm thinking of making the morning of day 2 free time, so if there's anywhere you want to go, could you tell me by Friday? Like a museum or the aquarium. I want to book everything at once, so thanks!"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "あと、2日目の午前中は自由行動にしようと思ってるんだけど、行きたいところがあったら金曜までに教えてくれる？美術館とか水族館とか、まとめて予約しちゃいたいから、よろしくね！",
+        "english": "Also, I'm thinking of making the morning of Day 2 free time, so if there's anywhere you want to go, could you let me know by Friday? I want to book things like art museums or aquariums all together, so let me know!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "あと、2日目の午前中は自由行動にしようと思ってるんだけど、行きたいところがあったら金曜までに教えてくれる？美術館とか水族館とか、まとめて予約しちゃいたいから、よろしくね！",
+          "reference": "Also, I'm thinking of making the morning of day 2 free time, so if there's anywhere you want to go, could you tell me by Friday? Like a museum or the aquarium. I want to book everything at once, so thanks!",
+          "candidate": "Also, I'm thinking of making the morning of Day 2 free time, so if there's anywhere you want to go, could you let me know by Friday? I want to book things like art museums or aquariums all together, so let me know!"
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves all facts, including Day 2 morning free time, the Friday deadline, art museums and aquariums, and booking together, while maintaining the source's friendly casual tone."
+      }
+    }
+  ]
+}

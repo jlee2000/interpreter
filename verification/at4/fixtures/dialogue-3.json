@@ -1,0 +1,311 @@
+{
+  "id": "dialogue-3",
+  "kind": "dialogue",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "ねえ、週末って何か予定ある？",
+      "referenceTranslation": "Hey, do you have any plans this weekend?",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "ねえ、週末って何カ予定ある？",
+          "translation": "Hey, do you have any plans for the weekend?"
+        }
+      ],
+      "original": "ねえ、週末って何カ予定ある？",
+      "translation": "Hey, do you have any plans for the weekend?",
+      "languageOk": true,
+      "similarity": 0.917,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the casual question about weekend plans, preserving both the meaning and tone of the source."
+      }
+    },
+    {
+      "index": 1,
+      "language": "en",
+      "text": "Not really. I was just going to stay home and clean. Why?",
+      "referenceTranslation": "特にないよ。家で掃除でもしようかと思ってた。なんで？",
+      "calls": [
+        1
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Not really. I was just going to stay home and clean. Why?",
+          "translation": "ううん、そうでもないよ。家で掃除でもしようと思ってたんだ。どうして？"
+        }
+      ],
+      "original": "Not really. I was just going to stay home and clean. Why?",
+      "translation": "ううん、そうでもないよ。家で掃除でもしようと思ってたんだ。どうして？",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys every fact and the casual tone of the source, matching the meaning of the reference naturally."
+      }
+    },
+    {
+      "index": 2,
+      "language": "ja",
+      "text": "友達とバーベキューするんだけど、一緒に来ない？",
+      "referenceTranslation": "I'm having a barbecue with some friends. Do you want to come along?",
+      "calls": [
+        2
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "友達とバーベキューするんだけど一绪に来ない?",
+          "translation": "I'm having a barbecue with some friends, would you like to come?"
+        }
+      ],
+      "original": "友達とバーベキューするんだけど一绪に来ない?",
+      "translation": "I'm having a barbecue with some friends, would you like to come?",
+      "languageOk": true,
+      "similarity": 0.952,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the full meaning and casual, inviting tone of the Japanese source. Minor differences in wording and punctuation are completely acceptable."
+      }
+    },
+    {
+      "index": 3,
+      "language": "en",
+      "text": "That sounds fun! What time should I come, and should I bring anything?",
+      "referenceTranslation": "楽しそう！何時に行けばいい？何か持っていったほうがいい？",
+      "calls": [
+        3
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "That sounds fun. What time should I come, and should I bring anything?",
+          "translation": "楽しそうですね。何時に伺えばいいですか？ また、何か持っていくものはありますか？"
+        }
+      ],
+      "original": "That sounds fun. What time should I come, and should I bring anything?",
+      "translation": "楽しそうですね。何時に伺えばいいですか？ また、何か持っていくものはありますか？",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys all parts of the source—enthusiasm, asking what time to come, and asking whether to bring anything—and polite Japanese is appropriate since the English source does not specify register."
+      }
+    },
+    {
+      "index": 4,
+      "language": "ja",
+      "text": "お昼の12時ごろに来てくれればいいよ。飲み物だけ持ってきて。",
+      "referenceTranslation": "Just come around 12 noon. Only bring something to drink.",
+      "calls": [
+        4
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "お昼の12時頃に来てくれればいいよ。飲み物だけ持ってきて。",
+          "translation": "You can come around 12:00 PM for lunch. Just bring some drinks."
+        }
+      ],
+      "original": "お昼の12時頃に来てくれればいいよ。飲み物だけ持ってきて。",
+      "translation": "You can come around 12:00 PM for lunch. Just bring some drinks.",
+      "languageOk": true,
+      "similarity": 0.929,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the time, the casual tone, and the request to only bring drinks. Adding 'for lunch' is a slight over-interpretation of お昼の12時 (12 noon), though acceptable in context."
+      }
+    },
+    {
+      "index": 5,
+      "language": "en",
+      "text": "Okay, I'll bring some drinks. See you on Saturday!",
+      "referenceTranslation": "わかった、飲み物を持っていくね。じゃあ土曜日に！",
+      "calls": [
+        5
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Okay, I'll bring some drinks. See you on Saturday.",
+          "translation": "わかりました、飲み物を持って行きますね。土曜日に会いましょう。"
+        }
+      ],
+      "original": "Okay, I'll bring some drinks. See you on Saturday.",
+      "translation": "わかりました、飲み物を持って行きますね。土曜日に会いましょう。",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "All facts are accurately preserved. While the reference uses casual Japanese and the candidate uses polite (desu/masu) Japanese, English 'Okay, I'll bring some drinks. See you on Saturday!' is neutral in register and politeness markers that do not alter the meaning are acceptable."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 3.16,
+      "durationSec": 3.16,
+      "direction": "auto",
+      "rowIds": [
+        "std-015bc0d6-411b-4e92-b49d-40a747af8e22"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "ねえ、週末って何カ予定ある？",
+        "translation": "Hey, do you have any plans for the weekend?"
+      }
+    },
+    {
+      "index": 1,
+      "startSec": 3.66,
+      "endSec": 8.18,
+      "durationSec": 4.52,
+      "direction": "auto",
+      "rowIds": [
+        "std-0c1c565b-dbc9-4d2e-9fcb-33329b1039cb"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Not really. I was just going to stay home and clean. Why?",
+        "translation": "ううん、そうでもないよ。家で掃除でもしようと思ってたんだ。どうして？"
+      }
+    },
+    {
+      "index": 2,
+      "startSec": 8.78,
+      "endSec": 12.84,
+      "durationSec": 4.06,
+      "direction": "auto",
+      "rowIds": [
+        "std-742ead06-9b80-44d7-9de9-06ce626d6e00"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "友達とバーベキューするんだけど一绪に来ない?",
+        "translation": "I'm having a barbecue with some friends, would you like to come?"
+      }
+    },
+    {
+      "index": 3,
+      "startSec": 13.36,
+      "endSec": 18.2,
+      "durationSec": 4.84,
+      "direction": "auto",
+      "rowIds": [
+        "std-381610bf-e51a-47f0-a204-ef3b5b4649a4"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "That sounds fun. What time should I come, and should I bring anything?",
+        "translation": "楽しそうですね。何時に伺えばいいですか？ また、何か持っていくものはありますか？"
+      }
+    },
+    {
+      "index": 4,
+      "startSec": 18.72,
+      "endSec": 23.72,
+      "durationSec": 5,
+      "direction": "auto",
+      "rowIds": [
+        "std-62a2298e-ef1f-4d44-b19b-e3d34bf4d078"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "お昼の12時頃に来てくれればいいよ。飲み物だけ持ってきて。",
+        "translation": "You can come around 12:00 PM for lunch. Just bring some drinks."
+      }
+    },
+    {
+      "index": 5,
+      "startSec": 24.24,
+      "endSec": 28.44,
+      "durationSec": 4.2,
+      "direction": "auto",
+      "rowIds": [
+        "std-403ebac7-1af8-4c7d-b25c-9bc94baa1679"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Okay, I'll bring some drinks. See you on Saturday.",
+        "translation": "わかりました、飲み物を持って行きますね。土曜日に会いましょう。"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "ねえ、週末って何カ予定ある？",
+      "translation": "Hey, do you have any plans for the weekend?"
+    },
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Not really. I was just going to stay home and clean. Why?",
+      "translation": "ううん、そうでもないよ。家で掃除でもしようと思ってたんだ。どうして？"
+    },
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "友達とバーベキューするんだけど一绪に来ない?",
+      "translation": "I'm having a barbecue with some friends, would you like to come?"
+    },
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "That sounds fun. What time should I come, and should I bring anything?",
+      "translation": "楽しそうですね。何時に伺えばいいですか？ また、何か持っていくものはありますか？"
+    },
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "お昼の12時頃に来てくれればいいよ。飲み物だけ持ってきて。",
+      "translation": "You can come around 12:00 PM for lunch. Just bring some drinks."
+    },
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Okay, I'll bring some drinks. See you on Saturday.",
+      "translation": "わかりました、飲み物を持って行きますね。土曜日に会いましょう。"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

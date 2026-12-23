@@ -1,0 +1,66 @@
+{
+  "id": "ja-long",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "明日は朝8時ごろにホテルを出て、まず駅の近くのカフェで朝ごはんを食べてから、電車で鎌倉まで行って、大仏とお寺をいくつか見て回って、お昼は海の近くのお店でしらす丼を食べて、夕方6時までには東京に戻ってきたいと思っているんですが、このスケジュールだと少しきついでしょうか。",
+      "referenceTranslation": "Tomorrow I want to leave the hotel around 8 in the morning, have breakfast at a cafe near the station first, then take the train to Kamakura, see the Great Buddha and a few temples, have a whitebait rice bowl for lunch at a place near the sea, and be back in Tokyo by 6 in the evening. Do you think that schedule is a bit too tight?",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "明日は朝8時頃にホテルを出て、まず駅の近くのカフェで朝ごはんを食べてから、電車で鎌倉まで行って、大仏とお寺をいくつか見て回って、お昼は海の近くのお店でしらす丼ぶりを食べて、夕方6時までには東京に戻ってきたいと思っているんですが、このスケジュールだと少しきついでしょうか？",
+          "translation": "Tomorrow, I'm planning to leave the hotel around 8:00 AM, first have breakfast at a café near the station, then take the train to Kamakura, visit a few temples including the Great Buddha, have whitebait rice bowls at a restaurant near the ocean for lunch, and be back in Tokyo by 6:00 PM. Do you think this schedule is a bit too tight?"
+        }
+      ],
+      "original": "明日は朝8時頃にホテルを出て、まず駅の近くのカフェで朝ごはんを食べてから、電車で鎌倉まで行って、大仏とお寺をいくつか見て回って、お昼は海の近くのお店でしらす丼ぶりを食べて、夕方6時までには東京に戻ってきたいと思っているんですが、このスケジュールだと少しきついでしょうか？",
+      "translation": "Tomorrow, I'm planning to leave the hotel around 8:00 AM, first have breakfast at a café near the station, then take the train to Kamakura, visit a few temples including the Great Buddha, have whitebait rice bowls at a restaurant near the ocean for lunch, and be back in Tokyo by 6:00 PM. Do you think this schedule is a bit too tight?",
+      "languageOk": true,
+      "similarity": 0.969,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately preserves all facts, times, locations, itinerary details, and the polite question asking if the schedule is too tight."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 24.16,
+      "durationSec": 24.16,
+      "direction": "auto",
+      "rowIds": [
+        "std-13a076e5-f5b3-4373-b245-b30e66fa28e6"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "明日は朝8時頃にホテルを出て、まず駅の近くのカフェで朝ごはんを食べてから、電車で鎌倉まで行って、大仏とお寺をいくつか見て回って、お昼は海の近くのお店でしらす丼ぶりを食べて、夕方6時までには東京に戻ってきたいと思っているんですが、このスケジュールだと少しきついでしょうか？",
+        "translation": "Tomorrow, I'm planning to leave the hotel around 8:00 AM, first have breakfast at a café near the station, then take the train to Kamakura, visit a few temples including the Great Buddha, have whitebait rice bowls at a restaurant near the ocean for lunch, and be back in Tokyo by 6:00 PM. Do you think this schedule is a bit too tight?"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "明日は朝8時頃にホテルを出て、まず駅の近くのカフェで朝ごはんを食べてから、電車で鎌倉まで行って、大仏とお寺をいくつか見て回って、お昼は海の近くのお店でしらす丼ぶりを食べて、夕方6時までには東京に戻ってきたいと思っているんですが、このスケジュールだと少しきついでしょうか？",
+      "translation": "Tomorrow, I'm planning to leave the hotel around 8:00 AM, first have breakfast at a café near the station, then take the train to Kamakura, visit a few temples including the Great Buddha, have whitebait rice bowls at a restaurant near the ocean for lunch, and be back in Tokyo by 6:00 PM. Do you think this schedule is a bit too tight?"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

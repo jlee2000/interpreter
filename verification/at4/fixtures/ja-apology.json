@@ -1,0 +1,66 @@
+{
+  "id": "ja-apology",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "遅くなってしまって本当にすみません。電車が事故で止まってしまって。",
+      "referenceTranslation": "I'm really sorry I'm late. The train was stopped because of an accident.",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "遅くなってしまって本当にすみません。電車が事故で止まってしまって、",
+          "translation": "I am so sorry I am late. The train was stopped due to an accident,"
+        }
+      ],
+      "original": "遅くなってしまって本当にすみません。電車が事故で止まってしまって、",
+      "translation": "I am so sorry I am late. The train was stopped due to an accident,",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the apology for being late and the reason (the train stopping due to an accident). The polite tone is preserved, and the trailing comma is ignored since speech is true."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 6.1,
+      "durationSec": 6.1,
+      "direction": "auto",
+      "rowIds": [
+        "std-fd5df07f-2880-498d-8e7e-f317ddc214c5"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "遅くなってしまって本当にすみません。電車が事故で止まってしまって、",
+        "translation": "I am so sorry I am late. The train was stopped due to an accident,"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "遅くなってしまって本当にすみません。電車が事故で止まってしまって、",
+      "translation": "I am so sorry I am late. The train was stopped due to an accident,"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

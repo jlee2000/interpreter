@@ -1,0 +1,664 @@
+[
+  {
+    "id": "ho1-01-aane",
+    "features": [
+      "slang",
+      "abbreviation",
+      "casual"
+    ],
+    "input": "あーね",
+    "reference": "Ah, I see.",
+    "mustConvey": "あーね is a clipped あーなるほどね: the sender is casually acknowledging that they understand ('ah, that makes sense'), not asking a question.",
+    "output": {
+      "gist": "The speaker acknowledges understanding of something just said.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "あーね",
+          "english": "Ah, I see.",
+          "note": "A very casual shorthand for 'Ah, sou iu koto ne' (Ah, I see how it is)."
+        }
+      ]
+    },
+    "candidate": "Ah, I see.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate matches the reference exactly and accurately conveys the casual acknowledgment of understanding."
+    },
+    "latencyMs": 1
+  },
+  {
+    "id": "ho1-02-bimyou",
+    "features": [
+      "slang",
+      "casual",
+      "literal-misleading"
+    ],
+    "input": "うーん、微妙",
+    "reference": "Hmm, kind of meh.",
+    "mustConvey": "The sender's reaction is lukewarm and mildly negative ('meh', 'not great', 'iffy'); 微妙 here does not mean subtle or delicate.",
+    "output": {
+      "gist": "The speaker expresses doubt or hesitation about something being discussed.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "うーん、微妙",
+          "english": "Hmm, I'm not really sure about this.",
+          "note": "Bibimyo expresses hesitation or a negative feeling without a direct refusal or criticism."
+        }
+      ]
+    },
+    "candidate": "Hmm, I'm not really sure about this.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate conveys a lukewarm, mildly negative/hesitant reaction ('not really sure about this') and correctly avoids translating 微妙 as 'subtle' or 'delicate', capturing the intended meaning of the source."
+    },
+    "latencyMs": 1
+  },
+  {
+    "id": "ho1-03-sore-kuwashiku",
+    "features": [
+      "casual",
+      "elliptical",
+      "emoji"
+    ],
+    "input": "え、それ詳しく👀",
+    "reference": "Wait, tell me more about that 👀",
+    "mustConvey": "The sender is surprised and eagerly asks the reader for more details about what the reader just mentioned; 👀 signals intrigued curiosity.",
+    "output": {
+      "gist": "The speaker expresses curiosity and asks for details about a topic.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "え、それ詳しく👀",
+          "english": "Oh, tell me more about that 👀"
+        }
+      ]
+    },
+    "candidate": "Oh, tell me more about that 👀",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately conveys the surprise, the eager request for more details, and the intrigued curiosity signaled by the eyes emoji."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-04-oshi-toutoi",
+    "features": [
+      "slang",
+      "internet-slang",
+      "literal-misleading"
+    ],
+    "input": "推しが尊すぎて無理",
+    "reference": "My fave is just too precious, I can't handle it.",
+    "mustConvey": "The sender is gushing over their favorite idol or character (推し): 尊い is fan slang for adorable or precious, not literally sacred, and 無理 means they are overwhelmed with emotion, not that something is impossible or being refused.",
+    "output": {
+      "gist": "The speaker is expressing an overwhelming sense of adoration for their favorite idol or character.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "推しが尊すぎて無理",
+          "english": "My favorite idol is too precious, I can't handle it",
+          "note": "The term 'oshi' refers to a favorite celebrity or character, and 'totosugite muri' expresses being overwhelmed by their greatness or cuteness."
+        }
+      ]
+    },
+    "candidate": "My favorite idol is too precious, I can't handle it",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately conveys the fan slang meanings of 推し (favorite idol), 尊い (precious), and 無理 (I can't handle it), matching the tone and fulfilling the mustConvey requirement."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-05-futsuni",
+    "features": [
+      "slang",
+      "particle",
+      "dropped-subject",
+      "literal-misleading"
+    ],
+    "input": "近所にできたパン屋、普通にうまかったわ",
+    "reference": "That new bakery in the neighborhood was honestly really good.",
+    "mustConvey": "普通に is an intensifier here: the sender tried the newly opened bakery and found it genuinely good, not average or merely okay.",
+    "output": {
+      "gist": "Someone shares that the newly opened bakery in their neighborhood tastes quite good.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "近所にできたパン屋、普通にうまかったわ",
+          "english": "The bakery that opened in the neighborhood was actually pretty good."
+        }
+      ]
+    },
+    "candidate": "The bakery that opened in the neighborhood was actually pretty good.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately translates the casual tone and facts, and conveys 普通に as an intensifier ('actually pretty good') showing the bakery was genuinely good rather than merely average."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-06-owata",
+    "features": [
+      "slang",
+      "internet-slang",
+      "emoji",
+      "dropped-subject",
+      "literal-misleading"
+    ],
+    "input": "レポート明日締め切りなのに、まだ1行も書いてない。オワタ😇",
+    "reference": "My report is due tomorrow and I haven't written a single line yet. I'm doomed 😇",
+    "mustConvey": "The sender's report is due tomorrow and they have written none of it; オワタ is joking despair ('I'm doomed'), not a statement that something is finished, and 😇 adds resigned gallows humor, not innocence or joy.",
+    "output": {
+      "gist": "The writer expresses panic and despair over having to finish a report due tomorrow without having started it yet.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "レポート明日締め切りなのに、まだ1行も書いてない。オワタ😇",
+          "english": "The report is due tomorrow and I haven't even written a single line yet. I'm so done 😇",
+          "note": "The slang term owata means it's all over or I'm finished."
+        }
+      ]
+    },
+    "candidate": "The report is due tomorrow and I haven't even written a single line yet. I'm so done 😇",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately preserves all facts and tone, and correctly renders オワタ😇 as joking despair ('I'm so done 😇') rather than literally claiming the report is finished."
+    },
+    "latencyMs": 1
+  },
+  {
+    "id": "ho1-07-numa",
+    "features": [
+      "slang",
+      "dropped-subject",
+      "numbers",
+      "time",
+      "literal-misleading"
+    ],
+    "input": "このゲーム沼すぎて、気づいたら朝4時だった",
+    "reference": "This game is such a rabbit hole, before I knew it, it was 4 a.m.",
+    "mustConvey": "沼 is slang for something you get hopelessly hooked on, not a swamp: the sender got so absorbed in the game that they lost track of time until 4 in the morning.",
+    "output": {
+      "gist": "The speaker is expressing how deeply absorbed and addicted they became to a game.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "このゲーム沼すぎて、気づいたら朝4時だった",
+          "english": "This game is so addictive that before I knew it, it was 4 AM.",
+          "note": "The word \"numa\" (literally swamp) is used here to describe a total obsession or addiction."
+        }
+      ]
+    },
+    "candidate": "This game is so addictive that before I knew it, it was 4 AM.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately conveys the slang meaning of 沼 as being addictive and preserves all facts and tone, including losing track of time until 4 AM."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-08-shirankedo",
+    "features": [
+      "slang",
+      "dialect",
+      "hedge",
+      "particle",
+      "day-of-week"
+    ],
+    "input": "あの店たぶん水曜休みだよ、知らんけど",
+    "reference": "That shop's probably closed on Wednesdays. Don't quote me on that, though.",
+    "mustConvey": "The sender thinks the shop is probably closed on Wednesdays but is not certain; 知らんけど is a casual Kansai-style hedge ('don't quote me'), not a rude dismissal and not a contradiction of what they just said.",
+    "output": {
+      "gist": "The speaker mentions that a certain restaurant is likely closed on Wednesdays, though they are not entirely sure.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "あの店たぶん水曜休みだよ、知らんけど",
+          "english": "That place is probably closed on Wednesdays, or at least I think so.",
+          "note": "The phrase \"shiran kedo\" at the end is a casual disclaimer used to avoid taking responsibility for the accuracy of a statement."
+        }
+      ]
+    },
+    "candidate": "That place is probably closed on Wednesdays, or at least I think so.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately conveys that the shop is probably closed on Wednesdays and uses 'or at least I think so' as a casual hedge, capturing the uncertainty of '知らんけど' without sounding rude or contradictory."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-09-mon",
+    "features": [
+      "particle",
+      "dropped-subject",
+      "casual"
+    ],
+    "input": "だって眠かったんだもん",
+    "reference": "But I was sleepy!",
+    "mustConvey": "もん turns this into a pouty, self-justifying excuse: the sender is defending something they did or failed to do by saying they were sleepy.",
+    "output": {
+      "gist": "The speaker offers a cute and slightly defensive excuse for doing something, explaining that they were simply sleepy.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "だって眠かったんだもん",
+          "english": "Well, I was sleepy!",
+          "note": "The ending particle 'damon' adds a childish or pouty excuse tone."
+        }
+      ]
+    },
+    "candidate": "Well, I was sleepy!",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately translates the meaning and uses 'Well,' with an exclamation mark to capture the casual, defensive, self-justifying tone of 'だって...んだもん'."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-10-tte-hearsay",
+    "features": [
+      "particle",
+      "hearsay",
+      "casual"
+    ],
+    "input": "店長、来月で辞めるんだって",
+    "reference": "Apparently the manager is quitting next month.",
+    "mustConvey": "って marks hearsay: the sender is passing on news they heard, that the manager (of the shop or workplace) is leaving next month; it is the manager, not the sender, who is quitting.",
+    "output": {
+      "gist": "The speaker shares a rumor that the store manager will leave next month.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "店長、来月で辞めるんだって",
+          "english": "I heard the manager is quitting next month."
+        }
+      ]
+    },
+    "candidate": "I heard the manager is quitting next month.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately conveys the hearsay nuance of って with 'I heard', correctly identifies the manager as the one quitting, and keeps the timeframe of next month."
+    },
+    "latencyMs": 1
+  },
+  {
+    "id": "ho1-11-zo-na",
+    "features": [
+      "particle",
+      "dropped-subject",
+      "numbers",
+      "time",
+      "casual"
+    ],
+    "input": "明日は6時起きだぞ、寝坊すんなよ",
+    "reference": "It's a 6 a.m. wake-up tomorrow, so don't you dare oversleep.",
+    "mustConvey": "The sender firmly reminds the reader that tomorrow means getting up at 6 a.m. and tells them not to oversleep; ぞ adds emphasis and な makes it a prohibition, in a rough but friendly tone.",
+    "output": {
+      "gist": "A reminder to wake up early at 6 tomorrow morning and a warning not to oversleep.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "明日は6時起きだぞ、寝坊すんなよ",
+          "english": "You need to wake up at 6 tomorrow, so don't oversleep!",
+          "note": "The sentence-final particle zo adds a firm, masculine or playfully bossy tone."
+        }
+      ]
+    },
+    "candidate": "You need to wake up at 6 tomorrow, so don't oversleep!",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately conveys the firm reminder to wake up at 6 tomorrow and the prohibition against oversleeping, while keeping the casual, emphatic tone."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-12-birthday-desho",
+    "features": [
+      "emoji",
+      "emoji-as-word",
+      "particle",
+      "dropped-subject",
+      "casual"
+    ],
+    "input": "今日🎂なんでしょ？おめでと〜🎉",
+    "reference": "It's your birthday today, isn't it? Happy birthday! 🎉",
+    "mustConvey": "🎂 stands for 'birthday': the sender believes today is the reader's birthday, checks it with でしょ, and congratulates them.",
+    "output": {
+      "gist": "The sender congratulates the reader on their birthday.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "今日🎂なんでしょ？おめでと〜🎉",
+          "english": "It's your birthday today, right? Happy birthday! 🎉"
+        }
+      ]
+    },
+    "candidate": "It's your birthday today, right? Happy birthday! 🎉",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately interprets the birthday cake emoji as 'birthday', preserves the confirmation-seeking question with 'right?', matches the casual tone, and includes the congratulations and celebration emoji."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-13-naruhaya",
+    "features": [
+      "slang",
+      "abbreviation",
+      "numbers",
+      "date",
+      "time",
+      "dropped-subject",
+      "request"
+    ],
+    "input": "締め切り1/8（金）の17時だから、なるはやで返事ちょうだい！",
+    "reference": "The deadline is 5 p.m. on Friday, January 8, so please get back to me as soon as you can!",
+    "mustConvey": "なるはや means 'as soon as possible': the sender wants a quick reply from the reader because the deadline is 5 p.m. on Friday, January 8 (1/8 is month/day).",
+    "output": {
+      "gist": "The writer informs the reader of an upcoming deadline on January 8th at 5 PM and asks for a prompt reply.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "締め切り1/8（金）の17時だから、なるはやで返事ちょうだい！",
+          "english": "The deadline is Friday, January 8th at 5:00 PM, so please get back to me as soon as you can!",
+          "note": "なるはや is an abbreviation of なるべく早く, meaning as soon as possible."
+        }
+      ]
+    },
+    "candidate": "The deadline is Friday, January 8th at 5:00 PM, so please get back to me as soon as you can!",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately preserves all facts, including the date (January 8th, Friday) and time (5:00 PM), and correctly conveys the meaning of 'なるはや' as 'as soon as you can' with the appropriate casual tone."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-14-lunch-price",
+    "features": [
+      "slang",
+      "abbreviation",
+      "numbers",
+      "price",
+      "dropped-subject",
+      "casual"
+    ],
+    "input": "ランチ代、1人1,650円ね。あとで送金よろ〜",
+    "reference": "Lunch was 1,650 yen per person. Send me the money later, thanks~",
+    "mustConvey": "Lunch cost 1,650 yen per person and the sender is asking the reader to transfer their share to them later; よろ is a clipped よろしく ('thanks / please').",
+    "output": {
+      "gist": "The speaker informs the reader that the lunch costs 1,650 yen per person and asks for payment later.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "ランチ代、1人1,650円ね。あとで送金よろ〜",
+          "english": "Lunch is 1,650 yen per person. Send it over later, thanks~"
+        }
+      ]
+    },
+    "candidate": "Lunch is 1,650 yen per person. Send it over later, thanks~",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately conveys the cost of 1,650 yen per person, the request to send the money later, and the casual tone of 'よろ〜' as 'thanks~'."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-15-dotakyan",
+    "features": [
+      "slang",
+      "abbreviation",
+      "emoji",
+      "dropped-subject"
+    ],
+    "input": "ごめん、熱出たから明日ドタキャンさせて🙇",
+    "reference": "Sorry, I've come down with a fever, so I have to cancel on tomorrow at the last minute 🙇",
+    "mustConvey": "The sender has a fever and is apologetically cancelling tomorrow's plans at the last minute (ドタキャン); 🙇 is an apologetic bow.",
+    "output": {
+      "gist": "The other person is apologising for having a fever and is asking to cancel plans for tomorrow at the last minute.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "ごめん、熱出たから明日ドタキャンさせて🙇",
+          "english": "Sorry, I ran a fever so I have to cancel our plans for tomorrow at the last minute 🙇",
+          "note": "The term dotakyan means cancelling plans at the very last minute."
+        }
+      ]
+    },
+    "candidate": "Sorry, I ran a fever so I have to cancel our plans for tomorrow at the last minute 🙇",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately conveys the apology, the fever, the last-minute cancellation of tomorrow's plans (ドタキャン), and preserves the apologetic emoji and casual tone. Using \"ran a fever\" is slightly awkward in tense compared to \"came down with a fever,\" but the intended meaning remains clear."
+    },
+    "latencyMs": 1
+  },
+  {
+    "id": "ho1-16-kondo-ne",
+    "features": [
+      "casual",
+      "particle",
+      "indirect-refusal",
+      "brush-off",
+      "literal-misleading"
+    ],
+    "input": "あー、カラオケ？今度ね〜",
+    "reference": "Oh, karaoke? Maybe some other time~",
+    "mustConvey": "The sender is casually putting off a karaoke invitation with a vague 'some other time': it declines for now without any real commitment, so it must not read as a firm promise to go next time.",
+    "output": {
+      "gist": "One person responds to a karaoke invitation with a vague postponement, which is an indirect refusal.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "あー、カラオケ？今度ね〜",
+          "english": "Ah, karaoke? Maybe some other time.",
+          "note": "This is a polite, indirect refusal."
+        }
+      ]
+    },
+    "candidate": "Ah, karaoke? Maybe some other time.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately conveys the casual, vague deferral of the karaoke invitation without implying a firm promise, matching both the source tone and the mustConvey requirement."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-17-daijoubu-decline",
+    "features": [
+      "casual",
+      "particle",
+      "dropped-subject",
+      "indirect-refusal",
+      "literal-misleading"
+    ],
+    "input": "迎えに来てくれるの？ありがと、大丈夫！バス停から歩けるし",
+    "reference": "You'd come pick me up? Thanks, but I'm good! I can walk from the bus stop.",
+    "mustConvey": "The sender is turning down the reader's offer to come and pick them up: 大丈夫 here means 'no need, thanks', not 'yes, OK', because the sender can walk from the bus stop.",
+    "output": {
+      "gist": "The speaker thanks the other person for offering a ride but declines, stating they can walk from the bus stop.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "迎えに来てくれるの？ありがと、大丈夫！バス停から歩けるし",
+          "english": "Are you going to pick me up? Thanks, but I'm fine! I can just walk from the bus stop.",
+          "note": "The speaker politely declines the ride while appreciating the offer."
+        }
+      ]
+    },
+    "candidate": "Are you going to pick me up? Thanks, but I'm fine! I can just walk from the bus stop.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately preserves the meaning and casual tone, clearly conveying the polite refusal of the offer with 'Thanks, but I'm fine! I can just walk from the bus stop.'"
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-18-enryo",
+    "features": [
+      "polite",
+      "humble",
+      "keigo",
+      "indirect-refusal",
+      "literal-misleading"
+    ],
+    "input": "せっかくお誘いいただいたのに申し訳ありません。今回は遠慮させていただきます。またの機会にぜひ。",
+    "reference": "I'm so sorry, after you were kind enough to invite me. I'll have to decline this time, but I'd love to join another time.",
+    "mustConvey": "A formal, apologetic decline of an invitation: the sender will not take part this time and hopes for another opportunity; 遠慮させていただきます is a polite 'I must decline', not a literal statement of holding back.",
+    "output": {
+      "gist": "The writer politely declines an invitation while expressing hope for future opportunities.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "せっかくお誘いいただいたのに申し訳ありません。今回は遠慮させていただきます。またの機会にぜひ。",
+          "english": "Thank you so much for the kind invitation, but I'm afraid I have to pass this time. I'd love to join you next time, though."
+        }
+      ]
+    },
+    "candidate": "Thank you so much for the kind invitation, but I'm afraid I have to pass this time. I'd love to join you next time, though.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately and politely conveys the apologetic decline of the invitation, renders 遠慮させていただきます idiomatically as 'I'm afraid I have to pass this time', and expresses hope to join next time."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-19-okimochi",
+    "features": [
+      "polite",
+      "indirect-refusal",
+      "literal-misleading"
+    ],
+    "input": "わざわざありがとうございます。お気持ちだけありがたくいただいておきますね。",
+    "reference": "Thank you so much for going to the trouble. I truly appreciate the thought, but I'll have to decline.",
+    "mustConvey": "The sender is gently declining an offered gift or favor: they gratefully accept only the kind thought behind it, not the thing itself.",
+    "output": {
+      "gist": "The speaker politely declines an offer while expressing gratitude for the other person's thoughtfulness.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "わざわざありがとうございます。お気持ちだけありがたくいただいておきますね。",
+          "english": "Thank you for going out of your way. I'll appreciate the thought and pass on the rest.",
+          "note": "A polite Japanese way to decline an offer by accepting only the sentiment behind it."
+        }
+      ]
+    },
+    "candidate": "Thank you for going out of your way. I'll appreciate the thought and pass on the rest.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately preserves the meaning and polite tone, clearly conveying that the sender appreciates the thought while gently declining the actual offer."
+    },
+    "latencyMs": 0
+  },
+  {
+    "id": "ho1-20-osewa-sashuu",
+    "features": [
+      "polite",
+      "humble",
+      "keigo",
+      "business",
+      "request",
+      "literal-misleading"
+    ],
+    "input": "お世話になっております。本日お話しした見積書を添付しましたので、ご査収ください。取り急ぎご連絡まで。",
+    "reference": "Thank you, as always, for your support. I've attached the quote we discussed today; please review it. Just a quick note for now.",
+    "mustConvey": "A formal business message: お世話になっております is a stock greeting, not a literal claim of being taken care of; the sender has attached the quote discussed today and asks the reader to review it, and 取り急ぎご連絡まで marks it as a brief, quick notice.",
+    "output": {
+      "gist": "The sender is attaching the estimate discussed earlier today for the recipient's review.",
+      "messages": [
+        {
+          "speaker": "unknown",
+          "original": "お世話になっております。本日お話しした見積書を添付しましたので、ご査収ください。取り急ぎご連絡まで。",
+          "english": "Thank you for your continued support. I have attached the estimate we discussed today, so please review it. Sending this quickly just to let you know.",
+          "note": "A standard business email opening and closing formula."
+        }
+      ]
+    },
+    "candidate": "Thank you for your continued support. I have attached the estimate we discussed today, so please review it. Sending this quickly just to let you know.",
+    "checks": {
+      "originalSimilarity": 1,
+      "originalsOk": true
+    },
+    "verdict": {
+      "pass": true,
+      "reason": "The candidate accurately renders the stock business greeting, the attached estimate discussed today with a request to review it, and the closing note indicating a brief, quick message."
+    },
+    "latencyMs": 1
+  }
+]

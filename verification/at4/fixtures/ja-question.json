@@ -1,0 +1,66 @@
+{
+  "id": "ja-question",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "日本に来るのは今回が初めてですか？",
+      "referenceTranslation": "Is this your first time coming to Japan?",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "日本に来るのは今回が初めてですか？",
+          "translation": "Is this your first time coming to Japan?"
+        }
+      ],
+      "original": "日本に来るのは今回が初めてですか？",
+      "translation": "Is this your first time coming to Japan?",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate matches the reference exactly and accurately conveys the meaning and polite question tone of the source."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 3.6,
+      "durationSec": 3.6,
+      "direction": "auto",
+      "rowIds": [
+        "std-8996c76e-a187-403c-8e26-8a2245f152df"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "日本に来るのは今回が初めてですか？",
+        "translation": "Is this your first time coming to Japan?"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "日本に来るのは今回が初めてですか？",
+      "translation": "Is this your first time coming to Japan?"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

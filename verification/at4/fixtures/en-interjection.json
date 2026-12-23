@@ -1,0 +1,66 @@
+{
+  "id": "en-interjection",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "Awesome!",
+      "referenceTranslation": "最高！",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Awesome",
+          "translation": "すごいですね"
+        }
+      ],
+      "original": "Awesome",
+      "translation": "すごいですね",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate 'すごいですね' accurately conveys the positive enthusiasm of 'Awesome!', using a slightly polite tone that is natural and acceptable in spoken Japanese."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 0.98,
+      "durationSec": 0.98,
+      "direction": "auto",
+      "rowIds": [
+        "std-c37c68c1-087d-4b52-bec4-da6edd631135"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Awesome",
+        "translation": "すごいですね"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Awesome",
+      "translation": "すごいですね"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

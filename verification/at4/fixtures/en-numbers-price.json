@@ -1,0 +1,66 @@
+{
+  "id": "en-numbers-price",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "The room is 18,500 yen per night, and breakfast is another 1,200 yen per person.",
+      "referenceTranslation": "お部屋は1泊18,500円で、朝食は別途1人1,200円です。",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "The room is 18,500 yen per night, and breakfast is another 1,200 yen per person.",
+          "translation": "お部屋は1泊18,500円で、朝食は1人様につき別途1,200円となります。"
+        }
+      ],
+      "original": "The room is 18,500 yen per night, and breakfast is another 1,200 yen per person.",
+      "translation": "お部屋は1泊18,500円で、朝食は1人様につき別途1,200円となります。",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys both prices, the per-night and per-person units, and that breakfast is separate, using an appropriate polite register."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 6.28,
+      "durationSec": 6.28,
+      "direction": "auto",
+      "rowIds": [
+        "std-31a8f38f-6040-40a8-8326-822cbd1d4e96"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "The room is 18,500 yen per night, and breakfast is another 1,200 yen per person.",
+        "translation": "お部屋は1泊18,500円で、朝食は1人様につき別途1,200円となります。"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "The room is 18,500 yen per night, and breakfast is another 1,200 yen per person.",
+      "translation": "お部屋は1泊18,500円で、朝食は1人様につき別途1,200円となります。"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

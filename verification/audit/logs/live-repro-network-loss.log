@@ -1,0 +1,5 @@
+outage  1000 ms, each attempt fails after 20 ms: still running, recovered; 6 new sockets; statuses reconnecting > listening
+outage  2000 ms, each attempt fails after 20 ms: gave up 1360 ms after the drop with {"kind":"live-unavailable","message":"The connection to live translation was lost and could not be restored."}; 6 new sockets; statuses reconnecting
+outage  3000 ms, each attempt fails after 20 ms: gave up 1360 ms after the drop with {"kind":"live-unavailable","message":"The connection to live translation was lost and could not be restored."}; 6 new sockets; statuses reconnecting
+outage 10000 ms, each attempt fails after 20 ms: gave up 1360 ms after the drop with {"kind":"live-unavailable","message":"The connection to live translation was lost and could not be restored."}; 6 new sockets; statuses reconnecting
+outage 10000 ms, each attempt fails after 2000 ms: gave up 10300 ms after the drop with {"kind":"live-unavailable","message":"The connection to live translation was lost and could not be restored."}; 12 new sockets; statuses reconnecting

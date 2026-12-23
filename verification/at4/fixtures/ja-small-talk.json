@@ -1,0 +1,66 @@
+{
+  "id": "ja-small-talk",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "最近ずっと雨が続いていますね。週末は晴れるといいんですけど。",
+      "referenceTranslation": "It's been raining nonstop lately, hasn't it? I hope it clears up for the weekend.",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "最近ずっと雨が続いていますね。週末は晴れるといいんですけど。",
+          "translation": "It has been raining continuously lately. I hope it clears up for the weekend."
+        }
+      ],
+      "original": "最近ずっと雨が続いていますね。週末は晴れるといいんですけど。",
+      "translation": "It has been raining continuously lately. I hope it clears up for the weekend.",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys both sentences and preserves the polite tone; dropping the mild agreement-seeking nuance of the final particle ね does not change the core meaning."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0.04,
+      "endSec": 5.62,
+      "durationSec": 5.58,
+      "direction": "auto",
+      "rowIds": [
+        "std-56e2fbfe-5d53-42b4-bf0b-eb9e4b4dd29d"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "最近ずっと雨が続いていますね。週末は晴れるといいんですけど。",
+        "translation": "It has been raining continuously lately. I hope it clears up for the weekend."
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "最近ずっと雨が続いていますね。週末は晴れるといいんですけど。",
+      "translation": "It has been raining continuously lately. I hope it clears up for the weekend."
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

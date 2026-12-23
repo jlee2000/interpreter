@@ -1,0 +1,195 @@
+{
+  "id": "dark-10-meeting-docs-polite",
+  "file": "tests/fixtures/screens/dark-10-meeting-docs-polite.png",
+  "theme": "dark",
+  "features": [
+    "consecutive-same-side",
+    "emoji",
+    "layout-anchor-top",
+    "layout-avatars",
+    "layout-scheme-blue",
+    "layout-timestamps-separators",
+    "long",
+    "numbers",
+    "polite",
+    "time"
+  ],
+  "output": {
+    "gist": "A coworker uploaded the materials for tomorrow's meeting to the shared folder, and the reader noticed the numbers in the graph on page 3 were slightly off and offered to fix them. The coworker thanked them, explained they didn't have time for a final check last night, and asked them to fix anything else they notice, which the reader agreed to finish by 10 o'clock.",
+    "messages": [
+      {
+        "speaker": "them",
+        "original": "明日の会議の資料、共有フォルダにアップしました。",
+        "english": "I've uploaded the materials for tomorrow's meeting to the shared folder."
+      },
+      {
+        "speaker": "me",
+        "original": "ありがとうございます。確認しました！",
+        "english": "Thank you. I've checked them!"
+      },
+      {
+        "speaker": "me",
+        "original": "3ページ目のグラフ、数字が少しずれているようなので、直しておきますね。",
+        "english": "It looks like the numbers in the graph on page 3 are slightly off, so I'll go ahead and fix them."
+      },
+      {
+        "speaker": "them",
+        "original": "助かります！実は昨日の夜バタバタしていて最終チェックができていなかったので、ほかにも気になるところがあれば遠慮なく直してもらえるとありがたいです。よろしくお願いします🙏",
+        "english": "That's a huge help! Honestly, things were really hectic last night and I didn't get to do a final check, so if you notice anything else that looks off, I'd really appreciate it if you could go ahead and fix it. Thanks in advance 🙏"
+      },
+      {
+        "speaker": "me",
+        "original": "了解です。10時までに終わらせます👍",
+        "english": "Got it. I'll have it done by 10 o'clock 👍"
+      }
+    ]
+  },
+  "latencyMs": 0,
+  "checks": {
+    "countOk": true,
+    "expectedCount": 5,
+    "returnedCount": 5,
+    "missing": [],
+    "extra": [],
+    "sideErrors": [],
+    "aggregateAccuracy": 1,
+    "exactOk": true
+  },
+  "messages": [
+    {
+      "index": 1,
+      "expected": {
+        "side": "them",
+        "text": "明日の会議の資料、共有フォルダにアップしました。",
+        "referenceEnglish": "I uploaded the materials for tomorrow's meeting to the shared folder."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "明日の会議の資料、共有フォルダにアップしました。",
+        "english": "I've uploaded the materials for tomorrow's meeting to the shared folder."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "明日の会議の資料、共有フォルダにアップしました。",
+          "reference": "I uploaded the materials for tomorrow's meeting to the shared folder.",
+          "candidate": "I've uploaded the materials for tomorrow's meeting to the shared folder."
+        },
+        "pass": true,
+        "reason": "The candidate accurately translates all facts and preserves the polite tone; using 'I've uploaded' instead of 'I uploaded' is natural and conveys the exact same meaning."
+      }
+    },
+    {
+      "index": 2,
+      "expected": {
+        "side": "me",
+        "text": "ありがとうございます。確認しました！",
+        "referenceEnglish": "Thank you. I've checked them!"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "ありがとうございます。確認しました！",
+        "english": "Thank you. I've checked them!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "ありがとうございます。確認しました！",
+          "reference": "Thank you. I've checked them!",
+          "candidate": "Thank you. I've checked them!"
+        },
+        "pass": true,
+        "reason": "The candidate matches the reference exactly and accurately conveys the meaning and polite tone of the Japanese source."
+      }
+    },
+    {
+      "index": 3,
+      "expected": {
+        "side": "me",
+        "text": "3ページ目のグラフ、数字が少しずれているようなので、直しておきますね。",
+        "referenceEnglish": "The numbers in the chart on page 3 seem to be slightly off, so I'll fix them."
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "3ページ目のグラフ、数字が少しずれているようなので、直しておきますね。",
+        "english": "It looks like the numbers in the graph on page 3 are slightly off, so I'll go ahead and fix them."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "3ページ目のグラフ、数字が少しずれているようなので、直しておきますね。",
+          "reference": "The numbers in the chart on page 3 seem to be slightly off, so I'll fix them.",
+          "candidate": "It looks like the numbers in the graph on page 3 are slightly off, so I'll go ahead and fix them."
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves all facts and the polite, helpful tone of the source sentence."
+      }
+    },
+    {
+      "index": 4,
+      "expected": {
+        "side": "them",
+        "text": "助かります！実は昨日の夜バタバタしていて最終チェックができていなかったので、ほかにも気になるところがあれば遠慮なく直してもらえるとありがたいです。よろしくお願いします🙏",
+        "referenceEnglish": "That's a big help! Actually, things were hectic last night and I didn't get to do a final check, so if you notice anything else, I'd appreciate it if you'd feel free to fix it. Thanks in advance 🙏"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "助かります！実は昨日の夜バタバタしていて最終チェックができていなかったので、ほかにも気になるところがあれば遠慮なく直してもらえるとありがたいです。よろしくお願いします🙏",
+        "english": "That's a huge help! Honestly, things were really hectic last night and I didn't get to do a final check, so if you notice anything else that looks off, I'd really appreciate it if you could go ahead and fix it. Thanks in advance 🙏"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "助かります！実は昨日の夜バタバタしていて最終チェックができていなかったので、ほかにも気になるところがあれば遠慮なく直してもらえるとありがたいです。よろしくお願いします🙏",
+          "reference": "That's a big help! Actually, things were hectic last night and I didn't get to do a final check, so if you notice anything else, I'd appreciate it if you'd feel free to fix it. Thanks in advance 🙏",
+          "candidate": "That's a huge help! Honestly, things were really hectic last night and I didn't get to do a final check, so if you notice anything else that looks off, I'd really appreciate it if you could go ahead and fix it. Thanks in advance 🙏"
+        },
+        "pass": true,
+        "reason": "The candidate accurately and naturally conveys all facts, nuances, and the polite, appreciative tone of the Japanese source, including the emoji."
+      }
+    },
+    {
+      "index": 5,
+      "expected": {
+        "side": "me",
+        "text": "了解です。10時までに終わらせます👍",
+        "referenceEnglish": "Got it. I'll have it done by 10 👍"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "了解です。10時までに終わらせます👍",
+        "english": "Got it. I'll have it done by 10 o'clock 👍"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "了解です。10時までに終わらせます👍",
+          "reference": "Got it. I'll have it done by 10 👍",
+          "candidate": "Got it. I'll have it done by 10 o'clock 👍"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys all facts, tone, and the emoji from the source, with '10 o'clock' being an equivalent rendering of '10時'."
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+== history-resurrect
+sessions before Delete all: 2
+sessions after Delete all: 0
+sessions after two new replies: 2
+ - first private reply | entries: reply:first private reply, reply:second private reply, reply:third reply
+ - a thread | entries: read, reply:reply to the deleted thread
+== conv-resurrect
+sessions while running: 1
+after Delete all: 0
+after one more row: 1
+ - private sentence 1 | entries: private sentence 1 / private sentence 2 / private sentence 3
+== speech-poll
+at 1503 ms: sound still playing=true, speech.speaking=false, gate.blocked=false, cancel() calls=0

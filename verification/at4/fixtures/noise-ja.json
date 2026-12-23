@@ -1,0 +1,66 @@
+{
+  "id": "noise-ja",
+  "kind": "noise",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "すみません、駅に行きたいんですが、この道をまっすぐ行けばいいですか？",
+      "referenceTranslation": "Excuse me, I'm trying to get to the station. Do I just go straight down this road?",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "すみません、駅に行きたいんですが、この道をまっすぐ行けばいいですか？",
+          "translation": "Excuse me, I'd like to get to the station. Should I just go straight down this road?"
+        }
+      ],
+      "original": "すみません、駅に行きたいんですが、この道をまっすぐ行けばいいですか？",
+      "translation": "Excuse me, I'd like to get to the station. Should I just go straight down this road?",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately translates the entire request and preserves the polite tone and question format."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0.8,
+      "endSec": 6.5,
+      "durationSec": 5.7,
+      "direction": "auto",
+      "rowIds": [
+        "std-0d249a31-bbb1-4606-9c16-9f8bc328df1e"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "すみません、駅に行きたいんですが、この道をまっすぐ行けばいいですか？",
+        "translation": "Excuse me, I'd like to get to the station. Should I just go straight down this road?"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "すみません、駅に行きたいんですが、この道をまっすぐ行けばいいですか？",
+      "translation": "Excuse me, I'd like to get to the station. Should I just go straight down this road?"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

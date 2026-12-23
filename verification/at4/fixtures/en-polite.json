@@ -1,0 +1,66 @@
+{
+  "id": "en-polite",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "Excuse me, I'm sorry to bother you, but would you mind taking a picture of us?",
+      "referenceTranslation": "すみません、お手数をおかけして申し訳ないのですが、私たちの写真を撮っていただけませんか？",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Excuse me, I'm sorry to bother you, but would you mind taking a picture of us?",
+          "translation": "すみません、お邪魔して申し訳ありませんが、私たちの写真を撮っていただけますか？"
+        }
+      ],
+      "original": "Excuse me, I'm sorry to bother you, but would you mind taking a picture of us?",
+      "translation": "すみません、お邪魔して申し訳ありませんが、私たちの写真を撮っていただけますか？",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately and naturally translates the polite request, preserving both the meaning and the respectful tone of the source."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 5.04,
+      "durationSec": 5.04,
+      "direction": "auto",
+      "rowIds": [
+        "std-61ae5f2a-0264-4def-9e88-4b16a64d3c14"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Excuse me, I'm sorry to bother you, but would you mind taking a picture of us?",
+        "translation": "すみません、お邪魔して申し訳ありませんが、私たちの写真を撮っていただけますか？"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Excuse me, I'm sorry to bother you, but would you mind taking a picture of us?",
+      "translation": "すみません、お邪魔して申し訳ありませんが、私たちの写真を撮っていただけますか？"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

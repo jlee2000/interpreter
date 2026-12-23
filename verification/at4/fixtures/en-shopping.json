@@ -1,0 +1,66 @@
+{
+  "id": "en-shopping",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "Do you have this jacket in a medium? And is it okay if I try it on?",
+      "referenceTranslation": "このジャケットのMサイズはありますか？それと、試着してもいいですか？",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Do you have this jacket in a medium? And is it okay if I try it on?",
+          "translation": "このジャケットのMサイズはありますか？それから、試着してもいいですか？"
+        }
+      ],
+      "original": "Do you have this jacket in a medium? And is it okay if I try it on?",
+      "translation": "このジャケットのMサイズはありますか？それから、試着してもいいですか？",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys both questions and preserves the polite tone, with only the minor, natural substitution of それから for それと."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 4.42,
+      "durationSec": 4.42,
+      "direction": "auto",
+      "rowIds": [
+        "std-84ea1098-0f31-4f2d-847a-fab226728e65"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Do you have this jacket in a medium? And is it okay if I try it on?",
+        "translation": "このジャケットのMサイズはありますか？それから、試着してもいいですか？"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Do you have this jacket in a medium? And is it okay if I try it on?",
+      "translation": "このジャケットのMサイズはありますか？それから、試着してもいいですか？"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

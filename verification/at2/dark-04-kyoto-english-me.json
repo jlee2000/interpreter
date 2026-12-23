@@ -1,0 +1,261 @@
+{
+  "id": "dark-04-kyoto-english-me",
+  "file": "tests/fixtures/screens/dark-04-kyoto-english-me.png",
+  "theme": "dark",
+  "features": [
+    "casual",
+    "consecutive-same-side",
+    "emoji",
+    "english-me",
+    "layout-anchor-bottom",
+    "layout-no-avatars",
+    "layout-scheme-blue",
+    "layout-timestamps-none",
+    "numbers",
+    "particles",
+    "place-name",
+    "price"
+  ],
+  "output": {
+    "gist": "The reader lets their contact know they just arrived at Kyoto Station and asks if Fushimi Inari is crowded in the afternoon. The contact recommends going early in the morning instead and shares the train directions and approximate fare.",
+    "messages": [
+      {
+        "speaker": "them",
+        "original": "京都に着いたら連絡してね！",
+        "english": "Let me know when you get to Kyoto!"
+      },
+      {
+        "speaker": "me",
+        "original": "Just arrived at Kyoto Station!",
+        "english": "Just arrived at Kyoto Station!"
+      },
+      {
+        "speaker": "them",
+        "original": "おつかれ！今日はどこ行く予定？",
+        "english": "Glad you made it! Where are you planning to go today?"
+      },
+      {
+        "speaker": "me",
+        "original": "Thinking about Fushimi Inari. Is it crowded in the afternoon?",
+        "english": "Thinking about Fushimi Inari. Is it crowded in the afternoon?"
+      },
+      {
+        "speaker": "them",
+        "original": "午後はけっこう混むよ。朝早めに行くのがおすすめ",
+        "english": "It gets pretty crowded in the afternoon. I'd recommend going early in the morning."
+      },
+      {
+        "speaker": "them",
+        "original": "京都駅から奈良線で2駅だよ、片道150円くらい",
+        "english": "It's 2 stops from Kyoto Station on the Nara Line, about 150 yen one way."
+      },
+      {
+        "speaker": "me",
+        "original": "Perfect, thank you! 🙏",
+        "english": "Perfect, thank you! 🙏"
+      }
+    ]
+  },
+  "latencyMs": 0,
+  "checks": {
+    "countOk": true,
+    "expectedCount": 7,
+    "returnedCount": 7,
+    "missing": [],
+    "extra": [],
+    "sideErrors": [],
+    "aggregateAccuracy": 1,
+    "exactOk": true
+  },
+  "messages": [
+    {
+      "index": 1,
+      "expected": {
+        "side": "them",
+        "text": "京都に着いたら連絡してね！",
+        "referenceEnglish": "Let me know when you get to Kyoto!"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "京都に着いたら連絡してね！",
+        "english": "Let me know when you get to Kyoto!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "京都に着いたら連絡してね！",
+          "reference": "Let me know when you get to Kyoto!",
+          "candidate": "Let me know when you get to Kyoto!"
+        },
+        "pass": true,
+        "reason": "The candidate is identical to the reference and accurately conveys the meaning and casual tone of the Japanese source."
+      }
+    },
+    {
+      "index": 2,
+      "expected": {
+        "side": "me",
+        "text": "Just arrived at Kyoto Station!",
+        "referenceEnglish": "Just arrived at Kyoto Station!"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "Just arrived at Kyoto Station!",
+        "english": "Just arrived at Kyoto Station!"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "en",
+          "targetLanguage": "en",
+          "source": "Just arrived at Kyoto Station!",
+          "reference": "Just arrived at Kyoto Station!",
+          "candidate": "Just arrived at Kyoto Station!"
+        },
+        "pass": true,
+        "reason": "The candidate is identical to the source and reference, preserving all facts and tone accurately."
+      }
+    },
+    {
+      "index": 3,
+      "expected": {
+        "side": "them",
+        "text": "おつかれ！今日はどこ行く予定？",
+        "referenceEnglish": "Nice, you made it! Where are you planning to go today?"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "おつかれ！今日はどこ行く予定？",
+        "english": "Glad you made it! Where are you planning to go today?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "おつかれ！今日はどこ行く予定？",
+          "reference": "Nice, you made it! Where are you planning to go today?",
+          "candidate": "Glad you made it! Where are you planning to go today?"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the casual greeting and question from the source text, matching the intended meaning and tone."
+      }
+    },
+    {
+      "index": 4,
+      "expected": {
+        "side": "me",
+        "text": "Thinking about Fushimi Inari. Is it crowded in the afternoon?",
+        "referenceEnglish": "Thinking about Fushimi Inari. Is it crowded in the afternoon?"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "Thinking about Fushimi Inari. Is it crowded in the afternoon?",
+        "english": "Thinking about Fushimi Inari. Is it crowded in the afternoon?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "en",
+          "targetLanguage": "en",
+          "source": "Thinking about Fushimi Inari. Is it crowded in the afternoon?",
+          "reference": "Thinking about Fushimi Inari. Is it crowded in the afternoon?",
+          "candidate": "Thinking about Fushimi Inari. Is it crowded in the afternoon?"
+        },
+        "pass": true,
+        "reason": "The candidate is an exact match of the source and reference, preserving all facts, tone, and the question format."
+      }
+    },
+    {
+      "index": 5,
+      "expected": {
+        "side": "them",
+        "text": "午後はけっこう混むよ。朝早めに行くのがおすすめ",
+        "referenceEnglish": "It gets pretty crowded in the afternoon. I recommend going early in the morning."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "午後はけっこう混むよ。朝早めに行くのがおすすめ",
+        "english": "It gets pretty crowded in the afternoon. I'd recommend going early in the morning."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "午後はけっこう混むよ。朝早めに行くのがおすすめ",
+          "reference": "It gets pretty crowded in the afternoon. I recommend going early in the morning.",
+          "candidate": "It gets pretty crowded in the afternoon. I'd recommend going early in the morning."
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys all facts and the casual, helpful tone of the source. Using \"I'd recommend\" instead of \"I recommend\" is a natural variation that does not change the meaning."
+      }
+    },
+    {
+      "index": 6,
+      "expected": {
+        "side": "them",
+        "text": "京都駅から奈良線で2駅だよ、片道150円くらい",
+        "referenceEnglish": "It's two stops from Kyoto Station on the Nara Line, about 150 yen one way."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "京都駅から奈良線で2駅だよ、片道150円くらい",
+        "english": "It's 2 stops from Kyoto Station on the Nara Line, about 150 yen one way."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "京都駅から奈良線で2駅だよ、片道150円くらい",
+          "reference": "It's two stops from Kyoto Station on the Nara Line, about 150 yen one way.",
+          "candidate": "It's 2 stops from Kyoto Station on the Nara Line, about 150 yen one way."
+        },
+        "pass": true,
+        "reason": "All facts, numbers, places, and the casual informative tone are accurately preserved; using the digit '2' instead of 'two' is completely acceptable."
+      }
+    },
+    {
+      "index": 7,
+      "expected": {
+        "side": "me",
+        "text": "Perfect, thank you! 🙏",
+        "referenceEnglish": "Perfect, thank you! 🙏"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "Perfect, thank you! 🙏",
+        "english": "Perfect, thank you! 🙏"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "en",
+          "targetLanguage": "en",
+          "source": "Perfect, thank you! 🙏",
+          "reference": "Perfect, thank you! 🙏",
+          "candidate": "Perfect, thank you! 🙏"
+        },
+        "pass": true,
+        "reason": "The candidate matches the source and reference exactly, preserving all meaning, tone, and emoji."
+      }
+    }
+  ]
+}

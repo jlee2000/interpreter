@@ -1,0 +1,10 @@
+100R 200R 300R 400R 500R 600R 700R 800R 900R 1000R 1100R 1200R
+frames held up  50 ms: session received RRRRRRRRRRRR  (0 silent hole(s) inside speech, 12 frames for 1.2 s of audio)
+100R 200R 300R 400R 500R 645R 700R 800R 900R 1000R 1100R 1200R
+frames held up  90 ms: session received RRRRRRRRRRRR  (0 silent hole(s) inside speech, 12 frames for 1.2 s of audio)
+100R 200R 300R 400R 500R 675R 700R 800R 900R 1000R 1100R 1200R
+frames held up 120 ms: session received RRRRRRRRRRRR  (0 silent hole(s) inside speech, 12 frames for 1.2 s of audio)
+100R 200R 300R 400R 500R 700Z 735R 736R 800R 900R 1000R 1100R 1200R
+frames held up 180 ms: session received RRRRRZRRRRRRR  (1 silent hole(s) inside speech, 13 frames for 1.2 s of audio)
+100R 200R 300R 400R 500R 700Z 800Z 855R 856R 857R 900R 1000R 1100R 1200R
+frames held up 300 ms: session received RRRRRZZRRRRRRR  (1 silent hole(s) inside speech, 14 frames for 1.2 s of audio)

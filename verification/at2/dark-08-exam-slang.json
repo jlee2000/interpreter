@@ -1,0 +1,296 @@
+{
+  "id": "dark-08-exam-slang",
+  "file": "tests/fixtures/screens/dark-08-exam-slang.png",
+  "theme": "dark",
+  "features": [
+    "casual",
+    "consecutive-same-side",
+    "emoji",
+    "emoji-only",
+    "layout-anchor-bottom",
+    "layout-big-emoji",
+    "layout-no-avatars",
+    "layout-scheme-teal",
+    "layout-timestamps-none",
+    "particles",
+    "slang"
+  ],
+  "output": {
+    "gist": "The two are stressing over tomorrow's test covering way too much material, and the reader admits they haven't even finished half of their studying. After joking about a slim chance the test coverage might change, they agree to just push through and do their best.",
+    "messages": [
+      {
+        "speaker": "them",
+        "original": "明日のテスト範囲ガチで広すぎない？",
+        "english": "Isn't tomorrow's test way too much material, seriously?"
+      },
+      {
+        "speaker": "me",
+        "original": "それな",
+        "english": "For real"
+      },
+      {
+        "speaker": "me",
+        "original": "まだ半分も終わってないんだけど😇",
+        "english": "I haven't even finished half of it yet 😇"
+      },
+      {
+        "speaker": "them",
+        "original": "草",
+        "english": "lol",
+        "note": "Internet slang literally meaning \"grass,\" used like \"lol\" because repeated \"w\"s (laughter) look like grass."
+      },
+      {
+        "speaker": "them",
+        "original": "ワンチャン範囲変わるかもよ",
+        "english": "There's a slim chance the test coverage might change, you know",
+        "note": "\"ワンチャン\" (one chance) is slang for a slight possibility that something could happen."
+      },
+      {
+        "speaker": "me",
+        "original": "それはない笑",
+        "english": "No way that's happening lol"
+      },
+      {
+        "speaker": "them",
+        "original": "だよね…がんばろ💪",
+        "english": "Yeah, true... let's do our best 💪"
+      },
+      {
+        "speaker": "me",
+        "original": "💪",
+        "english": "💪"
+      }
+    ]
+  },
+  "latencyMs": 0,
+  "checks": {
+    "countOk": true,
+    "expectedCount": 8,
+    "returnedCount": 8,
+    "missing": [],
+    "extra": [],
+    "sideErrors": [],
+    "aggregateAccuracy": 1,
+    "exactOk": true
+  },
+  "messages": [
+    {
+      "index": 1,
+      "expected": {
+        "side": "them",
+        "text": "明日のテスト範囲ガチで広すぎない？",
+        "referenceEnglish": "Isn't the material for tomorrow's test seriously way too much?"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "明日のテスト範囲ガチで広すぎない？",
+        "english": "Isn't tomorrow's test way too much material, seriously?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "明日のテスト範囲ガチで広すぎない？",
+          "reference": "Isn't the material for tomorrow's test seriously way too much?",
+          "candidate": "Isn't tomorrow's test way too much material, seriously?"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the meaning, casual tone, rhetorical question format, and emphasis of the source sentence."
+      }
+    },
+    {
+      "index": 2,
+      "expected": {
+        "side": "me",
+        "text": "それな",
+        "referenceEnglish": "I know, right?"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "それな",
+        "english": "For real"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "それな",
+          "reference": "I know, right?",
+          "candidate": "For real"
+        },
+        "pass": true,
+        "reason": "The candidate 'For real' accurately captures both the meaning of strong agreement and the casual slang tone of 'それな'."
+      }
+    },
+    {
+      "index": 3,
+      "expected": {
+        "side": "me",
+        "text": "まだ半分も終わってないんだけど😇",
+        "referenceEnglish": "I haven't even finished half of it yet 😇"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "まだ半分も終わってないんだけど😇",
+        "english": "I haven't even finished half of it yet 😇"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "まだ半分も終わってないんだけど😇",
+          "reference": "I haven't even finished half of it yet 😇",
+          "candidate": "I haven't even finished half of it yet 😇"
+        },
+        "pass": true,
+        "reason": "The candidate matches the reference exactly and accurately conveys the meaning, casual tone, and emoji of the source."
+      }
+    },
+    {
+      "index": 4,
+      "expected": {
+        "side": "them",
+        "text": "草",
+        "referenceEnglish": "lol"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "草",
+        "english": "lol",
+        "note": "Internet slang literally meaning \"grass,\" used like \"lol\" because repeated \"w\"s (laughter) look like grass."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "草",
+          "reference": "lol",
+          "candidate": "lol"
+        },
+        "pass": true,
+        "reason": "The candidate accurately translates the Japanese internet slang meaning and casual tone, matching the reference."
+      }
+    },
+    {
+      "index": 5,
+      "expected": {
+        "side": "them",
+        "text": "ワンチャン範囲変わるかもよ",
+        "referenceEnglish": "There is a slim chance the test material might change, you know."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "ワンチャン範囲変わるかもよ",
+        "english": "There's a slim chance the test coverage might change, you know",
+        "note": "\"ワンチャン\" (one chance) is slang for a slight possibility that something could happen."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "ワンチャン範囲変わるかもよ",
+          "reference": "There is a slim chance the test material might change, you know.",
+          "candidate": "There's a slim chance the test coverage might change, you know"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the slang, meaning, and casual tone of the source."
+      }
+    },
+    {
+      "index": 6,
+      "expected": {
+        "side": "me",
+        "text": "それはない笑",
+        "referenceEnglish": "That's not happening lol"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "それはない笑",
+        "english": "No way that's happening lol"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "それはない笑",
+          "reference": "That's not happening lol",
+          "candidate": "No way that's happening lol"
+        },
+        "pass": true,
+        "reason": "The candidate accurately captures the meaning, casual tone, and humor of the source phrase."
+      }
+    },
+    {
+      "index": 7,
+      "expected": {
+        "side": "them",
+        "text": "だよね…がんばろ💪",
+        "referenceEnglish": "Yeah, I know... let's hang in there 💪"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "だよね…がんばろ💪",
+        "english": "Yeah, true... let's do our best 💪"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "だよね…がんばろ💪",
+          "reference": "Yeah, I know... let's hang in there 💪",
+          "candidate": "Yeah, true... let's do our best 💪"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys both the casual agreement and the encouraging tone of the source, preserving the emoji as well."
+      }
+    },
+    {
+      "index": 8,
+      "expected": {
+        "side": "me",
+        "text": "💪",
+        "referenceEnglish": "💪 (you too!)"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "💪",
+        "english": "💪"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "💪",
+          "reference": "💪 (you too!)",
+          "candidate": "💪"
+        },
+        "pass": true,
+        "reason": "The source consists solely of the flexed biceps emoji, and the candidate keeps it intact, preserving its full meaning."
+      }
+    }
+  ]
+}

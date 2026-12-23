@@ -1,0 +1,27 @@
+
+> interpreter@0.1.0 verify
+> tsx scripts/verify.ts --only AT-9
+
+
+=== AT-9: Build hygiene
+  [AT-9] npm run typecheck
+  [AT-9] npm run lint
+  [AT-9] npx vitest run
+  [AT-9] npm run build
+=== AT-9: PASS (7 s) typecheck ok, lint ok, unit tests ok (978 passed), build ok with 0 warnings; 0 key or personal-information findings across 14 dist files, 321 tracked files and 18 commits.
+
+ID     Status   Summary
+AT-1   PASS     Judge passed 20 of 20 translations (100%, bar 90%). Exact checks 48 of 48 passed (originals, thread count, order and speakers).
+AT-1H  PASS     Judge passed 20 of 20 translations (100%, bar 90%). Exact checks 20 of 20 passed (originals, thread count, order and speakers).
+AT-2   PASS     12 of 12 screenshots had every message found, in order, on the correct side. Character accuracy 100% aggregate (bar 95%), min 1, 0 of 78 messages under 0.95. Translations judged 77 of 78 (98.7%, bar 90%). Two screenshots together: pass.
+AT-3   PASS     Back-translation judged equivalent 43 of 45 (95.6%, bar 90%). Register judged correct 44 of 45 (97.8%, bar 90%). Independent back-translations 45 of 45. By register: casual 15/15 equivalent, 15/15 register; polite 14/15 equivalent, 15/15 register; formal 14/15 equivalent, 14/15 register.
+AT-3H  PASS     Back-translation judged equivalent 44 of 45 (97.8%, bar 90%). Register judged correct 44 of 45 (97.8%, bar 90%). Independent back-translations 45 of 45. By register: casual 15/15 equivalent, 15/15 register; polite 15/15 equivalent, 15/15 register; formal 14/15 equivalent, 14/15 register.
+AT-4   PASS     51/51 segments in the right language; 51/51 transcripts at similarity >= 0.85 (min 0.875); translation judged 100% (51/51, bar 90%); silence rows 0; dialogues 3/3 exact; 0 segments split, 0 merges.
+AT-5   FAIL     right session 40/41; translations 42/58 (72.4%, bar 85%); dialogues 2/3; silence 1/2; first output median 6.14 s, p90 21.92 s; 10.2 min run ended connected; forced close recovered in 3.48 s, 2.21 s, 2.45 s (median 2.45 s, worst 3.48 s, bar 5 s each)
+AT-6   PASS     22 of 22 half-duplex proofs passed across 3 files.
+AT-8   PASS     29 of 29 browser tests passed. 24 screenshots in docs/screens/.
+AT-9   PASS     typecheck ok, lint ok, unit tests ok (978 passed), build ok with 0 warnings; 0 key or personal-information findings across 14 dist files, 321 tracked files and 18 commits.
+AT-J   PASS     The judge rejected 48 of 48 wrong answers (100%, bar 95%) and accepted 30 of 30 right answers (100%, bar 90%). As expected by rubric: translation 56/56, back-translation 12/12, register 10/10.
+
+Wrote verification/results.json and verification/results.md
+exit=0

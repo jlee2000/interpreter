@@ -1,0 +1,231 @@
+{
+  "plays": 44,
+  "unanswered": 1,
+  "medianMs": 4973,
+  "p90Ms": 15104,
+  "answeredMedianMs": 4973,
+  "answeredP90Ms": 10986,
+  "noOutputCountsAsInfinite": true,
+  "perFixture": [
+    {
+      "fixture": "ja-greeting",
+      "play": 1,
+      "ms": 1073
+    },
+    {
+      "fixture": "en-greeting",
+      "play": 3,
+      "ms": 4597
+    },
+    {
+      "fixture": "ja-question",
+      "play": 5,
+      "ms": 3415
+    },
+    {
+      "fixture": "en-question",
+      "play": 7,
+      "ms": 1361
+    },
+    {
+      "fixture": "ja-numbers-price",
+      "play": 9,
+      "ms": 3958
+    },
+    {
+      "fixture": "en-numbers-price",
+      "play": 11,
+      "ms": 2374
+    },
+    {
+      "fixture": "ja-date-time",
+      "play": 13,
+      "ms": 8226
+    },
+    {
+      "fixture": "en-date-time",
+      "play": 15,
+      "ms": 6687
+    },
+    {
+      "fixture": "ja-place-name",
+      "play": 17,
+      "ms": 1962
+    },
+    {
+      "fixture": "en-place-name",
+      "play": 19,
+      "ms": 23422
+    },
+    {
+      "fixture": "ja-long",
+      "play": 21,
+      "ms": 5726
+    },
+    {
+      "fixture": "en-long",
+      "play": 23,
+      "ms": 7222
+    },
+    {
+      "fixture": "ja-casual",
+      "play": 25,
+      "ms": 5610
+    },
+    {
+      "fixture": "en-casual",
+      "play": 27,
+      "ms": 20553
+    },
+    {
+      "fixture": "ja-polite",
+      "play": 29,
+      "ms": 3946
+    },
+    {
+      "fixture": "en-polite",
+      "play": 31,
+      "ms": 10205
+    },
+    {
+      "fixture": "ja-interjection",
+      "play": 33,
+      "ms": 7211
+    },
+    {
+      "fixture": "en-interjection",
+      "play": 35,
+      "ms": null
+    },
+    {
+      "fixture": "ja-restaurant",
+      "play": 37,
+      "ms": 3756
+    },
+    {
+      "fixture": "en-restaurant",
+      "play": 39,
+      "ms": 7189
+    },
+    {
+      "fixture": "ja-directions",
+      "play": 41,
+      "ms": 4328
+    },
+    {
+      "fixture": "en-directions",
+      "play": 43,
+      "ms": 5372
+    },
+    {
+      "fixture": "ja-shopping",
+      "play": 45,
+      "ms": 2469
+    },
+    {
+      "fixture": "en-shopping",
+      "play": 47,
+      "ms": 4673
+    },
+    {
+      "fixture": "ja-plans",
+      "play": 49,
+      "ms": 21178
+    },
+    {
+      "fixture": "en-plans",
+      "play": 51,
+      "ms": 8305
+    },
+    {
+      "fixture": "ja-small-talk",
+      "play": 53,
+      "ms": 10986
+    },
+    {
+      "fixture": "en-small-talk",
+      "play": 55,
+      "ms": 4713
+    },
+    {
+      "fixture": "ja-apology",
+      "play": 57,
+      "ms": 8435
+    },
+    {
+      "fixture": "en-apology",
+      "play": 59,
+      "ms": 8564
+    },
+    {
+      "fixture": "ja-thanks",
+      "play": 61,
+      "ms": 2094
+    },
+    {
+      "fixture": "en-thanks",
+      "play": 63,
+      "ms": 3332
+    },
+    {
+      "fixture": "dialogue-3",
+      "play": 65,
+      "ms": 5426
+    },
+    {
+      "fixture": "dialogue-1",
+      "play": 67,
+      "ms": 3887
+    },
+    {
+      "fixture": "dialogue-2",
+      "play": 69,
+      "ms": 4730
+    },
+    {
+      "fixture": "noise-ja",
+      "play": 73,
+      "ms": 3833
+    },
+    {
+      "fixture": "noise-en",
+      "play": 77,
+      "ms": 15104
+    },
+    {
+      "fixture": "ja-greeting",
+      "play": 79,
+      "ms": 2598
+    },
+    {
+      "fixture": "en-greeting",
+      "play": 81,
+      "ms": 5005
+    },
+    {
+      "fixture": "ja-question",
+      "play": 83,
+      "ms": 6233
+    },
+    {
+      "fixture": "en-question",
+      "play": 85,
+      "ms": 8379
+    },
+    {
+      "fixture": "ja-numbers-price",
+      "play": 87,
+      "ms": 2864
+    },
+    {
+      "fixture": "en-numbers-price",
+      "play": 89,
+      "ms": 4012
+    },
+    {
+      "fixture": "ja-date-time",
+      "play": 91,
+      "ms": 4973
+    }
+  ]
+}

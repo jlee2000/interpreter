@@ -1,0 +1,66 @@
+{
+  "id": "en-place-name",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "We're staying near Shinjuku Station, but we want to spend a day in Kyoto and maybe see Mount Fuji on the way.",
+      "referenceTranslation": "新宿駅の近くに泊まっているんですが、京都で1日過ごしたいし、途中で富士山も見られたらいいなと思っています。",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "We're staying near Shinjuku Station, but we want to spend a day in Kyoto and maybe see Mount Fuji on the way.",
+          "translation": "私たちは新宿駅の近くに泊まりますが、京都で1日過ごして、途中で富士山も見たいと思っています。"
+        }
+      ],
+      "original": "We're staying near Shinjuku Station, but we want to spend a day in Kyoto and maybe see Mount Fuji on the way.",
+      "translation": "私たちは新宿駅の近くに泊まりますが、京都で1日過ごして、途中で富士山も見たいと思っています。",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys all facts and the intended meaning of the source, including staying near Shinjuku Station, spending a day in Kyoto, and wanting to see Mount Fuji on the way."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 6.66,
+      "durationSec": 6.66,
+      "direction": "auto",
+      "rowIds": [
+        "std-dd3c2002-b463-4730-b910-f18bfcbc75ce"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "We're staying near Shinjuku Station, but we want to spend a day in Kyoto and maybe see Mount Fuji on the way.",
+        "translation": "私たちは新宿駅の近くに泊まりますが、京都で1日過ごして、途中で富士山も見たいと思っています。"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "We're staying near Shinjuku Station, but we want to spend a day in Kyoto and maybe see Mount Fuji on the way.",
+      "translation": "私たちは新宿駅の近くに泊まりますが、京都で1日過ごして、途中で富士山も見たいと思っています。"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

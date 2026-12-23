@@ -1,0 +1,66 @@
+{
+  "id": "ja-plans",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "今度の土曜日、もし時間があったら一緒に映画を見に行きませんか？",
+      "referenceTranslation": "If you have time this Saturday, would you like to go see a movie together?",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "今度の土曜日、もし時間があったら一緒に映画を見に行きませんか？",
+          "translation": "Would you like to go see a movie together this coming Saturday if you have time?"
+        }
+      ],
+      "original": "今度の土曜日、もし時間があったら一緒に映画を見に行きませんか？",
+      "translation": "Would you like to go see a movie together this coming Saturday if you have time?",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the full meaning, polite tone, and invitation of the Japanese source sentence."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0.1,
+      "endSec": 5.8,
+      "durationSec": 5.7,
+      "direction": "auto",
+      "rowIds": [
+        "std-b9ab4c12-655e-4ce8-abef-0881a5693a31"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "今度の土曜日、もし時間があったら一緒に映画を見に行きませんか？",
+        "translation": "Would you like to go see a movie together this coming Saturday if you have time?"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "今度の土曜日、もし時間があったら一緒に映画を見に行きませんか？",
+      "translation": "Would you like to go see a movie together this coming Saturday if you have time?"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

@@ -1,0 +1,66 @@
+{
+  "id": "ja-interjection",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "なるほど。",
+      "referenceTranslation": "I see.",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "なるほど",
+          "translation": "I see."
+        }
+      ],
+      "original": "なるほど",
+      "translation": "I see.",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately translates the Japanese expression and matches the reference exactly."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 1.1,
+      "durationSec": 1.1,
+      "direction": "auto",
+      "rowIds": [
+        "std-3677c7fe-a1a6-4981-94ff-2ed6c594163a"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "なるほど",
+        "translation": "I see."
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "なるほど",
+      "translation": "I see."
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

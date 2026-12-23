@@ -1,0 +1,66 @@
+{
+  "id": "en-apology",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "I'm so sorry I'm late. My train was delayed for almost half an hour.",
+      "referenceTranslation": "遅れてしまって本当にすみません。電車が30分近く遅れてしまって。",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "I'm so sorry I'm late. My train was delayed for almost half an hour.",
+          "translation": "遅くなって本当にすみません。電車が30分近く遅れました。"
+        }
+      ],
+      "original": "I'm so sorry I'm late. My train was delayed for almost half an hour.",
+      "translation": "遅くなって本当にすみません。電車が30分近く遅れました。",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys both the apology for being late and the fact that the train was delayed for almost half an hour, maintaining the polite register of the source."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 4.5,
+      "durationSec": 4.5,
+      "direction": "auto",
+      "rowIds": [
+        "std-c5bfd685-e46e-42c4-a30e-ccd64a52a8cf"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "I'm so sorry I'm late. My train was delayed for almost half an hour.",
+        "translation": "遅くなって本当にすみません。電車が30分近く遅れました。"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "I'm so sorry I'm late. My train was delayed for almost half an hour.",
+      "translation": "遅くなって本当にすみません。電車が30分近く遅れました。"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

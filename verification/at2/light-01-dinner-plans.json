@@ -1,0 +1,260 @@
+{
+  "id": "light-01-dinner-plans",
+  "file": "tests/fixtures/screens/light-01-dinner-plans.png",
+  "theme": "light",
+  "features": [
+    "casual",
+    "consecutive-same-side",
+    "emoji",
+    "emoji-only",
+    "layout-anchor-bottom",
+    "layout-big-emoji",
+    "layout-no-avatars",
+    "layout-scheme-blue",
+    "layout-timestamps-separators",
+    "particles",
+    "time"
+  ],
+  "output": {
+    "gist": "The other person invited the reader to check out a new ramen shop in front of the station this Friday. They agreed to meet at 7:30 in front of the ticket gate.",
+    "messages": [
+      {
+        "speaker": "them",
+        "original": "今週の金曜ってひま？",
+        "english": "Are you free this Friday?"
+      },
+      {
+        "speaker": "them",
+        "original": "駅前に新しいラーメン屋できたらしいよ🍜",
+        "english": "I heard a new ramen shop opened in front of the station 🍜"
+      },
+      {
+        "speaker": "me",
+        "original": "まじで！行きたい",
+        "english": "Seriously! I want to go"
+      },
+      {
+        "speaker": "me",
+        "original": "何時にする？",
+        "english": "What time should we go?"
+      },
+      {
+        "speaker": "them",
+        "original": "7時半とかどうかな？",
+        "english": "How about 7:30?"
+      },
+      {
+        "speaker": "me",
+        "original": "いいね、じゃあ改札前で集合ね",
+        "english": "Sounds good, let's meet in front of the ticket gate then"
+      },
+      {
+        "speaker": "them",
+        "original": "👍👍",
+        "english": "👍👍"
+      }
+    ]
+  },
+  "latencyMs": 0,
+  "checks": {
+    "countOk": true,
+    "expectedCount": 7,
+    "returnedCount": 7,
+    "missing": [],
+    "extra": [],
+    "sideErrors": [],
+    "aggregateAccuracy": 1,
+    "exactOk": true
+  },
+  "messages": [
+    {
+      "index": 1,
+      "expected": {
+        "side": "them",
+        "text": "今週の金曜ってひま？",
+        "referenceEnglish": "Are you free this Friday?"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "今週の金曜ってひま？",
+        "english": "Are you free this Friday?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "今週の金曜ってひま？",
+          "reference": "Are you free this Friday?",
+          "candidate": "Are you free this Friday?"
+        },
+        "pass": true,
+        "reason": "The candidate matches the reference exactly and accurately conveys the meaning and casual tone of the Japanese source."
+      }
+    },
+    {
+      "index": 2,
+      "expected": {
+        "side": "them",
+        "text": "駅前に新しいラーメン屋できたらしいよ🍜",
+        "referenceEnglish": "Apparently a new ramen place opened in front of the station 🍜"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "駅前に新しいラーメン屋できたらしいよ🍜",
+        "english": "I heard a new ramen shop opened in front of the station 🍜"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "駅前に新しいラーメン屋できたらしいよ🍜",
+          "reference": "Apparently a new ramen place opened in front of the station 🍜",
+          "candidate": "I heard a new ramen shop opened in front of the station 🍜"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys all facts, the hearsay nuance of らしいよ, the casual tone, and the emoji."
+      }
+    },
+    {
+      "index": 3,
+      "expected": {
+        "side": "me",
+        "text": "まじで！行きたい",
+        "referenceEnglish": "Seriously? I want to go!"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "まじで！行きたい",
+        "english": "Seriously! I want to go"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "まじで！行きたい",
+          "reference": "Seriously? I want to go!",
+          "candidate": "Seriously! I want to go"
+        },
+        "pass": true,
+        "reason": "The candidate accurately translates the meaning, casual tone, and enthusiasm of the Japanese source."
+      }
+    },
+    {
+      "index": 4,
+      "expected": {
+        "side": "me",
+        "text": "何時にする？",
+        "referenceEnglish": "What time should we go?"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "何時にする？",
+        "english": "What time should we go?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "何時にする？",
+          "reference": "What time should we go?",
+          "candidate": "What time should we go?"
+        },
+        "pass": true,
+        "reason": "The candidate matches the reference exactly and accurately conveys the meaning, casual tone, and question form of the source."
+      }
+    },
+    {
+      "index": 5,
+      "expected": {
+        "side": "them",
+        "text": "7時半とかどうかな？",
+        "referenceEnglish": "How about 7:30 or so?"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "7時半とかどうかな？",
+        "english": "How about 7:30?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "7時半とかどうかな？",
+          "reference": "How about 7:30 or so?",
+          "candidate": "How about 7:30?"
+        },
+        "pass": true,
+        "reason": "The candidate conveys the exact same question, time, and casual tone as the source; omitting the softening particle とか (\"or so\") does not change the core meaning or register."
+      }
+    },
+    {
+      "index": 6,
+      "expected": {
+        "side": "me",
+        "text": "いいね、じゃあ改札前で集合ね",
+        "referenceEnglish": "Sounds good, let's meet in front of the ticket gates then."
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "いいね、じゃあ改札前で集合ね",
+        "english": "Sounds good, let's meet in front of the ticket gate then"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "いいね、じゃあ改札前で集合ね",
+          "reference": "Sounds good, let's meet in front of the ticket gates then.",
+          "candidate": "Sounds good, let's meet in front of the ticket gate then"
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the meaning and casual tone of the source. Using singular 'ticket gate' and omitting the final period do not change the meaning."
+      }
+    },
+    {
+      "index": 7,
+      "expected": {
+        "side": "them",
+        "text": "👍👍",
+        "referenceEnglish": "👍👍 (thumbs up: OK!)"
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "👍👍",
+        "english": "👍👍"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "👍👍",
+          "reference": "👍👍 (thumbs up: OK!)",
+          "candidate": "👍👍"
+        },
+        "pass": true,
+        "reason": "The candidate keeps the thumbs-up emoji unchanged, which conveys the exact same meaning and tone in English as in Japanese."
+      }
+    }
+  ]
+}

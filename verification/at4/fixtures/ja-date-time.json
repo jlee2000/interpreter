@@ -1,0 +1,66 @@
+{
+  "id": "ja-date-time",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "予約は12月24日の木曜日、夜7時半からでお願いします。",
+      "referenceTranslation": "I'd like to book for Thursday, December 24th, starting at 7:30 in the evening, please.",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "予約は12月24日の木曜日夜7時半からでお願いします。",
+          "translation": "I'd like to make a reservation for Thursday, December 24th, starting at 7:30 PM."
+        }
+      ],
+      "original": "予約は12月24日の木曜日夜7時半からでお願いします。",
+      "translation": "I'd like to make a reservation for Thursday, December 24th, starting at 7:30 PM.",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys all facts (reservation, Thursday, December 24th, starting at 7:30 PM) and maintains the polite request register."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 6.02,
+      "durationSec": 6.02,
+      "direction": "auto",
+      "rowIds": [
+        "std-5974a1cc-78ad-4812-8b2e-61fe60e1c5f4"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "予約は12月24日の木曜日夜7時半からでお願いします。",
+        "translation": "I'd like to make a reservation for Thursday, December 24th, starting at 7:30 PM."
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "予約は12月24日の木曜日夜7時半からでお願いします。",
+      "translation": "I'd like to make a reservation for Thursday, December 24th, starting at 7:30 PM."
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

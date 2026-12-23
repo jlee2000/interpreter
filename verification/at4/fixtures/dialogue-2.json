@@ -1,0 +1,311 @@
+{
+  "id": "dialogue-2",
+  "kind": "dialogue",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "Excuse me, do you know how to get to Shibuya Station from here?",
+      "referenceTranslation": "すみません、ここから渋谷駅までの行き方をご存じですか？",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Excuse me, do you know how to get to Shibuya station from here?",
+          "translation": "すみません、ここから渋谷駅への行き方を教えていただけますか？"
+        }
+      ],
+      "original": "Excuse me, do you know how to get to Shibuya station from here?",
+      "translation": "すみません、ここから渋谷駅への行き方を教えていただけますか？",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate naturally and politely conveys the same request for directions to Shibuya Station from here, preserving all facts and the intended meaning."
+      }
+    },
+    {
+      "index": 1,
+      "language": "ja",
+      "text": "渋谷駅ですね。この道をまっすぐ行って、二つ目の信号を右に曲がってください。",
+      "referenceTranslation": "Shibuya Station? Go straight down this road and turn right at the second traffic light.",
+      "calls": [
+        1
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "渋谷駅ですね、この道をまっすぐ行って、2つ目の信号を右に曲がってください。",
+          "translation": "Shibuya Station, right? Go straight down this road and turn right at the second traffic light."
+        }
+      ],
+      "original": "渋谷駅ですね、この道をまっすぐ行って、2つ目の信号を右に曲がってください。",
+      "translation": "Shibuya Station, right? Go straight down this road and turn right at the second traffic light.",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys all facts, directions, and the polite confirmatory tone of the source."
+      }
+    },
+    {
+      "index": 2,
+      "language": "en",
+      "text": "Is it far? Can I walk there?",
+      "referenceTranslation": "遠いですか？歩いて行けますか？",
+      "calls": [
+        2
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Is it far? Can I walk there?",
+          "translation": "遠いですか？歩いて行けますか？"
+        }
+      ],
+      "original": "Is it far? Can I walk there?",
+      "translation": "遠いですか？歩いて行けますか？",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate matches the reference exactly and accurately conveys both questions from the source with appropriate politeness."
+      }
+    },
+    {
+      "index": 3,
+      "language": "ja",
+      "text": "歩いて10分くらいなので、大丈夫だと思いますよ。",
+      "referenceTranslation": "It's about a ten-minute walk, so I think you'll be fine.",
+      "calls": [
+        3
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "歩いて10分くらいなので大丈夫だと思いますよ。",
+          "translation": "I think it's fine because it's about a 10-minute walk."
+        }
+      ],
+      "original": "歩いて10分くらいなので大丈夫だと思いますよ。",
+      "translation": "I think it's fine because it's about a 10-minute walk.",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the meaning and polite, reassuring tone of the Japanese source, including the ten-minute walk duration and the speaker's judgment that it should be fine."
+      }
+    },
+    {
+      "index": 4,
+      "language": "en",
+      "text": "Great, thank you so much for your help.",
+      "referenceTranslation": "助かりました。本当にありがとうございます。",
+      "calls": [
+        4
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Great, thank you so much for your help.",
+          "translation": "素晴らしい、お手伝いいただき本当にありがとうございます。"
+        }
+      ],
+      "original": "Great, thank you so much for your help.",
+      "translation": "素晴らしい、お手伝いいただき本当にありがとうございます。",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the full meaning and polite, appreciative tone of the source. '素晴らしい' is a slightly literal rendering of 'Great' in this context, but it is understandable and does not distort the meaning."
+      }
+    },
+    {
+      "index": 5,
+      "language": "ja",
+      "text": "いえいえ、お気をつけて。",
+      "referenceTranslation": "Not at all. Take care.",
+      "calls": [
+        5
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "いえいえ、お気をつけて。",
+          "translation": "No worries, take care."
+        }
+      ],
+      "original": "いえいえ、お気をつけて。",
+      "translation": "No worries, take care.",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the polite dismissal and farewell of the source, matching the intended meaning and tone."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 4.36,
+      "durationSec": 4.36,
+      "direction": "auto",
+      "rowIds": [
+        "std-8545c73b-195c-43af-9028-25f80b9af32d"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Excuse me, do you know how to get to Shibuya station from here?",
+        "translation": "すみません、ここから渋谷駅への行き方を教えていただけますか？"
+      }
+    },
+    {
+      "index": 1,
+      "startSec": 4.9,
+      "endSec": 12.12,
+      "durationSec": 7.22,
+      "direction": "auto",
+      "rowIds": [
+        "std-e466b514-7d9d-4b4b-a03c-7e3dcb5082e0"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "渋谷駅ですね、この道をまっすぐ行って、2つ目の信号を右に曲がってください。",
+        "translation": "Shibuya Station, right? Go straight down this road and turn right at the second traffic light."
+      }
+    },
+    {
+      "index": 2,
+      "startSec": 12.66,
+      "endSec": 15.04,
+      "durationSec": 2.38,
+      "direction": "auto",
+      "rowIds": [
+        "std-97eaa51f-5a2a-4c64-a8d5-2290757c251f"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Is it far? Can I walk there?",
+        "translation": "遠いですか？歩いて行けますか？"
+      }
+    },
+    {
+      "index": 3,
+      "startSec": 15.54,
+      "endSec": 20.06,
+      "durationSec": 4.52,
+      "direction": "auto",
+      "rowIds": [
+        "std-1e0ba0d9-b906-44f0-ad3b-d33c936ca1ae"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "歩いて10分くらいなので大丈夫だと思いますよ。",
+        "translation": "I think it's fine because it's about a 10-minute walk."
+      }
+    },
+    {
+      "index": 4,
+      "startSec": 20.56,
+      "endSec": 23.28,
+      "durationSec": 2.72,
+      "direction": "auto",
+      "rowIds": [
+        "std-60fabe34-067f-43ac-a367-aa7558031c2d"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Great, thank you so much for your help.",
+        "translation": "素晴らしい、お手伝いいただき本当にありがとうございます。"
+      }
+    },
+    {
+      "index": 5,
+      "startSec": 23.82,
+      "endSec": 25.88,
+      "durationSec": 2.06,
+      "direction": "auto",
+      "rowIds": [
+        "std-edd3bf33-7282-45af-963d-bcf0afcc253f"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "いえいえ、お気をつけて。",
+        "translation": "No worries, take care."
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Excuse me, do you know how to get to Shibuya station from here?",
+      "translation": "すみません、ここから渋谷駅への行き方を教えていただけますか？"
+    },
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "渋谷駅ですね、この道をまっすぐ行って、2つ目の信号を右に曲がってください。",
+      "translation": "Shibuya Station, right? Go straight down this road and turn right at the second traffic light."
+    },
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Is it far? Can I walk there?",
+      "translation": "遠いですか？歩いて行けますか？"
+    },
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "歩いて10分くらいなので大丈夫だと思いますよ。",
+      "translation": "I think it's fine because it's about a 10-minute walk."
+    },
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Great, thank you so much for your help.",
+      "translation": "素晴らしい、お手伝いいただき本当にありがとうございます。"
+    },
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "いえいえ、お気をつけて。",
+      "translation": "No worries, take care."
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

@@ -1,0 +1,66 @@
+{
+  "id": "noise-en",
+  "kind": "noise",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "Excuse me, which way is the subway? Do I turn left at the next corner?",
+      "referenceTranslation": "すみません、地下鉄はどちらですか？次の角を左に曲がればいいですか？",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Excuse me, which way is the subway? Do I turn left at the next corner?",
+          "translation": "すみません、地下鉄はどちらですか？次の角を左に曲がるのですか？"
+        }
+      ],
+      "original": "Excuse me, which way is the subway? Do I turn left at the next corner?",
+      "translation": "すみません、地下鉄はどちらですか？次の角を左に曲がるのですか？",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately preserves all facts, the polite register, and both questions; the phrasing '曲がるのですか' is slightly more literal than the reference's '曲がればいいですか' but remains clear and acceptable."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0.7,
+      "endSec": 5.58,
+      "durationSec": 4.88,
+      "direction": "auto",
+      "rowIds": [
+        "std-eaa1632a-5d7b-421c-a1db-6ffd77d7a5fb"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Excuse me, which way is the subway? Do I turn left at the next corner?",
+        "translation": "すみません、地下鉄はどちらですか？次の角を左に曲がるのですか？"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Excuse me, which way is the subway? Do I turn left at the next corner?",
+      "translation": "すみません、地下鉄はどちらですか？次の角を左に曲がるのですか？"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

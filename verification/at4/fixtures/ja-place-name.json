@@ -1,0 +1,66 @@
+{
+  "id": "ja-place-name",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "東京駅から新幹線に乗って、京都と大阪を回る予定です。",
+      "referenceTranslation": "We're planning to take the bullet train from Tokyo Station and travel around Kyoto and Osaka.",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "東京駅から新幹線に乗って京都と大阪を回る予定です。",
+          "translation": "I plan to take the Shinkansen from Tokyo Station and visit Kyoto and Osaka."
+        }
+      ],
+      "original": "東京駅から新幹線に乗って京都と大阪を回る予定です。",
+      "translation": "I plan to take the Shinkansen from Tokyo Station and visit Kyoto and Osaka.",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately preserves all facts and the neutral statement tone; using 'I' instead of 'We' is completely valid because the Japanese source omits the subject, and 'Shinkansen' and 'visit' convey the intended meaning naturally."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0.08,
+      "endSec": 6.02,
+      "durationSec": 5.94,
+      "direction": "auto",
+      "rowIds": [
+        "std-1545b7d7-469c-4878-bb1a-e5db63113343"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "東京駅から新幹線に乗って京都と大阪を回る予定です。",
+        "translation": "I plan to take the Shinkansen from Tokyo Station and visit Kyoto and Osaka."
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "東京駅から新幹線に乗って京都と大阪を回る予定です。",
+      "translation": "I plan to take the Shinkansen from Tokyo Station and visit Kyoto and Osaka."
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

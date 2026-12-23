@@ -1,0 +1,195 @@
+{
+  "id": "light-07-restaurant-booking",
+  "file": "tests/fixtures/screens/light-07-restaurant-booking.png",
+  "theme": "light",
+  "features": [
+    "consecutive-same-side",
+    "date",
+    "layout-anchor-top",
+    "layout-avatars",
+    "layout-scheme-blue",
+    "layout-timestamps-beside",
+    "numbers",
+    "polite",
+    "price",
+    "time"
+  ],
+  "output": {
+    "gist": "You asked to book a table for 4 at 7:00 PM on December 30. The restaurant confirmed availability and noted that course menus start at 5,800 yen per person (tax included), which you accepted, finalizing the reservation.",
+    "messages": [
+      {
+        "speaker": "me",
+        "original": "こんにちは。12月30日の19時に4名で予約をお願いできますか？",
+        "english": "Hello. Could I make a reservation for 4 people at 7:00 PM on December 30?"
+      },
+      {
+        "speaker": "them",
+        "original": "お問い合わせありがとうございます。12月30日19時、4名様でご予約可能です。",
+        "english": "Thank you for your inquiry. We have availability for 4 people at 7:00 PM on December 30."
+      },
+      {
+        "speaker": "them",
+        "original": "コース料理は1名様5,800円（税込）からご用意しております。",
+        "english": "Our course menus start at 5,800 yen per person (tax included)."
+      },
+      {
+        "speaker": "me",
+        "original": "ありがとうございます。そのコースでお願いします。",
+        "english": "Thank you. We'll go with that course, please."
+      },
+      {
+        "speaker": "them",
+        "original": "かしこまりました。当日はお気をつけてお越しくださいませ。",
+        "english": "Certainly. Please travel safely on the day of your visit."
+      }
+    ]
+  },
+  "latencyMs": 1,
+  "checks": {
+    "countOk": true,
+    "expectedCount": 5,
+    "returnedCount": 5,
+    "missing": [],
+    "extra": [],
+    "sideErrors": [],
+    "aggregateAccuracy": 1,
+    "exactOk": true
+  },
+  "messages": [
+    {
+      "index": 1,
+      "expected": {
+        "side": "me",
+        "text": "こんにちは。12月30日の19時に4名で予約をお願いできますか？",
+        "referenceEnglish": "Hello. Could I make a reservation for 4 people at 7 p.m. on December 30?"
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "こんにちは。12月30日の19時に4名で予約をお願いできますか？",
+        "english": "Hello. Could I make a reservation for 4 people at 7:00 PM on December 30?"
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "こんにちは。12月30日の19時に4名で予約をお願いできますか？",
+          "reference": "Hello. Could I make a reservation for 4 people at 7 p.m. on December 30?",
+          "candidate": "Hello. Could I make a reservation for 4 people at 7:00 PM on December 30?"
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves all facts, the polite tone, and the request format of the source text, differing from the reference only in the formatting of the time."
+      }
+    },
+    {
+      "index": 2,
+      "expected": {
+        "side": "them",
+        "text": "お問い合わせありがとうございます。12月30日19時、4名様でご予約可能です。",
+        "referenceEnglish": "Thank you for your inquiry. A reservation for 4 people at 7 p.m. on December 30 is available."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "お問い合わせありがとうございます。12月30日19時、4名様でご予約可能です。",
+        "english": "Thank you for your inquiry. We have availability for 4 people at 7:00 PM on December 30."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "お問い合わせありがとうございます。12月30日19時、4名様でご予約可能です。",
+          "reference": "Thank you for your inquiry. A reservation for 4 people at 7 p.m. on December 30 is available.",
+          "candidate": "Thank you for your inquiry. We have availability for 4 people at 7:00 PM on December 30."
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves all facts (date, time, party size, and reservation availability) and maintains the polite customer-service tone."
+      }
+    },
+    {
+      "index": 3,
+      "expected": {
+        "side": "them",
+        "text": "コース料理は1名様5,800円（税込）からご用意しております。",
+        "referenceEnglish": "Course meals start from 5,800 yen per person (tax included)."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "コース料理は1名様5,800円（税込）からご用意しております。",
+        "english": "Our course menus start at 5,800 yen per person (tax included)."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "コース料理は1名様5,800円（税込）からご用意しております。",
+          "reference": "Course meals start from 5,800 yen per person (tax included).",
+          "candidate": "Our course menus start at 5,800 yen per person (tax included)."
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves all facts including the price, per-person basis, and tax inclusion, as well as the polite tone."
+      }
+    },
+    {
+      "index": 4,
+      "expected": {
+        "side": "me",
+        "text": "ありがとうございます。そのコースでお願いします。",
+        "referenceEnglish": "Thank you. I'd like that course, please."
+      },
+      "actual": {
+        "speaker": "me",
+        "original": "ありがとうございます。そのコースでお願いします。",
+        "english": "Thank you. We'll go with that course, please."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "ありがとうございます。そのコースでお願いします。",
+          "reference": "Thank you. I'd like that course, please.",
+          "candidate": "Thank you. We'll go with that course, please."
+        },
+        "pass": true,
+        "reason": "The candidate accurately conveys the meaning and polite tone of the Japanese source, and using 'we' instead of 'I' is natural since the subject is omitted in the original."
+      }
+    },
+    {
+      "index": 5,
+      "expected": {
+        "side": "them",
+        "text": "かしこまりました。当日はお気をつけてお越しくださいませ。",
+        "referenceEnglish": "Certainly. Please take care coming to see us on the day."
+      },
+      "actual": {
+        "speaker": "them",
+        "original": "かしこまりました。当日はお気をつけてお越しくださいませ。",
+        "english": "Certainly. Please travel safely on the day of your visit."
+      },
+      "accuracy": 1,
+      "sideOk": true,
+      "verdict": {
+        "rubric": "translation",
+        "payload": {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "source": "かしこまりました。当日はお気をつけてお越しくださいませ。",
+          "reference": "Certainly. Please take care coming to see us on the day.",
+          "candidate": "Certainly. Please travel safely on the day of your visit."
+        },
+        "pass": true,
+        "reason": "The candidate accurately preserves the meaning and polite, formal register of the source text, naturally rendering the Japanese expression for taking care when coming on the day of a visit."
+      }
+    }
+  ]
+}

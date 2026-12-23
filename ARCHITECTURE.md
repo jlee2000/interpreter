@@ -2,7 +2,7 @@
 
 How the app is put together: what talks to what, what happens to audio and text at each step, where the key lives, and what to be careful about. This file changes in the same commit as any change to structure, data flow, configuration or a convention.
 
-Status: written during Milestone 1. Sections marked *planned* describe the contract that modules are being built against; they are rewritten as each module lands.
+Status: describes the code as tagged `v1.0.0`. What was verified, and what was not, is in `REPORT.md`.
 
 ## The shape of it
 

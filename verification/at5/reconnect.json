@@ -1,0 +1,269 @@
+{
+  "socket": "ws (terminate: TCP connection destroyed)",
+  "bar": "5000 ms, applied to every attempt",
+  "cycles": [
+    {
+      "cycle": 1,
+      "bothTranslatingBeforeKill": true,
+      "killT": 10297,
+      "recoverMs": 3573,
+      "recoverMsByTarget": "{\"ja\":3573,\"en\":3572}",
+      "followUp": "ja-question",
+      "followUpTranslated": true,
+      "followUpFirstTranslationMs": 2504,
+      "followUpTranslation": "This is my"
+    },
+    {
+      "cycle": 2,
+      "bothTranslatingBeforeKill": true,
+      "killT": 31902,
+      "recoverMs": 803,
+      "recoverMsByTarget": "{\"ja\":803,\"en\":803}",
+      "followUp": "en-question",
+      "followUpTranslated": true,
+      "followUpFirstTranslationMs": 6459,
+      "followUpTranslation": "東京にはどの"
+    },
+    {
+      "cycle": 3,
+      "bothTranslatingBeforeKill": true,
+      "killT": 62650,
+      "recoverMs": 731,
+      "recoverMsByTarget": "{\"ja\":723,\"en\":731}",
+      "followUp": "ja-small-talk",
+      "followUpTranslated": true,
+      "followUpFirstTranslationMs": 6380,
+      "followUpTranslation": "It's been"
+    }
+  ],
+  "medianMs": 803,
+  "worstMs": 3573,
+  "traces": [
+    {
+      "t": 0,
+      "target": "ja",
+      "what": "attempt",
+      "attempt": 1
+    },
+    {
+      "t": 19,
+      "target": "en",
+      "what": "attempt",
+      "attempt": 1
+    },
+    {
+      "t": 1022,
+      "target": "ja",
+      "what": "race"
+    },
+    {
+      "t": 1022,
+      "target": "ja",
+      "what": "attempt",
+      "attempt": 2
+    },
+    {
+      "t": 1025,
+      "target": "en",
+      "what": "race"
+    },
+    {
+      "t": 1025,
+      "target": "en",
+      "what": "attempt",
+      "attempt": 2
+    },
+    {
+      "t": 4833,
+      "target": "en",
+      "what": "ready",
+      "attempt": 1,
+      "ms": 4813
+    },
+    {
+      "t": 4837,
+      "target": "ja",
+      "what": "ready",
+      "attempt": 1,
+      "ms": 4818
+    },
+    {
+      "t": 10297,
+      "target": "ja",
+      "what": "killed"
+    },
+    {
+      "t": 10298,
+      "target": "en",
+      "what": "killed"
+    },
+    {
+      "t": 10300,
+      "target": "en",
+      "what": "closed",
+      "code": 1006,
+      "reason": "",
+      "ms": 10305
+    },
+    {
+      "t": 10300,
+      "target": "en",
+      "what": "attempt",
+      "attempt": 3
+    },
+    {
+      "t": 10303,
+      "target": "ja",
+      "what": "closed",
+      "code": 1006,
+      "reason": "",
+      "ms": 10304
+    },
+    {
+      "t": 10303,
+      "target": "ja",
+      "what": "attempt",
+      "attempt": 3
+    },
+    {
+      "t": 11302,
+      "target": "en",
+      "what": "race"
+    },
+    {
+      "t": 11303,
+      "target": "en",
+      "what": "attempt",
+      "attempt": 4
+    },
+    {
+      "t": 11307,
+      "target": "ja",
+      "what": "race"
+    },
+    {
+      "t": 11307,
+      "target": "ja",
+      "what": "attempt",
+      "attempt": 4
+    },
+    {
+      "t": 13869,
+      "target": "en",
+      "what": "ready",
+      "attempt": 3,
+      "ms": 3566
+    },
+    {
+      "t": 13870,
+      "target": "ja",
+      "what": "ready",
+      "attempt": 3,
+      "ms": 3564
+    },
+    {
+      "t": 31902,
+      "target": "ja",
+      "what": "killed"
+    },
+    {
+      "t": 31903,
+      "target": "en",
+      "what": "killed"
+    },
+    {
+      "t": 31903,
+      "target": "en",
+      "what": "closed",
+      "code": 1006,
+      "reason": "",
+      "ms": 18034
+    },
+    {
+      "t": 31904,
+      "target": "en",
+      "what": "attempt",
+      "attempt": 5
+    },
+    {
+      "t": 31907,
+      "target": "ja",
+      "what": "closed",
+      "code": 1006,
+      "reason": "",
+      "ms": 18037
+    },
+    {
+      "t": 31907,
+      "target": "ja",
+      "what": "attempt",
+      "attempt": 5
+    },
+    {
+      "t": 32705,
+      "target": "en",
+      "what": "ready",
+      "attempt": 5,
+      "ms": 799
+    },
+    {
+      "t": 32705,
+      "target": "ja",
+      "what": "ready",
+      "attempt": 5,
+      "ms": 797
+    },
+    {
+      "t": 62650,
+      "target": "ja",
+      "what": "killed"
+    },
+    {
+      "t": 62650,
+      "target": "en",
+      "what": "killed"
+    },
+    {
+      "t": 62651,
+      "target": "en",
+      "what": "closed",
+      "code": 1006,
+      "reason": "",
+      "ms": 29946
+    },
+    {
+      "t": 62651,
+      "target": "en",
+      "what": "attempt",
+      "attempt": 6
+    },
+    {
+      "t": 62653,
+      "target": "ja",
+      "what": "closed",
+      "code": 1006,
+      "reason": "",
+      "ms": 29948
+    },
+    {
+      "t": 62654,
+      "target": "ja",
+      "what": "attempt",
+      "attempt": 6
+    },
+    {
+      "t": 63373,
+      "target": "ja",
+      "what": "ready",
+      "attempt": 6,
+      "ms": 718
+    },
+    {
+      "t": 63381,
+      "target": "en",
+      "what": "ready",
+      "attempt": 6,
+      "ms": 728
+    }
+  ]
+}

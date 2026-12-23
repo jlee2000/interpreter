@@ -1,0 +1,66 @@
+{
+  "id": "en-greeting",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "Hi there, it's really nice to meet you. Welcome to Tokyo!",
+      "referenceTranslation": "こんにちは、お会いできて本当にうれしいです。東京へようこそ！",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Hi there. It's really nice to meet you. Welcome to Tokyo.",
+          "translation": "こんにちは。お会いできて本当に嬉しいです。東京へようこそ。"
+        }
+      ],
+      "original": "Hi there. It's really nice to meet you. Welcome to Tokyo.",
+      "translation": "こんにちは。お会いできて本当に嬉しいです。東京へようこそ。",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately translates the entire greeting, preserving the meaning and polite tone, with only minor punctuation differences that are acceptable for speech."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0.02,
+      "endSec": 4.22,
+      "durationSec": 4.2,
+      "direction": "auto",
+      "rowIds": [
+        "std-504ab522-bc1a-4619-96cc-03cc801ff937"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Hi there. It's really nice to meet you. Welcome to Tokyo.",
+        "translation": "こんにちは。お会いできて本当に嬉しいです。東京へようこそ。"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Hi there. It's really nice to meet you. Welcome to Tokyo.",
+      "translation": "こんにちは。お会いできて本当に嬉しいです。東京へようこそ。"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

@@ -1,0 +1,66 @@
+{
+  "id": "en-plans",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "Are you free this Saturday? I was thinking we could get dinner around 7 p.m. and then see a movie.",
+      "referenceTranslation": "今週の土曜日って空いてる？夜7時ごろに晩ごはんを食べて、そのあと映画でも見ようかなと思ってたんだけど。",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Are you free this Saturday? I was thinking we could get dinner around 7:00 p.m. and then see a movie.",
+          "translation": "今週の土曜日は空いていますか？7時頃に夕食をとって、そのあと映画を見に行かないかと思っていました。"
+        }
+      ],
+      "original": "Are you free this Saturday? I was thinking we could get dinner around 7:00 p.m. and then see a movie.",
+      "translation": "今週の土曜日は空いていますか？7時頃に夕食をとって、そのあと映画を見に行かないかと思っていました。",
+      "languageOk": true,
+      "similarity": 0.974,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys all facts from the source—this Saturday, dinner around 7, and seeing a movie afterward—using natural, polite Japanese."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 5.62,
+      "durationSec": 5.62,
+      "direction": "auto",
+      "rowIds": [
+        "std-61d80bb3-a624-424b-b94f-472be5a0dd4a"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Are you free this Saturday? I was thinking we could get dinner around 7:00 p.m. and then see a movie.",
+        "translation": "今週の土曜日は空いていますか？7時頃に夕食をとって、そのあと映画を見に行かないかと思っていました。"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Are you free this Saturday? I was thinking we could get dinner around 7:00 p.m. and then see a movie.",
+      "translation": "今週の土曜日は空いていますか？7時頃に夕食をとって、そのあと映画を見に行かないかと思っていました。"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

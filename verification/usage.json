@@ -1,0 +1,26 @@
+{
+  "generate": {
+    "gemini-3.5-flash-lite": {
+      "requests": 432,
+      "cacheHits": 842,
+      "inputTokens": 253205,
+      "outputTokens": 24006
+    },
+    "gemini-helium": {
+      "requests": 745,
+      "cacheHits": 2467,
+      "inputTokens": 711642,
+      "outputTokens": 125917
+    }
+  },
+  "totalRealRequests": 1177,
+  "live": {
+    "gemini-4-live-translate": {
+      "runs": 13,
+      "wallClockMinutes": 52.07,
+      "sessionMinutes": 104.13
+    }
+  },
+  "totalLiveWallClockMinutes": 52.07,
+  "totalLiveSessionMinutes": 104.13
+}

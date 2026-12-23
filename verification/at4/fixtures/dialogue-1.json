@@ -1,0 +1,262 @@
+{
+  "id": "dialogue-1",
+  "kind": "dialogue",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "いらっしゃいませ。何名様ですか？",
+      "referenceTranslation": "Welcome. How many are in your party?",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "いらっしゃいませ。何名様ですか？",
+          "translation": "Welcome. How many people are in your party?"
+        }
+      ],
+      "original": "いらっしゃいませ。何名様ですか？",
+      "translation": "Welcome. How many people are in your party?",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately and politely conveys the exact meaning of the source, with 'How many people are in your party?' being a natural equivalent to the reference."
+      }
+    },
+    {
+      "index": 1,
+      "language": "en",
+      "text": "Just the two of us. Do you have a table by the window?",
+      "referenceTranslation": "2人です。窓際の席はありますか？",
+      "calls": [
+        1
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Just the two of us. Do you have a table by the window?",
+          "translation": "2人です。窓際の席はありますか？"
+        }
+      ],
+      "original": "Just the two of us. Do you have a table by the window?",
+      "translation": "2人です。窓際の席はありますか？",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate matches the reference exactly, preserving all facts, the question, and the polite tone."
+      }
+    },
+    {
+      "index": 2,
+      "language": "ja",
+      "text": "はい、ございます。こちらへどうぞ。英語のメニューもありますので、お持ちしますね。",
+      "referenceTranslation": "Yes, we do. Right this way, please. We have an English menu too, so I'll bring you one.",
+      "calls": [
+        2
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "はい、ございます。こちらへどうぞ。英語のメニューもありますので、お持ちしますね。",
+          "translation": "Yes, we do. Right this way. We also have an English menu, so I'll bring that for you."
+        }
+      ],
+      "original": "はい、ございます。こちらへどうぞ。英語のメニューもありますので、お持ちしますね。",
+      "translation": "Yes, we do. Right this way. We also have an English menu, so I'll bring that for you.",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately preserves all facts and maintains a polite hospitality register appropriate to the source."
+      }
+    },
+    {
+      "index": 3,
+      "language": "en",
+      "text": "Perfect, thank you. Could we also get some water, please?",
+      "referenceTranslation": "よかった、ありがとうございます。お水もいただけますか？",
+      "calls": [
+        3
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Perfect, thank you. Could we also get some water, please?",
+          "translation": "完璧です、ありがとうございます。お水もいただけますか？"
+        }
+      ],
+      "original": "Perfect, thank you. Could we also get some water, please?",
+      "translation": "完璧です、ありがとうございます。お水もいただけますか？",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the meaning, politeness, and request of the source text. '完璧です' is a slightly more literal rendering of 'Perfect' than the reference's 'よかった', but it is completely natural and clear."
+      }
+    },
+    {
+      "index": 4,
+      "language": "ja",
+      "text": "かしこまりました。すぐにお持ちします。",
+      "referenceTranslation": "Certainly. I'll bring it right away.",
+      "calls": [
+        4
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "かしこまりました。すぐにお持ちします。",
+          "translation": "Understood. I'll bring it right away."
+        }
+      ],
+      "original": "かしこまりました。すぐにお持ちします。",
+      "translation": "Understood. I'll bring it right away.",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately translates the meaning and preserves the polite tone of the Japanese source; 'Understood' is an acceptable rendering of 'かしこまりました'."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 3.02,
+      "durationSec": 3.02,
+      "direction": "auto",
+      "rowIds": [
+        "std-41b5be3b-2914-41e5-81bc-ed9816473f24"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "いらっしゃいませ。何名様ですか？",
+        "translation": "Welcome. How many people are in your party?"
+      }
+    },
+    {
+      "index": 1,
+      "startSec": 3.52,
+      "endSec": 7.12,
+      "durationSec": 3.6,
+      "direction": "auto",
+      "rowIds": [
+        "std-d26e8b43-c05b-4e57-b001-6976d1bf02ae"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Just the two of us. Do you have a table by the window?",
+        "translation": "2人です。窓際の席はありますか？"
+      }
+    },
+    {
+      "index": 2,
+      "startSec": 7.66,
+      "endSec": 13.86,
+      "durationSec": 6.2,
+      "direction": "auto",
+      "rowIds": [
+        "std-6febf241-0a33-421e-aa6e-bb7e7ea8b3b5"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "はい、ございます。こちらへどうぞ。英語のメニューもありますので、お持ちしますね。",
+        "translation": "Yes, we do. Right this way. We also have an English menu, so I'll bring that for you."
+      }
+    },
+    {
+      "index": 3,
+      "startSec": 14.4,
+      "endSec": 18.74,
+      "durationSec": 4.34,
+      "direction": "auto",
+      "rowIds": [
+        "std-e35cc049-fbc3-485a-b39b-f2b1f88cc67b"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Perfect, thank you. Could we also get some water, please?",
+        "translation": "完璧です、ありがとうございます。お水もいただけますか？"
+      }
+    },
+    {
+      "index": 4,
+      "startSec": 19.28,
+      "endSec": 22.32,
+      "durationSec": 3.04,
+      "direction": "auto",
+      "rowIds": [
+        "std-8f144130-21cb-4a12-90ca-7bcecb915c83"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "かしこまりました。すぐにお持ちします。",
+        "translation": "Understood. I'll bring it right away."
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "いらっしゃいませ。何名様ですか？",
+      "translation": "Welcome. How many people are in your party?"
+    },
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Just the two of us. Do you have a table by the window?",
+      "translation": "2人です。窓際の席はありますか？"
+    },
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "はい、ございます。こちらへどうぞ。英語のメニューもありますので、お持ちしますね。",
+      "translation": "Yes, we do. Right this way. We also have an English menu, so I'll bring that for you."
+    },
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Perfect, thank you. Could we also get some water, please?",
+      "translation": "完璧です、ありがとうございます。お水もいただけますか？"
+    },
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "かしこまりました。すぐにお持ちします。",
+      "translation": "Understood. I'll bring it right away."
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

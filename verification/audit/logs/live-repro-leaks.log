@@ -1,0 +1,9 @@
+per kind of cycle, worst case seen right after stop()/error:
+  stop-running      {"cycles":10,"maxTimers":3,"maxMicListeners":0,"maxPlayerListeners":0,"openSockets":0,"lateEvents":0}
+  stop-connecting   {"cycles":10,"maxTimers":4,"maxMicListeners":0,"maxPlayerListeners":0,"openSockets":0,"lateEvents":0}
+  stop-mic-pending  {"cycles":10,"maxTimers":3,"maxMicListeners":0,"maxPlayerListeners":0,"openSockets":0,"lateEvents":0}
+  bad-key           {"cycles":10,"maxTimers":2,"maxMicListeners":0,"maxPlayerListeners":0,"openSockets":0,"lateEvents":0}
+  drop-and-stop     {"cycles":10,"maxTimers":5,"maxMicListeners":0,"maxPlayerListeners":0,"openSockets":0,"lateEvents":0}
+  goaway-and-stop   {"cycles":10,"maxTimers":5,"maxMicListeners":0,"maxPlayerListeners":0,"openSockets":0,"lateEvents":0}
+after all 60 cycles: pending timers 2, mic listeners 0, player listeners 0, sockets not closed 0 of 160
+31 s later: pending timers 0

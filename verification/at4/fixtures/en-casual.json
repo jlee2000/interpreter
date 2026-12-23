@@ -1,0 +1,66 @@
+{
+  "id": "en-casual",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "en",
+      "text": "Dude, I'm starving. Wanna grab some ramen after this?",
+      "referenceTranslation": "ねえ、めっちゃお腹すいた。このあとラーメン食べに行かない？",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "en",
+          "targetLanguage": "ja",
+          "original": "Dude, I'm starving. Want to grab some ramen after this?",
+          "translation": "ねえ、お腹ペコペコなんだけど。この後ラーメン食べに行かない？"
+        }
+      ],
+      "original": "Dude, I'm starving. Want to grab some ramen after this?",
+      "translation": "ねえ、お腹ペコペコなんだけど。この後ラーメン食べに行かない？",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the casual tone, the speaker's extreme hunger, and the invitation to get ramen afterward."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 3.9,
+      "durationSec": 3.9,
+      "direction": "auto",
+      "rowIds": [
+        "std-50cc7540-711e-481f-8ccb-b09a3f0e52e5"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "en",
+        "transcript": "Dude, I'm starving. Want to grab some ramen after this?",
+        "translation": "ねえ、お腹ペコペコなんだけど。この後ラーメン食べに行かない？"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "en",
+      "targetLanguage": "ja",
+      "original": "Dude, I'm starving. Want to grab some ramen after this?",
+      "translation": "ねえ、お腹ペコペコなんだけど。この後ラーメン食べに行かない？"
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

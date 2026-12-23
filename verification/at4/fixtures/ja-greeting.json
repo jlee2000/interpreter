@@ -1,0 +1,66 @@
+{
+  "id": "ja-greeting",
+  "kind": "utterance",
+  "segments": [
+    {
+      "index": 0,
+      "language": "ja",
+      "text": "おはようございます。はじめまして、今日はよろしくお願いします。",
+      "referenceTranslation": "Good morning. Nice to meet you, and thank you in advance for today.",
+      "calls": [
+        0
+      ],
+      "rows": [
+        {
+          "sourceLanguage": "ja",
+          "targetLanguage": "en",
+          "original": "おはようございます。はじめまして。きょうはよろしくお願いします。",
+          "translation": "Good morning. Nice to meet you. I look forward to working with you today."
+        }
+      ],
+      "original": "おはようございます。はじめまして。きょうはよろしくお願いします。",
+      "translation": "Good morning. Nice to meet you. I look forward to working with you today.",
+      "languageOk": true,
+      "similarity": 1,
+      "similarityOk": true,
+      "split": false,
+      "judge": {
+        "pass": true,
+        "reason": "The candidate accurately conveys the greeting, introduction, and polite expression of looking forward to the day's collaboration in a natural English register."
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 5.1,
+      "durationSec": 5.1,
+      "direction": "auto",
+      "rowIds": [
+        "std-6234bf2d-305d-4e9a-a229-da8dd773cdd0"
+      ],
+      "result": {
+        "isSpeech": true,
+        "detectedLanguage": "ja",
+        "transcript": "おはようございます。はじめまして。きょうはよろしくお願いします。",
+        "translation": "Good morning. Nice to meet you. I look forward to working with you today."
+      }
+    }
+  ],
+  "rows": [
+    {
+      "sourceLanguage": "ja",
+      "targetLanguage": "en",
+      "original": "おはようございます。はじめまして。きょうはよろしくお願いします。",
+      "translation": "Good morning. Nice to meet you. I look forward to working with you today."
+    }
+  ],
+  "strayRows": 0,
+  "merges": 0,
+  "rowCountOk": true,
+  "orderOk": true,
+  "notices": [],
+  "errors": [],
+  "failures": []
+}

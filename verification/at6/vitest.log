@@ -1,0 +1,13 @@
+
+ RUN  v5.1.2 <project>
+
+ ✓ tests/at6/gate.test.ts (11 tests) 5ms
+ ✓ tests/at6/standard.test.ts (8 tests) 290ms
+ ✓ tests/at6/live.test.ts (4 tests) 514ms
+
+ Test Files  3 passed (3)
+      Tests  23 passed (23)
+   Start at  01:26:34
+   Duration  587ms (tests 93%, import 3%, transform 3%, worker 1%)
+
+JSON report written to <project>/verification/at6/vitest.json

@@ -1,0 +1,23 @@
+baseline (the evidence run): {
+  rightSession: '36/41',
+  dialogues: '3/3',
+  silence: '2/2',
+  attributedBy: { text: 57, time: 2, none: 0 }
+}
+
+play 1 ja-greeting at 1003 ms: correctSession before = true
+play 75 silence-room 506003..516001 ms: silence.ok before = true
+
+after injecting A, A2, B and C: {
+  rightSession: '36/41',
+  dialogues: '2/3',
+  silence: '2/2',
+  attributedBy: { text: 58, time: 4, none: 1 }
+}
+A wrong-session row with 2 s of speech audio during ja-greeting: attributed none
+  ja-greeting correctSession after = true; its wrongRows = 0; wrongAudioMs = 0
+A2 wrong-session row with 2 s of speech audio during ja-question (play 5): attributed time -> en-greeting#0 (play 3, started 12101 ms)
+  ja-question correctSession before = true, after = true; wrongRows = 0; wrongAudioMs = 0
+B translation-only row with 1.5 s of speech audio inside silence-room: attributed time -> noise-ja#0 (play 73, started 494602 ms)
+C sourced row with 1 s of speech audio inside silence-room: attributed text -> dialogue-1#2 (play 67, started 426622 ms)
+  silence-room silence.ok after = true; rows flagged = 0; audioMs flagged = 0; excused as earlier tail = 5500 ms (was 3000)

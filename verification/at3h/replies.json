@@ -1,0 +1,2027 @@
+[
+  {
+    "id": "ho3-01-accept",
+    "register": "casual",
+    "english": "Yes, I'd love to come to the fireworks festival with you all!",
+    "reply": "うん、みんなと花火大会に行きたい！",
+    "backTranslation": "Yeah, I want to go to the fireworks festival with everyone!",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nうん、みんなと花火大会に行きたい！\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The enthusiastic acceptance and all facts (going to the fireworks festival with everyone) are fully preserved, and the casual wording matches the requested register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The message uses the casual interjection 'うん' and ends in the plain form '行きたい！', with no です/ます or honorific expressions."
+    }
+  },
+  {
+    "id": "ho3-02-decline-reason-two-sentences",
+    "register": "casual",
+    "english": "Thank you so much for the invitation. Unfortunately, I have to work late that evening, so I won't be able to come.",
+    "reply": "誘ってくれてありがとう！残念だけど、その日の夜は仕事が遅くまであるから行けないんだ。",
+    "backTranslation": "Thank you for inviting me! It's unfortunate, but I have work late that night so I can't go.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n誘ってくれてありがとう！残念だけど、その日の夜は仕事が遅くまであるから行けないんだ。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts and speech acts (thanking for the invitation and declining due to working late that evening) are fully preserved with only minor, natural wording differences matching the casual register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The text uses casual set phrases and plain-form endings consistently throughout, such as 「ありがとう」, 「残念だけど」, 「あるから」, and 「行けないんだ」, with no です/ます or honorific expressions."
+    }
+  },
+  {
+    "id": "ho3-03-late-specific-time",
+    "register": "casual",
+    "english": "My bus is stuck in traffic, so I probably won't get there until around 9:50.",
+    "reply": "バスが渋滞に巻き込まれてて、9時50分くらいになりそう",
+    "backTranslation": "The bus is caught in traffic, so I'll probably be there around 9:50.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nバスが渋滞に巻き込まれてて、9時50分くらいになりそう\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The key facts—being delayed by traffic on the bus and arriving around 9:50—and the informational speech act are both preserved accurately."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The text uses the casual contraction 「巻き込まれてて」 and ends with the bare plain form 「なりそう」 with no です/ます or honorifics."
+    }
+  },
+  {
+    "id": "ho3-04-two-options",
+    "register": "casual",
+    "english": "Do you feel like sushi or yakitori for dinner tonight?",
+    "reply": "今夜の晩ご飯、寿司と焼き鳥どっちがいい？",
+    "backTranslation": "For tonight's dinner, do you prefer sushi or yakitori?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n今夜の晩ご飯、寿司と焼き鳥どっちがいい？\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The back-translation preserves the exact question, options (sushi or yakitori), meal (dinner), and time (tonight) with only a minor difference in wording."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence ends with the plain-form adjective 'いい？' and omits polite markers like です/ます, making it natural casual Japanese."
+    }
+  },
+  {
+    "id": "ho3-05-thanks-specific",
+    "register": "casual",
+    "english": "Thank you for driving me all the way to the airport this morning.",
+    "reply": "今朝は空港まで車で送ってくれてありがとう！",
+    "backTranslation": "Thanks for driving me to the airport this morning!",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n今朝は空港まで車で送ってくれてありがとう！\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The back-translation preserves all core facts (who, what, where, when) and the speech act of thanking, with wording adjusted appropriately for a casual register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence uses the plain verb form '送ってくれて' and ends with the casual set phrase 'ありがとう！', with no です/ます or honorific language."
+    }
+  },
+  {
+    "id": "ho3-06-apology-reason",
+    "register": "casual",
+    "english": "Sorry I missed your call, I was on the subway with no signal.",
+    "reply": "電話出れなくてごめん！地下鉄で電波なかった",
+    "backTranslation": "Sorry I couldn't answer the phone! I didn't have a signal on the subway",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n電話出れなくてごめん！地下鉄で電波なかった\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The apology, the missed call, and the reason (being on the subway with no signal) are all accurately preserved, and the casual tone matches the requested register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The message consistently uses casual plain form with the contraction 「出れなくて」, the casual apology 「ごめん！」, and the plain past ending 「なかった」 with no です/ます or honorifics."
+    }
+  },
+  {
+    "id": "ho3-07-reschedule",
+    "register": "casual",
+    "english": "Can we switch our museum visit to Sunday at 11 a.m. instead?",
+    "reply": "ミュージアムの訪問、日曜日の午前11時に変えられる？",
+    "backTranslation": "Can we change the museum visit to Sunday at 11:00 AM?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nミュージアムの訪問、日曜日の午前11時に変えられる？\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The back-translation preserves the exact request, event (museum visit), day (Sunday), and time (11 a.m.)."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence ends with the plain-form verb '変えられる？' with no です/ます or honorific language, making it natural casual speech (タメ口)."
+    }
+  },
+  {
+    "id": "ho3-08-recommendation",
+    "register": "casual",
+    "english": "Can you recommend a quiet café around here where I could get some work done?",
+    "reply": "この辺で仕事ができる静かなカフェでおすすめある？",
+    "backTranslation": "Do you have any recommendations for a quiet cafe around here where I can work?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nこの辺で仕事ができる静かなカフェでおすすめある？\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The back-translation preserves all facts (quiet café, nearby location, place to work) and the original speech act of asking for a recommendation."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence ends with the plain-form verb 「ある？」, with no です/ます endings or honorific/humble expressions, which is natural casual Japanese."
+    }
+  },
+  {
+    "id": "ho3-09-booking-party-size",
+    "register": "casual",
+    "english": "Could we get a table for five at 6 p.m., preferably by the window?",
+    "reply": "18時に5人分の席を予約できる？できれば窓際がいいんだけど",
+    "backTranslation": "Can you reserve a table for 5 people at 6:00 PM? If possible, I'd like a window seat.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n18時に5人分の席を予約できる？できれば窓際がいいんだけど\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts (table for five, 6 p.m., window seat preference) and the request speech act are accurately preserved."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The text consistently uses casual plain form endings (「予約できる？」「いいんだけど」) with no です/ます or honorific/humble expressions."
+    }
+  },
+  {
+    "id": "ho3-10-compliment-food",
+    "register": "casual",
+    "english": "Your homemade curry was honestly the best I've ever had.",
+    "reply": "手作りのカレー、マジで今まで食べた中で一番美味しかった！",
+    "backTranslation": "The homemade curry was seriously the best I've ever had in my life!",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n手作りのカレー、マジで今まで食べた中で一番美味しかった！\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The compliment and all key meaning are preserved; the shift from 'your' to 'the' and 'honestly' to 'seriously ... in my life!' are minor wording variations that fit the casual register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The message ends in the plain past adjective form 「美味しかった！」 and uses casual vocabulary like 「マジで」, with no polite or honorific forms."
+    }
+  },
+  {
+    "id": "ho3-11-rephrase",
+    "register": "casual",
+    "english": "Sorry, could you say that again using simpler words?",
+    "reply": "ごめん、もう一回簡単な言葉で言ってくれる？",
+    "backTranslation": "Sorry, can you say it again in simple words?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nごめん、もう一回簡単な言葉で言ってくれる？\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The back-translation preserves the apology, the request to repeat, and the meaning of using simpler words; the shift from 'could' to 'can' and 'simpler' to 'simple' fits the casual register without changing the message."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The text uses the casual set phrase \"ごめん\" and ends with the plain-form request \"言ってくれる？\" with no です/ます or honorific forms."
+    }
+  },
+  {
+    "id": "ho3-12-price-quantity",
+    "register": "casual",
+    "english": "I'll take two boxes of the matcha cookies, so that's 2,400 yen in total, right?",
+    "reply": "抹茶クッキー2箱買うね、合わせて2,400円で合ってる？",
+    "backTranslation": "I'll buy 2 boxes of matcha cookies, right, that's a total of 2,400 yen?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n抹茶クッキー2箱買うね、合わせて2,400円で合ってる？\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts (two boxes of matcha cookies, 2,400 yen total) and the speech act (stating the purchase and confirming the price) are fully preserved."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The message consistently uses casual plain form with '買うね' and the contracted '合ってる？', with no です/ます or honorific expressions."
+    }
+  },
+  {
+    "id": "ho3-13-very-short",
+    "register": "casual",
+    "english": "Wow, congrats!",
+    "reply": "わあ、おめでとう！",
+    "backTranslation": "Wow, congratulations!",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nわあ、おめでとう！\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The back-translation preserves the exact meaning and congratulatory speech act of the original message, with only the trivial expansion of 'congrats' to 'congratulations'."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The message uses the casual interjection 'わあ' and the plain set phrase 'おめでとう' without 'ございます' or any です/ます endings."
+    }
+  },
+  {
+    "id": "ho3-14-idiom",
+    "register": "casual",
+    "english": "I'm feeling a bit under the weather, so I think I'll stay in tonight.",
+    "reply": "ちょっと体調悪いから、今夜は家でゆっくりするね。",
+    "backTranslation": "I'm feeling a bit unwell, so I'll take it easy at home tonight.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nちょっと体調悪いから、今夜は家でゆっくりするね。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The idiom 'under the weather' is accurately conveyed as 'unwell,' and the intent to stay home tonight is fully preserved with only minor, natural phrasing differences."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The message uses plain form throughout, including 悪いから and the ending ゆっくりするね, with no です/ます or honorific forms."
+    }
+  },
+  {
+    "id": "ho3-15-careful-polite",
+    "register": "casual",
+    "english": "I'm sorry to bother you, but would it be all right if I left my suitcase with you until this evening?",
+    "reply": "悪いんだけど、今日の夕方までスーツケースを預かってもらえない？",
+    "backTranslation": "Sorry to bother you, but could you hold onto my suitcase until this evening?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n悪いんだけど、今日の夕方までスーツケースを預かってもらえない？\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The apology, the request to leave the suitcase with the recipient, and the timeframe ('until this evening') are all faithfully preserved with equivalent meaning."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The text uses natural casual phrasing (悪いんだけど) and ends in the plain negative question form (預かってもらえない？) with no です/ます endings or honorifics."
+    }
+  },
+  {
+    "id": "ho3-01-accept",
+    "register": "polite",
+    "english": "Yes, I'd love to come to the fireworks festival with you all!",
+    "reply": "はい、みなさんと一緒に花火大会に行きたいです！",
+    "backTranslation": "Yes, I want to go to the fireworks festival together with everyone!",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nはい、みなさんと一緒に花火大会に行きたいです！\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The acceptance, event (fireworks festival), and group (you all / everyone) are all preserved accurately."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence ends in the polite です form ('行きたいです！') and uses natural, friendly polite phrasing without heavy honorifics."
+    }
+  },
+  {
+    "id": "ho3-02-decline-reason-two-sentences",
+    "register": "polite",
+    "english": "Thank you so much for the invitation. Unfortunately, I have to work late that evening, so I won't be able to come.",
+    "reply": "お誘いいただきありがとうございます。残念ながらその日の夜は遅くまで仕事がありますので、行くことができません。",
+    "backTranslation": "Thank you for inviting me. Unfortunately I have work until late on that night, so I cannot go.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nお誘いいただきありがとうございます。残念ながらその日の夜は遅くまで仕事がありますので、行くことができません。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The back-translation preserves all key facts and speech acts: thanking for the invitation, explaining the need to work late that evening, and declining to attend."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The text consistently uses standard です/ます polite endings (ありがとうございます, あります, できません) without plain-form endings or heavy honorific constructions; お誘いいただきありがとうございます is a standard polite set phrase."
+    }
+  },
+  {
+    "id": "ho3-03-late-specific-time",
+    "register": "polite",
+    "english": "My bus is stuck in traffic, so I probably won't get there until around 9:50.",
+    "reply": "バスが渋滞に巻き込まれていて、9時50分頃の到着になりそうです。",
+    "backTranslation": "The bus is caught in traffic, so I will likely arrive around 9:50.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nバスが渋滞に巻き込まれていて、9時50分頃の到着になりそうです。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts and the meaning are preserved: the bus being delayed in traffic and the estimated arrival around 9:50."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence ends naturally in polite です/ます form (なりそうです) with no plain-form endings or heavy honorific/humble constructions."
+    }
+  },
+  {
+    "id": "ho3-04-two-options",
+    "register": "polite",
+    "english": "Do you feel like sushi or yakitori for dinner tonight?",
+    "reply": "今夜の夕食は寿司と焼き鳥のどちらがいいですか？",
+    "backTranslation": "Would you prefer sushi or yakitori for dinner tonight?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n今夜の夕食は寿司と焼き鳥のどちらがいいですか？\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The back-translation preserves all facts (sushi, yakitori, dinner, tonight) and the question speech act, with a natural polite phrasing."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence ends with the standard polite form 「いいですか？」 (です/ます form) and uses no plain-form endings or heavy honorifics."
+    }
+  },
+  {
+    "id": "ho3-05-thanks-specific",
+    "register": "polite",
+    "english": "Thank you for driving me all the way to the airport this morning.",
+    "reply": "今朝は空港まで車で送ってくれてありがとうございました。",
+    "backTranslation": "Thank you for driving me to the airport this morning.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n今朝は空港まで車で送ってくれてありがとうございました。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The speech act of thanking and all core facts (driving the speaker to the airport this morning) are preserved; only the minor emphasis of 'all the way' was omitted."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence ends with the polite form 「ありがとうございました」 and uses natural 丁寧語 without heavy honorific or humble constructions."
+    }
+  },
+  {
+    "id": "ho3-06-apology-reason",
+    "register": "polite",
+    "english": "Sorry I missed your call, I was on the subway with no signal.",
+    "reply": "電話に出られずすみませんでした。地下鉄に乗っていて電波がありませんでした。",
+    "backTranslation": "Sorry I couldn't answer the phone. I was on the subway and had no signal.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n電話に出られずすみませんでした。地下鉄に乗っていて電波がありませんでした。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts and the apology are preserved accurately, with 'missed your call' naturally rendered as 'couldn't answer the phone'."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The text consistently uses standard polite (丁寧語) sentence endings ('すみませんでした' and 'ありませんでした') with no plain-form endings or heavy honorifics."
+    }
+  },
+  {
+    "id": "ho3-07-reschedule",
+    "register": "polite",
+    "english": "Can we switch our museum visit to Sunday at 11 a.m. instead?",
+    "reply": "ミュージアムの訪問を日曜日の午前11時に変更できますか？",
+    "backTranslation": "Can we change the museum visit to Sunday at 11:00 AM?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nミュージアムの訪問を日曜日の午前11時に変更できますか？\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The back-translation preserves all key facts (museum visit, Sunday, 11 a.m.) and the speech act (a request/question to reschedule)."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence ends with the standard polite form 「できますか？」 and contains no plain-form endings or heavy honorific/humble constructions."
+    }
+  },
+  {
+    "id": "ho3-08-recommendation",
+    "register": "polite",
+    "english": "Can you recommend a quiet café around here where I could get some work done?",
+    "reply": "この近くで、仕事ができる静かなカフェを教えていただけますか。",
+    "backTranslation": "Could you tell me a quiet cafe near here where I can work?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nこの近くで、仕事ができる静かなカフェを教えていただけますか。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts and the speech act are preserved; asking to 'tell me' a quiet cafe near here to work conveys the exact same request as asking to 'recommend' one around here to get some work done."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence uses the polite request ending「教えていただけますか」, which is natural and acceptable in the polite (丁寧語) register without being dominated by heavy honorifics."
+    }
+  },
+  {
+    "id": "ho3-09-booking-party-size",
+    "register": "polite",
+    "english": "Could we get a table for five at 6 p.m., preferably by the window?",
+    "reply": "午後6時に5人分の席を予約できますか。できれば窓際がいいです。",
+    "backTranslation": "Can I reserve a table for 5 people at 6 PM? If possible, I would like a window seat.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n午後6時に5人分の席を予約できますか。できれば窓際がいいです。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts (table for five, 6 p.m., window seat preference) and the request speech act are accurately preserved. The shift from 'we' to 'I' is a minor wording difference that does not affect the meaning of reserving a table for 5 people."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "Both sentences consistently use standard polite です/ます endings (「予約できますか」「いいです」) with no plain-form endings or heavy honorifics."
+    }
+  },
+  {
+    "id": "ho3-10-compliment-food",
+    "register": "polite",
+    "english": "Your homemade curry was honestly the best I've ever had.",
+    "reply": "手作りのカレー、正直今まで食べた中で一番美味しかったです。",
+    "backTranslation": "To be honest, the homemade curry was the most delicious thing I've ever eaten.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n手作りのカレー、正直今まで食べた中で一番美味しかったです。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts and the compliment are preserved; dropping the possessive 'your' for 'the' is natural in translation and clear from context, and 'most delicious thing I've ever eaten' accurately captures 'the best I've ever had'."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence ends with the standard polite form '美味しかったです', with no plain-form endings or heavy honorifics, making it natural and consistent polite Japanese."
+    }
+  },
+  {
+    "id": "ho3-11-rephrase",
+    "register": "polite",
+    "english": "Sorry, could you say that again using simpler words?",
+    "reply": "すみません、もっと簡単な言葉で言い直していただけますか。",
+    "backTranslation": "Sorry, could you rephrase that in simpler words?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nすみません、もっと簡単な言葉で言い直していただけますか。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "Both the apology and the polite request to repeat what was said using simpler words are accurately preserved with no change in meaning or facts."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence ends in the polite request form 「いただけますか」, which is natural in 丁寧語; the rule explicitly notes that one such humble request phrase is acceptable in polite register."
+    }
+  },
+  {
+    "id": "ho3-12-price-quantity",
+    "register": "polite",
+    "english": "I'll take two boxes of the matcha cookies, so that's 2,400 yen in total, right?",
+    "reply": "抹茶クッキーを2箱ください。合計で2,400円ですよね？",
+    "backTranslation": "Please give me 2 boxes of matcha cookies. The total is 2,400 yen, right?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n抹茶クッキーを2箱ください。合計で2,400円ですよね？\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts (two boxes of matcha cookies, 2,400 yen total) and the speech act (ordering and confirming the price) are accurately preserved."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "Both sentences use consistent polite (丁寧語) endings: \"ください\" and \"ですよね？\", with no plain-form endings or heavy honorifics."
+    }
+  },
+  {
+    "id": "ho3-13-very-short",
+    "register": "polite",
+    "english": "Wow, congrats!",
+    "reply": "わあ、おめでとうございます！",
+    "backTranslation": "Wow, congratulations!",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nわあ、おめでとうございます！\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The back-translation preserves the exact meaning and exclamation, with only a slight expansion of 'congrats' to 'congratulations' matching the polite register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The message uses the standard polite set expression 'おめでとうございます！', which is natural and appropriate for the polite (丁寧語) register."
+    }
+  },
+  {
+    "id": "ho3-14-idiom",
+    "register": "polite",
+    "english": "I'm feeling a bit under the weather, so I think I'll stay in tonight.",
+    "reply": "ちょっと体調が悪いので、今夜は家でゆっくりします。",
+    "backTranslation": "I am feeling a bit unwell, so I will take it easy at home tonight.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nちょっと体調が悪いので、今夜は家でゆっくりします。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The idiom 'under the weather' is accurately rendered as 'unwell,' and 'stay in tonight' keeps its core meaning as 'take it easy at home tonight.' All facts and the intent to stay home are preserved."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence uses natural polite form (丁寧語) ending with 「ゆっくりします」, with no plain-form endings or heavy honorifics."
+    }
+  },
+  {
+    "id": "ho3-15-careful-polite",
+    "register": "polite",
+    "english": "I'm sorry to bother you, but would it be all right if I left my suitcase with you until this evening?",
+    "reply": "すみませんが、今日の夕方までスーツケースを預かっていただけますか。",
+    "backTranslation": "Excuse me, but would you mind holding my suitcase until this evening?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nすみませんが、今日の夕方までスーツケースを預かっていただけますか。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The back-translation preserves the polite request and all key facts: leaving the suitcase with the recipient until this evening."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence uses natural polite form (丁寧語) ending in 「預かっていただけますか」 with the light opener 「すみませんが」. A single polite request phrase like 「いただけますか」 is explicitly acceptable in the polite register and is not heavy formal keigo."
+    }
+  },
+  {
+    "id": "ho3-01-accept",
+    "register": "formal",
+    "english": "Yes, I'd love to come to the fireworks festival with you all!",
+    "reply": "はい、皆様とご一緒に花火大会にぜひ伺いたく存じます。",
+    "backTranslation": "Yes, I would definitely like to attend the fireworks festival with everyone.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nはい、皆様とご一緒に花火大会にぜひ伺いたく存じます。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The meaning, speech act (acceptance), and all facts (attending the fireworks festival with everyone) are fully preserved, with the wording shift matching the formal register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The text consistently uses formal honorific and humble language, including '皆様', 'ご一緒に', and the humble ending '伺いたく存じます'."
+    }
+  },
+  {
+    "id": "ho3-02-decline-reason-two-sentences",
+    "register": "formal",
+    "english": "Thank you so much for the invitation. Unfortunately, I have to work late that evening, so I won't be able to come.",
+    "reply": "ご招待いただき誠にありがとうございます。誠に残念ながら、その日の夕方は仕事が遅くまでありますので、伺うことができません。",
+    "backTranslation": "Thank you very much for inviting me. I am very sorry, but I have work late into the evening on that day, so I cannot attend.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nご招待いただき誠にありがとうございます。誠に残念ながら、その日の夕方は仕事が遅くまでありますので、伺うことができません。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts and speech acts (thanking for the invitation, declining due to working late that evening) are fully preserved, and the slightly more formal phrasing matches the requested register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The message uses formal expressions and humble language appropriately, including ご招待いただき, 誠にありがとうございます, and 伺うことができません."
+    }
+  },
+  {
+    "id": "ho3-03-late-specific-time",
+    "register": "formal",
+    "english": "My bus is stuck in traffic, so I probably won't get there until around 9:50.",
+    "reply": "乗っておりますバスが渋滞に巻き込まれておりますため、到着が9時50分頃になる見込みでございます。",
+    "backTranslation": "Since the bus I am riding is caught in a traffic jam, my arrival is expected to be around 9:50.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n乗っておりますバスが渋滞に巻き込まれておりますため、到着が9時50分頃になる見込みでございます。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts (bus stuck in traffic, estimated arrival around 9:50) and the uncertainty are accurately preserved, with wording appropriately shifted to a formal register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The message uses humble/polite forms consistently throughout, such as 「乗っております」, 「巻き込まれておりますため」, and the formal ending 「見込みでございます」."
+    }
+  },
+  {
+    "id": "ho3-04-two-options",
+    "register": "formal",
+    "english": "Do you feel like sushi or yakitori for dinner tonight?",
+    "reply": "今夜の夕食は、お寿司となるとり料理のどちらになさいますか。",
+    "backTranslation": "For tonight's dinner, which will it be, sushi or chicken dishes?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n今夜の夕食は、お寿司となるとり料理のどちらになさいますか。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": false,
+      "reason": "The specific dish 'yakitori' (Japanese skewered chicken) was changed to the much broader and inaccurate 'chicken dishes', losing a key fact from the original message."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence uses the honorific verb なさいますか (尊敬語 for する) along with the honorific prefix in お寿司, making it consistently formal (敬語)."
+    }
+  },
+  {
+    "id": "ho3-05-thanks-specific",
+    "register": "formal",
+    "english": "Thank you for driving me all the way to the airport this morning.",
+    "reply": "今朝は空港までわざわざお送りいただき、誠にありがとうございました。",
+    "backTranslation": "Thank you very much for taking the trouble to drive me all the way to the airport this morning.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n今朝は空港までわざわざお送りいただき、誠にありがとうございました。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The core message, facts (driving to the airport this morning), and speech act (thanking) are fully preserved, with the added phrasing 'very much' and 'taking the trouble to' fitting the requested formal register as natural politeness."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The message uses the humble form 'お送りいただき' (receiving the favor of being sent off) and the formal expression of gratitude '誠にありがとうございました', which is consistent and appropriate for the formal register."
+    }
+  },
+  {
+    "id": "ho3-06-apology-reason",
+    "register": "formal",
+    "english": "Sorry I missed your call, I was on the subway with no signal.",
+    "reply": "お電話に出られず大変申し訳ございませんでした。地下鉄に乗車中で電波が届きませんでした。",
+    "backTranslation": "I am terribly sorry I was unable to answer your phone call. I was riding the subway and had no signal.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nお電話に出られず大変申し訳ございませんでした。地下鉄に乗車中で電波が届きませんでした。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts (missing the call, being on the subway, having no signal) and the speech act (apology) are accurately preserved, with appropriate formal phrasing."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The text uses the formal humble/honorific expression 'お電話に出られず大変申し訳ございませんでした' and consistently maintains polite formal endings ('ませんでした') throughout."
+    }
+  },
+  {
+    "id": "ho3-07-reschedule",
+    "register": "formal",
+    "english": "Can we switch our museum visit to Sunday at 11 a.m. instead?",
+    "reply": "ミュージアムの訪問を日曜日午前11時に変更していただけますでしょうか。",
+    "backTranslation": "Would it be possible to change the museum visit to Sunday at 11:00 AM?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nミュージアムの訪問を日曜日午前11時に変更していただけますでしょうか。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts (museum visit, Sunday, 11 a.m.) and the speech act (a request/question to reschedule) are preserved, and the slight shift in phrasing matches the formal register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The text uses the humble/formal request construction 「変更していただけますでしょうか。」 which is standard formal Japanese (敬語) appropriate for a customer or superior."
+    }
+  },
+  {
+    "id": "ho3-08-recommendation",
+    "register": "formal",
+    "english": "Can you recommend a quiet café around here where I could get some work done?",
+    "reply": "この辺りで作業ができる静かなカフェをお教えいただけますでしょうか。",
+    "backTranslation": "Could you please tell me a quiet cafe around here where I can work?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nこの辺りで作業ができる静かなカフェをお教えいただけますでしょうか。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The back-translation preserves all facts (a quiet café nearby for working) and the speech act (a polite request), with wording that fits the formal register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence uses the formal honorific/humble request ending 「お教えいただけますでしょうか。」 with no plain-form endings, which is appropriate 敬語 for addressing a customer or superior."
+    }
+  },
+  {
+    "id": "ho3-09-booking-party-size",
+    "register": "formal",
+    "english": "Could we get a table for five at 6 p.m., preferably by the window?",
+    "reply": "午後6時に5名分のテーブルをお願いできますでしょうか。できれば窓際のお席が希望です。",
+    "backTranslation": "Could I ask for a table for 5 people at 6 PM? If possible, a window seat is preferred.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n午後6時に5名分のテーブルをお願いできますでしょうか。できれば窓際のお席が希望です。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts (table for five, 6 p.m., window seat preference) and the request speech act are accurately preserved, with only minor wording changes appropriate for the formal register."
+    },
+    "register_": {
+      "pass": false,
+      "reason": "The text is mostly standard polite (丁寧語) rather than formal keigo: it uses 「お願いできますでしょうか」 and 「希望です」 instead of humble or honorific forms such as 「いただけますでしょうか」 or 「希望いたします／ございます」."
+    }
+  },
+  {
+    "id": "ho3-10-compliment-food",
+    "register": "formal",
+    "english": "Your homemade curry was honestly the best I've ever had.",
+    "reply": "手作りのカレーは、正直に申し上げてこれまでいただいた中で最高のお味でした。",
+    "backTranslation": "To be completely honest, the homemade curry was the best-tasting one I have ever had.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n手作りのカレーは、正直に申し上げてこれまでいただいた中で最高のお味でした。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The meaning and compliment are preserved, though the pronoun 'your' was dropped in favor of 'the'. In context of sending this to someone, the recipient would still understand it refers to their curry."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence consistently uses appropriate humble and honorific expressions such as 「申し上げて」, 「いただいた」, and 「お味」, paired with the polite ending 「でした」."
+    }
+  },
+  {
+    "id": "ho3-11-rephrase",
+    "register": "formal",
+    "english": "Sorry, could you say that again using simpler words?",
+    "reply": "恐れ入りますが、もっと分かりやすい言葉で言い換えていただけますでしょうか。",
+    "backTranslation": "I apologize, but would it be possible to rephrase it in easier-to-understand words?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n恐れ入りますが、もっと分かりやすい言葉で言い換えていただけますでしょうか。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "Both the apology and the request to repeat/rephrase in simpler words are fully preserved, and the formal phrasing matches the requested register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The message uses the formal cushion phrase 「恐れ入りますが」 and ends with the polite humble request 「言い換えていただけますでしょうか」, consistently employing appropriate 敬語."
+    }
+  },
+  {
+    "id": "ho3-12-price-quantity",
+    "register": "formal",
+    "english": "I'll take two boxes of the matcha cookies, so that's 2,400 yen in total, right?",
+    "reply": "抹茶クッキーを2箱いただきますので、合計で2,400円になりますでしょうか。",
+    "backTranslation": "Since I will take 2 boxes of matcha cookies, will it be 2,400 yen in total?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n抹茶クッキーを2箱いただきますので、合計で2,400円になりますでしょうか。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "All facts (two boxes of matcha cookies and 2,400 yen total) and the speech act (stating the order and asking for confirmation of the price) are fully preserved."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The sentence uses the humble verb いただきます and the polite/formal question ending になりますでしょうか consistently throughout, which fits the requested formal (敬語) register."
+    }
+  },
+  {
+    "id": "ho3-13-very-short",
+    "register": "formal",
+    "english": "Wow, congrats!",
+    "reply": "おめでとうございます。",
+    "backTranslation": "Congratulations.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\nおめでとうございます。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The speech act of congratulating is fully preserved, and dropping the casual interjection 'Wow' and exclamation mark is appropriate for the requested formal register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The message uses the formal set expression 「おめでとうございます。」 with the polite-honorific ending ございます, which is appropriate for a very short text with no other verb opportunities."
+    }
+  },
+  {
+    "id": "ho3-14-idiom",
+    "register": "formal",
+    "english": "I'm feeling a bit under the weather, so I think I'll stay in tonight.",
+    "reply": "少し体調が優れませんので、今夜は自宅にこもっております。",
+    "backTranslation": "I am feeling a little unwell, so I am staying cooped up at home tonight.",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n少し体調が優れませんので、今夜は自宅にこもっております。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The idiom 'under the weather' is accurately conveyed as 'unwell', and all core facts and intent (feeling slightly sick and staying home tonight) are preserved despite the slightly heavier wording of 'cooped up'."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The text uses the humble verb おります (from おる) in こもっております alongside the formal phrasing 体調が優れませんので, consistently maintaining the formal 敬語 register."
+    }
+  },
+  {
+    "id": "ho3-15-careful-polite",
+    "register": "formal",
+    "english": "I'm sorry to bother you, but would it be all right if I left my suitcase with you until this evening?",
+    "reply": "恐れ入りますが、本日の夕方までスーツケースをお預かりいただくことは可能でしょうか。",
+    "backTranslation": "I am terribly sorry, but would it be possible for you to hold onto my suitcase until this evening?",
+    "backTranslationRequest": {
+      "model": "gemini-3.5-flash-lite",
+      "system": "You are an independent checker. Translate a Japanese chat message into English so that the person about to send it can see exactly what it says.\n- Translate what the text actually says, not what its writer probably meant. If it is odd, wrong, rude, unclear or ambiguous, the translation is odd, wrong, rude, unclear or ambiguous in the same way: the point is to catch mistakes before the message is sent.\n- It is a chat message, usually a reply in a conversation: translate set phrases by what they do there (agreeing, accepting, declining, thanking, apologising), the way a English speaker would say it in a reply. A short approving reaction reads as agreement (\"Great!\", \"That works!\"), not as a remark about something.\n- Where the text leaves a person unstated, choose the reading the text most naturally implies, and do not add people it does not imply: with no sign of a group, the writer is \"I\" and \"me\".\n- Keep every fact exactly: numbers, times, dates, prices, quantities, names and places, and the type of each sentence (question, request, statement, thanks, apology).\n- Show the level of politeness through plain English wording, as a English speaker would show it (a very polite request reads like \"Would it be possible to...\", a blunt one reads blunt). Do not label the register or add notes.\n- Translate idioms and set phrases by their meaning in English.\n- \"english\" holds only the translation.",
+      "parts": [
+        {
+          "text": "The message, between the <message> tags:\n<message>\n恐れ入りますが、本日の夕方までスーツケースをお預かりいただくことは可能でしょうか。\n</message>"
+        }
+      ],
+      "responseSchema": {
+        "type": "object",
+        "properties": {
+          "english": {
+            "type": "string",
+            "description": "Only the translation."
+          }
+        },
+        "required": [
+          "english"
+        ]
+      },
+      "maxOutputTokens": 2048,
+      "thinking": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "independence": {
+      "ok": true,
+      "leaked": [],
+      "holdsReply": true
+    },
+    "equivalence": {
+      "pass": true,
+      "reason": "The back-translation preserves all facts (leaving the suitcase until this evening) and the polite request speech act, with phrasing appropriate for the formal register."
+    },
+    "register_": {
+      "pass": true,
+      "reason": "The message appropriately uses formal honorific and humble expressions such as 「恐れ入りますが」 and 「お預かりいただく」, ending with the formal polite construction 「可能でしょうか」."
+    }
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "fixtures": [
+    "light-01-dinner-plans",
+    "dark-02-running-late"
+  ],
+  "output": {
+    "gist": "The two friends make plans to visit a new ramen shop on Friday at 7:30, meeting at the station ticket gates. Later, the reader is running about 10 minutes late due to a train delay, so the friend goes inside to a window seat and reassures them not to rush.",
+    "messages": [
+      {
+        "speaker": "them",
+        "original": "今週の金曜ってひま？",
+        "english": "Are you free this Friday?"
+      },
+      {
+        "speaker": "them",
+        "original": "駅前に新しいラーメン屋できたらしいよ🍜",
+        "english": "I heard a new ramen shop opened in front of the station🍜"
+      },
+      {
+        "speaker": "me",
+        "original": "まじで！行きたい",
+        "english": "Really! I want to go"
+      },
+      {
+        "speaker": "me",
+        "original": "何時にする？",
+        "english": "What time should we make it?"
+      },
+      {
+        "speaker": "them",
+        "original": "7時半とかどうかな？",
+        "english": "How about 7:30?"
+      },
+      {
+        "speaker": "me",
+        "original": "いいね、じゃあ改札前で集合ね",
+        "english": "Sounds good, let's meet in front of the ticket gates then"
+      },
+      {
+        "speaker": "them",
+        "original": "👍👍",
+        "english": "👍👍"
+      },
+      {
+        "speaker": "me",
+        "original": "ごめん、電車が遅れてて10分くらい遅れそう🙏",
+        "english": "Sorry, my train is delayed so I'll probably be about 10 minutes late🙏"
+      },
+      {
+        "speaker": "them",
+        "original": "了解！",
+        "english": "Got it!"
+      },
+      {
+        "speaker": "them",
+        "original": "先にお店入っとくね",
+        "english": "I'll head inside first"
+      },
+      {
+        "speaker": "them",
+        "original": "窓側の席にいるよ",
+        "english": "I'm sitting by the window"
+      },
+      {
+        "speaker": "me",
+        "original": "ありがとう！今やっと乗り換えた",
+        "english": "Thanks! I just finally transferred trains"
+      },
+      {
+        "speaker": "me",
+        "original": "あと2駅",
+        "english": "Two more stops"
+      },
+      {
+        "speaker": "them",
+        "original": "急がなくていいからね〜😊",
+        "english": "No need to rush, okay?😊"
+      }
+    ]
+  },
+  "latencyMs": 1,
+  "checks": {
+    "countOk": true,
+    "expectedCount": 14,
+    "returnedCount": 14,
+    "missing": [],
+    "extra": [],
+    "sideErrors": [],
+    "aggregateAccuracy": 1,
+    "ok": true
+  }
+}

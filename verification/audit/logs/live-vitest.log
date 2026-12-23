@@ -1,0 +1,10 @@
+
+ RUN  v5.1.2 <project>
+
+
+ Test Files  8 passed (8)
+      Tests  99 passed (99)
+   Start at  00:09:40
+   Duration  642ms (tests 87%, import 6%, transform 6%, worker 1%)
+
+exit 0

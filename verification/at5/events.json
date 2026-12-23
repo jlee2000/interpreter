@@ -1,0 +1,989 @@
+{
+  "cacheKey": "20210f4f31a95f2baa2d3756",
+  "ranAt": "2026-12-23T06:25:21.730Z",
+  "model": "gemini-4-live-translate",
+  "connectMs": 261,
+  "streamedMinutes": 10.16,
+  "endState": "listening",
+  "fatal": null,
+  "states": [
+    {
+      "t": 1,
+      "state": "connecting"
+    },
+    {
+      "t": 261,
+      "state": "listening"
+    },
+    {
+      "t": 613502,
+      "state": "stopped"
+    }
+  ],
+  "traces": [
+    {
+      "t": 1,
+      "target": "ja",
+      "what": "attempt",
+      "attempt": 1
+    },
+    {
+      "t": 11,
+      "target": "en",
+      "what": "attempt",
+      "attempt": 1
+    },
+    {
+      "t": 244,
+      "target": "en",
+      "what": "ready",
+      "attempt": 1,
+      "ms": 232
+    },
+    {
+      "t": 261,
+      "target": "ja",
+      "what": "ready",
+      "attempt": 1,
+      "ms": 250
+    }
+  ],
+  "notices": [],
+  "rows": [
+    {
+      "id": "live-1",
+      "atS": 2.3,
+      "direction": "ja->en",
+      "original": "おはようございます。初めまして。",
+      "translation": "Good morning. Nice",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 1750,
+        "firstS": 5
+      }
+    },
+    {
+      "id": "live-2",
+      "atS": 9.4,
+      "direction": "ja->en",
+      "original": "今日はよろしく",
+      "translation": "to meet you.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 1000,
+        "firstS": 9.4
+      }
+    },
+    {
+      "id": "live-3",
+      "atS": 12.5,
+      "direction": "ja->en",
+      "original": "お願いします。",
+      "translation": "I look forward to working with you today.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 3500,
+        "firstS": 14.7
+      }
+    },
+    {
+      "id": "live-4",
+      "atS": 16.4,
+      "direction": "en->ja",
+      "original": "Hi there. It's really nice to meet you. Welcome to Tokyo.",
+      "translation": "こんにちは。お会いできて本当に嬉しいです。東京へようこそ。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 4750,
+        "firstS": 20.5
+      }
+    },
+    {
+      "id": "live-5",
+      "atS": 24.5,
+      "direction": "ja->en",
+      "original": "日本に来るのは今回が初めてですか?",
+      "translation": "This is my first time coming to Japan, is it?",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 4250,
+        "firstS": 31.9
+      }
+    },
+    {
+      "id": "live-6",
+      "atS": 32.2,
+      "direction": "en->ja",
+      "original": "How long have you been living in Tokyo?",
+      "translation": "どのくらい東京に住んでいますか?",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 2750,
+        "firstS": 38.5
+      }
+    },
+    {
+      "id": "live-7",
+      "atS": 41.7,
+      "direction": "ja->en",
+      "original": "は大人2枚で3400円、子供1枚で800円、合計4200円になります。",
+      "translation": "For two adults, it's 3,400 yen, and for one child, it's 800 yen, for a total of 4,200 yen.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 9000,
+        "firstS": 49.3
+      }
+    },
+    {
+      "id": "live-8",
+      "atS": 56.8,
+      "direction": "en->ja",
+      "original": "The room is 18,500 yen per night, and breakfast is another 1,200 yen per person.",
+      "translation": "その部屋は1泊18,500円で、朝食は1人につき1,200円です。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 7250,
+        "firstS": 60.4
+      }
+    },
+    {
+      "id": "live-9",
+      "atS": 68.2,
+      "direction": "ja->en",
+      "original": "予約は12月24日の木曜日夜7時半からでお願いします。",
+      "translation": "Reservations are for December 24th, Thursday, starting at 7:30 PM.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 7000,
+        "firstS": 74.9
+      }
+    },
+    {
+      "id": "live-10",
+      "atS": 83.7,
+      "direction": "en->ja",
+      "original": "Our flight leaves on Friday, January 8th at 7:45 in the morning. So let's meet at the airport by 5:30.",
+      "translation": "私たちのフライトは金曜日1月8日の午前7時45分に出発します。ですから、5時半までに空港で会いましょう。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 9250,
+        "firstS": 85.4
+      }
+    },
+    {
+      "id": "live-11",
+      "atS": 93.4,
+      "direction": "ja->en",
+      "original": "東京駅から新幹線に乗って京都と大阪を回る予定です。",
+      "translation": "Tokyo Station to take the Shinkansen and visit Kyoto and Osaka.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 5750,
+        "firstS": 99.6
+      }
+    },
+    {
+      "id": "live-13",
+      "atS": 107.1,
+      "direction": "en->ja",
+      "original": "We are staying near Shinjuku station, but we want to spend a day in Kyoto and maybe see Mount Fuji on the way.",
+      "translation": "私たちは新宿駅の近くに泊まっていますが、京都で1日過ごし、途中で富士山も見たいと思っています。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 7500,
+        "firstS": 131.4
+      }
+    },
+    {
+      "id": "live-12",
+      "atS": 120.9,
+      "direction": "ja->en",
+      "original": "は朝8時頃にホテルを出て、まず駅の近くのカフェで朝ご飯を食べてから電車で鎌倉まで行って大仏とお寺を",
+      "translation": "Around 8:00 in the morning, I left the hotel and first had breakfast at a cafe near the station, then took the train to Kamakura",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 8000,
+        "firstS": 125.7
+      }
+    },
+    {
+      "id": "live-14",
+      "atS": 134.5,
+      "direction": "ja->en",
+      "original": "いくつか見て回ってお昼は海の近くのお店でしらす丼ぶりを食べて夕方6時までには東京に戻ってきたいと思っているんですが、このスケジュールだと少しきついでしょうか?",
+      "translation": "and visited the Great Buddha and several temples. For lunch, I had a shirasu bowl at a restaurant near the sea, and I wanted to be back in Tokyo by 6:00 PM, but this schedule might be a bit tight, don't you think?",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 14500,
+        "firstS": 134.9
+      }
+    },
+    {
+      "id": "live-15",
+      "atS": 149.7,
+      "direction": "en->ja",
+      "original": "When you get off the train at Kyoto station, take the central exit, walk past the big bookstore on your left, and go down the escalator to the bus terminal, where you want the bus heading toward the zoo. And if it looks too crowded, just wait for the next one, because they come every 10 minutes or so in the right itself only takes about 20 minutes, so you should still get there well before the gates close.",
+      "translation": "電車を降りると、京都駅で中央口を出て、左手にある大きな本屋を通り過ぎ、エスカレーターでバスターミナルへ降ります。そこから動物園行きのバスに乗ります。もし混雑していたら、次のバスを待ってください。10分おきくらいに出ていますし、乗車時間も20分ほどなので、閉園時間には十分間に合うはずです。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 16250,
+        "firstS": 168.5
+      }
+    },
+    {
+      "id": "live-16",
+      "atS": 179.9,
+      "direction": "ja->en",
+      "original": "Nghe今日めっちゃ暑くない?アイスでも食べに行こうよ。",
+      "translation": "Hearing that today isn't it super hot? Let's go get some ice cream.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 5000,
+        "firstS": 182.4
+      }
+    },
+    {
+      "id": "live-18",
+      "atS": 190.1,
+      "direction": "en->ja",
+      "original": "I'm starving.",
+      "translation": "お腹がペコペコ。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 1000,
+        "firstS": 205.6
+      }
+    },
+    {
+      "id": "live-19",
+      "atS": 194.8,
+      "direction": "en->ja",
+      "original": "Want to grab some ramen after this?",
+      "translation": "この後、ラーメンでも食べに行かない？",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 3000,
+        "firstS": 209
+      }
+    },
+    {
+      "id": "live-17",
+      "atS": 197.9,
+      "direction": "ja->en",
+      "original": "恐れ入りますが、こちらの用紙にお名前とご",
+      "translation": "I'm afraid, but",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 2250,
+        "firstS": 203.3
+      }
+    },
+    {
+      "id": "live-20",
+      "atS": 209.9,
+      "direction": "ja->en",
+      "original": "連絡先をご記入いただけますでしょうか?",
+      "translation": "could you please write your name and contact information on this form?",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 4750,
+        "firstS": 210.6
+      }
+    },
+    {
+      "id": "live-21",
+      "atS": 213.6,
+      "direction": "en->ja",
+      "original": "Excuse me, I'm sorry to bother you, but would you mind taking a picture of us?",
+      "translation": "すみません、お邪魔して申し訳ありませんが、私たちの写真を撮っていただけますか?",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 5000,
+        "firstS": 227.5
+      }
+    },
+    {
+      "id": "live-22",
+      "atS": 224.6,
+      "direction": "ja->en",
+      "original": "なるほど。",
+      "translation": "I see.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 1000,
+        "firstS": 230.2
+      }
+    },
+    {
+      "id": "live-23",
+      "atS": 233.8,
+      "direction": "ja->en",
+      "original": "注文いいですか?唐揚げ",
+      "translation": "Can I order now?",
+      "final": true,
+      "audio": null
+    },
+    {
+      "id": "live-24",
+      "atS": 239.6,
+      "direction": "ja->en",
+      "original": "定食を1つとビールを2つお願いします。",
+      "translation": "One karaage set meal and two beers, please.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 6250,
+        "firstS": 244.6
+      }
+    },
+    {
+      "id": "live-25",
+      "atS": 248.9,
+      "direction": "en->ja",
+      "original": "Could we get a table for two and do you have an English menu?",
+      "translation": "2人用のテーブルをお願いできますか？また、英語のメニューはありますか？",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 3750,
+        "firstS": 260.7
+      }
+    },
+    {
+      "id": "live-26",
+      "atS": 257.6,
+      "direction": "ja->en",
+      "original": "すいません。駅に行きたいんですが、この道をまっすぐ行けばいいですか?",
+      "translation": "Excuse me. I want to go to the station, but should I just go straight down this road?",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 6250,
+        "firstS": 263.9
+      }
+    },
+    {
+      "id": "live-27",
+      "atS": 270.5,
+      "direction": "en->ja",
+      "original": "Excuse me, which way is the subway? Do I turn left at the next corner?",
+      "translation": "すみません、地下鉄はどちらですか？次の角を左に曲がりますか？",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 5500,
+        "firstS": 278.4
+      }
+    },
+    {
+      "id": "live-28",
+      "atS": 278,
+      "direction": "ja->en",
+      "original": "このシャツのMサイズはあり",
+      "translation": "This shirt's size M",
+      "final": true,
+      "audio": null
+    },
+    {
+      "id": "live-29",
+      "atS": 285.9,
+      "direction": "ja->en",
+      "original": "ますか?できれば青がいいんですけど。",
+      "translation": "do you have? If possible, I'd prefer blue.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 5750,
+        "firstS": 285.9
+      }
+    },
+    {
+      "id": "live-30",
+      "atS": 289.1,
+      "direction": "en->ja",
+      "original": "Do you have this jacket in a medium? And is it okay if I",
+      "translation": "このジャケット、Mサイズはありますか?",
+      "final": true,
+      "audio": null
+    },
+    {
+      "id": "live-31",
+      "atS": 293,
+      "direction": "en->ja",
+      "original": "try it on?",
+      "translation": "試着してもいいですか?",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 4750,
+        "firstS": 298.7
+      }
+    },
+    {
+      "id": "live-32",
+      "atS": 315.8,
+      "direction": "en->ja",
+      "original": "Are you free this Saturday? I was thinking we could get dinner around 7:00 p.m. and then see a movie.",
+      "translation": "今週の土曜日、空いてる？7時くらいに夕食を食べて、それから映画でも見ないって考えてるんだけど。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 6750,
+        "firstS": 319.9
+      }
+    },
+    {
+      "id": "live-33",
+      "atS": 317.7,
+      "direction": "ja->en",
+      "original": "どの土曜日?もし時間があったら一緒に映画を見に行きませんか?",
+      "translation": "Which Saturday? If you have time, would you like to go see a movie with me?",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 4000,
+        "firstS": 321.7
+      }
+    },
+    {
+      "id": "live-34",
+      "atS": 330,
+      "direction": "ja->en",
+      "original": "ずっと雨が続いていますね。週末は晴れるといいんですけど。",
+      "translation": "It's been raining continuously, hasn't it? I hope it clears up for the weekend.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 5500,
+        "firstS": 340.6
+      }
+    },
+    {
+      "id": "live-35",
+      "atS": 334.2,
+      "direction": "en->ja",
+      "original": "It's been so cold this week. I can't believe the year is almost over already.",
+      "translation": "今週はすごく寒いですね。もう今年も終わりなんて信じられません。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 6000,
+        "firstS": 341.9
+      }
+    },
+    {
+      "id": "live-36",
+      "atS": 346.3,
+      "direction": "ja->en",
+      "original": "遅くなってしまって本当にすみません。電車が事故で止まってしまって",
+      "translation": "I'm sorry for being late. The train was stopped due to an accident.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 5500,
+        "firstS": 359.4
+      }
+    },
+    {
+      "id": "live-37",
+      "atS": 360,
+      "direction": "en->ja",
+      "original": "I'm so sorry I'm late. My train was delayed for almost half an hour.",
+      "translation": "本当にごめんなさい。遅れてすみません。電車が30分近く遅れました。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 11000,
+        "firstS": 365.4
+      }
+    },
+    {
+      "id": "live-38",
+      "atS": 365.4,
+      "direction": "ja->en",
+      "original": "今日は色々案内",
+      "translation": "Today,",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 250,
+        "firstS": 365.8
+      }
+    },
+    {
+      "id": "live-39",
+      "atS": 372.5,
+      "direction": "ja->en",
+      "original": "してくださって本当にありがとうございました。",
+      "translation": "thank you for showing me around so much.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 4250,
+        "firstS": 377.6
+      }
+    },
+    {
+      "id": "live-40",
+      "atS": 377.1,
+      "direction": "en->ja",
+      "original": "Thank you so much for showing us around today. We had a really",
+      "translation": "本当にありがとうございました。今日は案内して",
+      "final": true,
+      "audio": null
+    },
+    {
+      "id": "live-41",
+      "atS": 380.8,
+      "direction": "en->ja",
+      "original": "great time.",
+      "translation": "いただいて、本当に",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 3750,
+        "firstS": 385.3
+      }
+    },
+    {
+      "id": "live-42",
+      "atS": 389.8,
+      "direction": "ja->en",
+      "original": "週末って何か予定ある?",
+      "translation": "The weekend Do you have any plans",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 3500,
+        "firstS": 397.2
+      }
+    },
+    {
+      "id": "live-46",
+      "atS": 390.9,
+      "direction": "en->ja",
+      "original": "Not really. I was just going to stay home and clean. Why?",
+      "translation": "特にないですね。ただ家にいて掃除でもしようと思ってました。何か",
+      "final": true,
+      "audio": null
+    },
+    {
+      "id": "live-43",
+      "atS": 405.3,
+      "direction": "ja->en",
+      "original": "友達とバーベキューするんだけど一緒に来ない?",
+      "translation": "Barbecue with friends, do you want to come along?",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 2500,
+        "firstS": 406.5
+      }
+    },
+    {
+      "id": "live-48",
+      "atS": 406.8,
+      "direction": "en->ja",
+      "original": "That sounds fun. What time should I come? And should I bring anything?",
+      "translation": "それは楽しそうですね。何時に行けばいいですか?何か持って行った",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 3750,
+        "firstS": 425.4
+      }
+    },
+    {
+      "id": "live-44",
+      "atS": 408.3,
+      "direction": "en->ja",
+      "original": "",
+      "translation": "楽しい時間を過ごせました。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 3000,
+        "firstS": 408.3
+      }
+    },
+    {
+      "id": "live-45",
+      "atS": 408.7,
+      "direction": "ja->en",
+      "original": "お昼の12時頃に来てくれればいいよ。飲み物だけ持ってきて。",
+      "translation": "Around 12 PM would be good. Just bring some drinks.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 6000,
+        "firstS": 409.2
+      }
+    },
+    {
+      "id": "live-49",
+      "atS": 410.9,
+      "direction": "en->ja",
+      "original": "Okay, I'll bring some drinks. See you on Saturday.",
+      "translation": "わかりました、何か飲み物を持っていきますね。土曜日に会いましょう。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 1750,
+        "firstS": 429.4
+      }
+    },
+    {
+      "id": "live-47",
+      "atS": 422.5,
+      "direction": "ja->en",
+      "original": "何名様ですか?",
+      "translation": "How many people are in your party?",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 3000,
+        "firstS": 431.2
+      }
+    },
+    {
+      "id": "live-50",
+      "atS": 423.3,
+      "direction": "en->ja",
+      "original": "Just the two of us. Do you have a table by the window?",
+      "translation": "私たち2人だけです。窓際の席は空いていますか?",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 3500,
+        "firstS": 434.5
+      }
+    },
+    {
+      "id": "live-51",
+      "atS": 434.9,
+      "direction": "ja->en",
+      "original": "はい、ございます。こちらへどうぞ。英語のメニューもありますのでお持ちしますね。",
+      "translation": "Yes, we do. Please come this way. We also have an English menu, so I'll bring that for you.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 2500,
+        "firstS": 437.9
+      }
+    },
+    {
+      "id": "live-52",
+      "atS": 437.9,
+      "direction": "en->ja",
+      "original": "Perfect. Thank you. Could we also get some water, please?",
+      "translation": "完璧です。ありがとうございます。お水もいただけますか?",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 4250,
+        "firstS": 442.3
+      }
+    },
+    {
+      "id": "live-53",
+      "atS": 440.4,
+      "direction": "ja->en",
+      "original": "かしこまりました。すぐ",
+      "translation": "Certainly.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 3000,
+        "firstS": 440.4
+      }
+    },
+    {
+      "id": "live-54",
+      "atS": 443.5,
+      "direction": "ja->en",
+      "original": "にお持ちします。",
+      "translation": "I'll bring that right away.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 3000,
+        "firstS": 444.1
+      }
+    },
+    {
+      "id": "live-55",
+      "atS": 451.2,
+      "direction": "en->ja",
+      "original": "Excuse me, do you know how to get to Shibuya station from here?",
+      "translation": "すみません、ここから渋谷駅への行き",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 7500,
+        "firstS": 452.9
+      }
+    },
+    {
+      "id": "live-56",
+      "atS": 453.3,
+      "direction": "ja->en",
+      "original": "渋谷駅ですね。この道をまっすぐ行って2つ目の信号を右に曲がってください。",
+      "translation": "Shibuya Station, right? Go straight down this road, and at the second traffic light, turn right.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 4000,
+        "firstS": 462.5
+      }
+    },
+    {
+      "id": "live-57",
+      "atS": 465.4,
+      "direction": "en->ja",
+      "original": "Is it far? Can I walk there?",
+      "translation": "遠いですか?歩いて行けますか?",
+      "final": true,
+      "audio": null
+    },
+    {
+      "id": "live-58",
+      "atS": 466.5,
+      "direction": "ja->en",
+      "original": "歩いて10分くらいなので大丈夫だと思いますよ。",
+      "translation": "It's about a 10-minute walk, so I think you'll be fine.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 4500,
+        "firstS": 466.7
+      }
+    },
+    {
+      "id": "live-59",
+      "atS": 470.5,
+      "direction": "en->ja",
+      "original": "Great. Thank you so much for your help.",
+      "translation": "そうですか。ありがとうございます。助かりました。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 7750,
+        "firstS": 473.1
+      }
+    },
+    {
+      "id": "live-60",
+      "atS": 473.6,
+      "direction": "ja->en",
+      "original": "いえいえ、お気をつけて。",
+      "translation": "No problem, take care.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 3500,
+        "firstS": 474.9
+      }
+    },
+    {
+      "id": "live-61",
+      "atS": 497.7,
+      "direction": "ja->en",
+      "original": "すみません。駅に行きたいんですが、この道をまっすぐ行けばいいですか?",
+      "translation": "Excuse me, I want to go to the station, but should I go straight down this road?",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 6000,
+        "firstS": 504
+      }
+    },
+    {
+      "id": "live-63",
+      "atS": 528.9,
+      "direction": "en->ja",
+      "original": "Excuse me.",
+      "translation": "すみません。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 1000,
+        "firstS": 538.1
+      }
+    },
+    {
+      "id": "live-65",
+      "atS": 529.3,
+      "direction": "en->ja",
+      "original": "Which way is the subway? Do I turn left at the next corner?",
+      "translation": "地下鉄はどちらですか？次の角を左に曲がりますか？",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 4000,
+        "firstS": 540.4
+      }
+    },
+    {
+      "id": "live-62",
+      "atS": 535,
+      "direction": "ja->en",
+      "original": "おはようございます。初め",
+      "translation": "Good morning.",
+      "final": true,
+      "audio": null
+    },
+    {
+      "id": "live-64",
+      "atS": 539.3,
+      "direction": "ja->en",
+      "original": "まして。今日はよろしくお願いします。",
+      "translation": "Nice to meet you. I look forward to working with you today.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 5000,
+        "firstS": 543.8
+      }
+    },
+    {
+      "id": "live-66",
+      "atS": 548.6,
+      "direction": "en->ja",
+      "original": "Hi there. It's really nice to meet you. Welcome to Tokyo.",
+      "translation": "はい、こんにちは。お会いできて本当に嬉しいです。東京へようこそ。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 4000,
+        "firstS": 558.8
+      }
+    },
+    {
+      "id": "live-67",
+      "atS": 557,
+      "direction": "ja->en",
+      "original": "日本に来るのは今回が初めてですか?",
+      "translation": "Coming to Japan is your first time, isn't it?",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 4250,
+        "firstS": 565.4
+      }
+    },
+    {
+      "id": "live-68",
+      "atS": 570.1,
+      "direction": "en->ja",
+      "original": "How long have you been living in Tokyo?",
+      "translation": "どのくらい東京に住んでいますか?",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 2750,
+        "firstS": 576
+      }
+    },
+    {
+      "id": "live-69",
+      "atS": 573.4,
+      "direction": "ja->en",
+      "original": "チケットは大人2枚で3400円、子供1枚で",
+      "translation": "Tickets are two for adults for 3400 yen,",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 3000,
+        "firstS": 581.7
+      }
+    },
+    {
+      "id": "live-70",
+      "atS": 585.1,
+      "direction": "ja->en",
+      "original": "800円合計4200円になります。",
+      "translation": "and one child ticket is 800 yen, for a total of 4200 yen.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 7250,
+        "firstS": 585.2
+      }
+    },
+    {
+      "id": "live-71",
+      "atS": 589.3,
+      "direction": "en->ja",
+      "original": "room is 18,500 yen per night, and breakfast is",
+      "translation": "部屋は1泊18,500円",
+      "final": true,
+      "audio": null
+    },
+    {
+      "id": "live-72",
+      "atS": 592.8,
+      "direction": "en->ja",
+      "original": "another 1,200",
+      "translation": "で、",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 2250,
+        "firstS": 598.1
+      }
+    },
+    {
+      "id": "live-73",
+      "atS": 593.7,
+      "direction": "en->ja",
+      "original": "yen per person.",
+      "translation": "朝食は1人1,200円です。",
+      "final": true,
+      "audio": {
+        "target": "ja",
+        "ms": 3000,
+        "firstS": 601.9
+      }
+    },
+    {
+      "id": "live-74",
+      "atS": 602.7,
+      "direction": "ja->en",
+      "original": "役は12月24日の木曜日夜7時半からでお願いします。",
+      "translation": "The role is Thursday, December 24th, from 7:30 PM.",
+      "final": true,
+      "audio": {
+        "target": "en",
+        "ms": 4500,
+        "firstS": 607.8
+      }
+    }
+  ],
+  "unattributedRows": [],
+  "recordings": [
+    "tests/.cache/live/20210f4f31a95f2baa2d3756-main.jsonl",
+    "tests/.cache/live/20210f4f31a95f2baa2d3756-reconnect.jsonl"
+  ]
+}
