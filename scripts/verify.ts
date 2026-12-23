@@ -2,7 +2,7 @@
  * npm run verify            run AT-1 to AT-9, write verification/results.json and results.md
  * npm run verify -- --only AT-1,AT-4    rerun some tests and merge them into the existing results
  * npm run verify:deployed   run AT-10 against the deployed site and merge it in
- * npm run verify -- --heldout   run AT-1H and AT-3H (the AT-1 and AT-3 checks on held-out fixtures) and merge them in
+ * npm run verify -- --heldout   run AT-1H, AT-3H (the AT-1 and AT-3 checks on held-out fixtures) and AT-J (judge controls), and merge them in
  *
  * Tests run one after another. Real API responses are cached under tests/.cache/,
  * so a rerun with unchanged code and fixtures makes no API calls. VERIFY_FRESH=1 ignores the cache.
@@ -138,7 +138,7 @@ function toMarkdown(file: ResultsFile): string {
 
 function sortById(results: AtResult[]): AtResult[] {
   // AT-1H sorts right after AT-1.
-  const number = (id: string) => Number(id.replace(/\D/g, '')) + (/H$/.test(id) ? 0.5 : 0);
+  const number = (id: string) => (/\d/.test(id) ? Number(id.replace(/\D/g, '')) + (/H$/.test(id) ? 0.5 : 0) : 99);
   return [...results].sort((a, b) => number(a.id) - number(b.id));
 }
 

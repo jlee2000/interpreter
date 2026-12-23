@@ -32,10 +32,12 @@ export const DEPLOYED_TEST: AtEntry = {
 };
 
 /**
- * Not part of the work order's list: the AT-1 and AT-3 checks repeated on fixtures the prompts
- * were never developed against. Run with `npm run verify -- --heldout`.
+ * Not part of the work order's list. AT-1H and AT-3H repeat the AT-1 and AT-3 checks on fixtures
+ * the prompts were never developed against. AT-J gives the judge answers whose correctness is
+ * known, to show that it fails wrong ones. Run all three with `npm run verify -- --heldout`.
  */
 export const HELDOUT_TESTS: AtEntry[] = [
   { id: 'AT-1H', title: 'Held-out: text, partner language to English', module: './at1-heldout.ts', usesApi: true },
   { id: 'AT-3H', title: 'Held-out: replies in three registers', module: './at3-heldout.ts', usesApi: true },
+  { id: 'AT-J', title: 'Judge controls', module: './judge-controls.ts', usesApi: true },
 ];

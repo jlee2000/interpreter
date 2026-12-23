@@ -60,6 +60,12 @@ Run started 2026-12-22 (evening, local time).
 - The conversation builder put a backup copy of its own `controller.ts` in the session scratch directory during mutation checks and deleted it. Outside the project folder; own code only.
 - The audio fixture builder listed `~/Library/Speech/Voices` once (read-only, to look for voices) and wrote two temporary hash files to the session scratch directory, then deleted them. Both are outside the project folder. Nothing was changed outside the project.
 
+### Extra checks added by the orchestrator (not in the work order)
+
+- [x] AT-1H: 20 held-out messages written blind. 20 of 20 judged correct. No prompt changed afterwards.
+- [x] AT-3H: 15 held-out reply inputs in 3 registers. 44 of 45 equivalent, 44 of 45 register-correct.
+- [x] AT-J: judge controls. 48 of 48 wrong answers rejected, 30 of 30 right answers accepted.
+
 ## Milestone 2: Text mode (AT-1, AT-2, AT-3)
 
 ## Milestone 3: Conversation, Standard engine (AT-4, AT-6)

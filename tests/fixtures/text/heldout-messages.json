@@ -1,0 +1,142 @@
+[
+  {
+    "id": "ho1-01-aane",
+    "text": "あーね",
+    "referenceEnglish": "Ah, I see.",
+    "features": ["slang", "abbreviation", "casual"],
+    "mustConvey": "あーね is a clipped あーなるほどね: the sender is casually acknowledging that they understand ('ah, that makes sense'), not asking a question."
+  },
+  {
+    "id": "ho1-02-bimyou",
+    "text": "うーん、微妙",
+    "referenceEnglish": "Hmm, kind of meh.",
+    "features": ["slang", "casual", "literal-misleading"],
+    "mustConvey": "The sender's reaction is lukewarm and mildly negative ('meh', 'not great', 'iffy'); 微妙 here does not mean subtle or delicate."
+  },
+  {
+    "id": "ho1-03-sore-kuwashiku",
+    "text": "え、それ詳しく👀",
+    "referenceEnglish": "Wait, tell me more about that 👀",
+    "features": ["casual", "elliptical", "emoji"],
+    "mustConvey": "The sender is surprised and eagerly asks the reader for more details about what the reader just mentioned; 👀 signals intrigued curiosity."
+  },
+  {
+    "id": "ho1-04-oshi-toutoi",
+    "text": "推しが尊すぎて無理",
+    "referenceEnglish": "My fave is just too precious, I can't handle it.",
+    "features": ["slang", "internet-slang", "literal-misleading"],
+    "mustConvey": "The sender is gushing over their favorite idol or character (推し): 尊い is fan slang for adorable or precious, not literally sacred, and 無理 means they are overwhelmed with emotion, not that something is impossible or being refused."
+  },
+  {
+    "id": "ho1-05-futsuni",
+    "text": "近所にできたパン屋、普通にうまかったわ",
+    "referenceEnglish": "That new bakery in the neighborhood was honestly really good.",
+    "features": ["slang", "particle", "dropped-subject", "literal-misleading"],
+    "mustConvey": "普通に is an intensifier here: the sender tried the newly opened bakery and found it genuinely good, not average or merely okay."
+  },
+  {
+    "id": "ho1-06-owata",
+    "text": "レポート明日締め切りなのに、まだ1行も書いてない。オワタ😇",
+    "referenceEnglish": "My report is due tomorrow and I haven't written a single line yet. I'm doomed 😇",
+    "features": ["slang", "internet-slang", "emoji", "dropped-subject", "literal-misleading"],
+    "mustConvey": "The sender's report is due tomorrow and they have written none of it; オワタ is joking despair ('I'm doomed'), not a statement that something is finished, and 😇 adds resigned gallows humor, not innocence or joy."
+  },
+  {
+    "id": "ho1-07-numa",
+    "text": "このゲーム沼すぎて、気づいたら朝4時だった",
+    "referenceEnglish": "This game is such a rabbit hole, before I knew it, it was 4 a.m.",
+    "features": ["slang", "dropped-subject", "numbers", "time", "literal-misleading"],
+    "mustConvey": "沼 is slang for something you get hopelessly hooked on, not a swamp: the sender got so absorbed in the game that they lost track of time until 4 in the morning."
+  },
+  {
+    "id": "ho1-08-shirankedo",
+    "text": "あの店たぶん水曜休みだよ、知らんけど",
+    "referenceEnglish": "That shop's probably closed on Wednesdays. Don't quote me on that, though.",
+    "features": ["slang", "dialect", "hedge", "particle", "day-of-week"],
+    "mustConvey": "The sender thinks the shop is probably closed on Wednesdays but is not certain; 知らんけど is a casual Kansai-style hedge ('don't quote me'), not a rude dismissal and not a contradiction of what they just said."
+  },
+  {
+    "id": "ho1-09-mon",
+    "text": "だって眠かったんだもん",
+    "referenceEnglish": "But I was sleepy!",
+    "features": ["particle", "dropped-subject", "casual"],
+    "mustConvey": "もん turns this into a pouty, self-justifying excuse: the sender is defending something they did or failed to do by saying they were sleepy."
+  },
+  {
+    "id": "ho1-10-tte-hearsay",
+    "text": "店長、来月で辞めるんだって",
+    "referenceEnglish": "Apparently the manager is quitting next month.",
+    "features": ["particle", "hearsay", "casual"],
+    "mustConvey": "って marks hearsay: the sender is passing on news they heard, that the manager (of the shop or workplace) is leaving next month; it is the manager, not the sender, who is quitting."
+  },
+  {
+    "id": "ho1-11-zo-na",
+    "text": "明日は6時起きだぞ、寝坊すんなよ",
+    "referenceEnglish": "It's a 6 a.m. wake-up tomorrow, so don't you dare oversleep.",
+    "features": ["particle", "dropped-subject", "numbers", "time", "casual"],
+    "mustConvey": "The sender firmly reminds the reader that tomorrow means getting up at 6 a.m. and tells them not to oversleep; ぞ adds emphasis and な makes it a prohibition, in a rough but friendly tone."
+  },
+  {
+    "id": "ho1-12-birthday-desho",
+    "text": "今日🎂なんでしょ？おめでと〜🎉",
+    "referenceEnglish": "It's your birthday today, isn't it? Happy birthday! 🎉",
+    "features": ["emoji", "emoji-as-word", "particle", "dropped-subject", "casual"],
+    "mustConvey": "🎂 stands for 'birthday': the sender believes today is the reader's birthday, checks it with でしょ, and congratulates them."
+  },
+  {
+    "id": "ho1-13-naruhaya",
+    "text": "締め切り1/8（金）の17時だから、なるはやで返事ちょうだい！",
+    "referenceEnglish": "The deadline is 5 p.m. on Friday, January 8, so please get back to me as soon as you can!",
+    "features": ["slang", "abbreviation", "numbers", "date", "time", "dropped-subject", "request"],
+    "mustConvey": "なるはや means 'as soon as possible': the sender wants a quick reply from the reader because the deadline is 5 p.m. on Friday, January 8 (1/8 is month/day)."
+  },
+  {
+    "id": "ho1-14-lunch-price",
+    "text": "ランチ代、1人1,650円ね。あとで送金よろ〜",
+    "referenceEnglish": "Lunch was 1,650 yen per person. Send me the money later, thanks~",
+    "features": ["slang", "abbreviation", "numbers", "price", "dropped-subject", "casual"],
+    "mustConvey": "Lunch cost 1,650 yen per person and the sender is asking the reader to transfer their share to them later; よろ is a clipped よろしく ('thanks / please')."
+  },
+  {
+    "id": "ho1-15-dotakyan",
+    "text": "ごめん、熱出たから明日ドタキャンさせて🙇",
+    "referenceEnglish": "Sorry, I've come down with a fever, so I have to cancel on tomorrow at the last minute 🙇",
+    "features": ["slang", "abbreviation", "emoji", "dropped-subject"],
+    "mustConvey": "The sender has a fever and is apologetically cancelling tomorrow's plans at the last minute (ドタキャン); 🙇 is an apologetic bow."
+  },
+  {
+    "id": "ho1-16-kondo-ne",
+    "text": "あー、カラオケ？今度ね〜",
+    "referenceEnglish": "Oh, karaoke? Maybe some other time~",
+    "features": ["casual", "particle", "indirect-refusal", "brush-off", "literal-misleading"],
+    "mustConvey": "The sender is casually putting off a karaoke invitation with a vague 'some other time': it declines for now without any real commitment, so it must not read as a firm promise to go next time."
+  },
+  {
+    "id": "ho1-17-daijoubu-decline",
+    "text": "迎えに来てくれるの？ありがと、大丈夫！バス停から歩けるし",
+    "referenceEnglish": "You'd come pick me up? Thanks, but I'm good! I can walk from the bus stop.",
+    "features": ["casual", "particle", "dropped-subject", "indirect-refusal", "literal-misleading"],
+    "mustConvey": "The sender is turning down the reader's offer to come and pick them up: 大丈夫 here means 'no need, thanks', not 'yes, OK', because the sender can walk from the bus stop."
+  },
+  {
+    "id": "ho1-18-enryo",
+    "text": "せっかくお誘いいただいたのに申し訳ありません。今回は遠慮させていただきます。またの機会にぜひ。",
+    "referenceEnglish": "I'm so sorry, after you were kind enough to invite me. I'll have to decline this time, but I'd love to join another time.",
+    "features": ["polite", "humble", "keigo", "indirect-refusal", "literal-misleading"],
+    "mustConvey": "A formal, apologetic decline of an invitation: the sender will not take part this time and hopes for another opportunity; 遠慮させていただきます is a polite 'I must decline', not a literal statement of holding back."
+  },
+  {
+    "id": "ho1-19-okimochi",
+    "text": "わざわざありがとうございます。お気持ちだけありがたくいただいておきますね。",
+    "referenceEnglish": "Thank you so much for going to the trouble. I truly appreciate the thought, but I'll have to decline.",
+    "features": ["polite", "indirect-refusal", "literal-misleading"],
+    "mustConvey": "The sender is gently declining an offered gift or favor: they gratefully accept only the kind thought behind it, not the thing itself."
+  },
+  {
+    "id": "ho1-20-osewa-sashuu",
+    "text": "お世話になっております。本日お話しした見積書を添付しましたので、ご査収ください。取り急ぎご連絡まで。",
+    "referenceEnglish": "Thank you, as always, for your support. I've attached the quote we discussed today; please review it. Just a quick note for now.",
+    "features": ["polite", "humble", "keigo", "business", "request", "literal-misleading"],
+    "mustConvey": "A formal business message: お世話になっております is a stock greeting, not a literal claim of being taken care of; the sender has attached the quote discussed today and asks the reader to review it, and 取り急ぎご連絡まで marks it as a brief, quick notice."
+  }
+]

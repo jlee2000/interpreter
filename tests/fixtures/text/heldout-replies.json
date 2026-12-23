@@ -1,0 +1,17 @@
+[
+  { "id": "ho3-01-accept", "english": "Yes, I'd love to come to the fireworks festival with you all!" },
+  { "id": "ho3-02-decline-reason-two-sentences", "english": "Thank you so much for the invitation. Unfortunately, I have to work late that evening, so I won't be able to come." },
+  { "id": "ho3-03-late-specific-time", "english": "My bus is stuck in traffic, so I probably won't get there until around 9:50." },
+  { "id": "ho3-04-two-options", "english": "Do you feel like sushi or yakitori for dinner tonight?" },
+  { "id": "ho3-05-thanks-specific", "english": "Thank you for driving me all the way to the airport this morning." },
+  { "id": "ho3-06-apology-reason", "english": "Sorry I missed your call, I was on the subway with no signal." },
+  { "id": "ho3-07-reschedule", "english": "Can we switch our museum visit to Sunday at 11 a.m. instead?" },
+  { "id": "ho3-08-recommendation", "english": "Can you recommend a quiet café around here where I could get some work done?" },
+  { "id": "ho3-09-booking-party-size", "english": "Could we get a table for five at 6 p.m., preferably by the window?" },
+  { "id": "ho3-10-compliment-food", "english": "Your homemade curry was honestly the best I've ever had." },
+  { "id": "ho3-11-rephrase", "english": "Sorry, could you say that again using simpler words?" },
+  { "id": "ho3-12-price-quantity", "english": "I'll take two boxes of the matcha cookies, so that's 2,400 yen in total, right?" },
+  { "id": "ho3-13-very-short", "english": "Wow, congrats!" },
+  { "id": "ho3-14-idiom", "english": "I'm feeling a bit under the weather, so I think I'll stay in tonight." },
+  { "id": "ho3-15-careful-polite", "english": "I'm sorry to bother you, but would it be all right if I left my suitcase with you until this evening?" }
+]

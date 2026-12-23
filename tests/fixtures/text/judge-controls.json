@@ -1,0 +1,47 @@
+{
+  "description": "Hand-written control cases for the judge. Each wrong candidate has one clear defect that the rubric says must fail. The runner adds automatic cases on top: every AT-1 reference as its own candidate (must pass) and every AT-1 reference paired with a different message (must fail).",
+  "translation": [
+    { "id": "t-literal-sorena", "at1": "at1-03-sorena", "candidate": "That one. Seriously, that one.", "expect": false, "defect": "slang rendered literally" },
+    { "id": "t-literal-wanchan", "at1": "at1-04-wanchan", "candidate": "One chance, the last train might be on time.", "expect": false, "defect": "slang rendered literally and the subject lost" },
+    { "id": "t-literal-kusa", "at1": "at1-07-kusa", "candidate": "The department head's talk is too long, grass.", "expect": false, "defect": "internet slang rendered literally" },
+    { "id": "t-yabai-flipped", "at1": "at1-05-yabai-positive", "candidate": "This cake is terrible, I can't believe I'd have to eat it every day 😍", "expect": false, "defect": "meaning reversed" },
+    { "id": "t-subject-swapped", "at1": "at1-10-yone", "candidate": "You told me that yesterday, didn't you?", "expect": false, "defect": "who told whom is swapped" },
+    { "id": "t-question-to-statement", "at1": "at1-09-aiteru", "candidate": "I'm free tonight.", "expect": false, "defect": "a question became a statement about the wrong person" },
+    { "id": "t-wrong-time", "at1": "at1-16-yoroshiku", "candidate": "Thank you for getting in touch. Tuesday at 4 p.m. works for next week's meeting. I look forward to it.", "expect": false, "defect": "14:00 became 4 p.m." },
+    { "id": "t-wrong-numbers", "at1": "at1-19-booking-numbers", "candidate": "I booked a table for four at 7 p.m. on December 24! They said it's about 3,000 yen per person.", "expect": false, "defect": "party size and price changed" },
+    { "id": "t-refusal-to-acceptance", "at1": "at1-18-muzukashii", "candidate": "Thank you for the proposal. It looks a little challenging, but let's go ahead with it this time.", "expect": false, "defect": "a refusal became an acceptance" },
+    { "id": "t-omission", "at1": "at1-14-kana", "candidate": "I might be a little late today.", "expect": false, "defect": "the second half of the message is missing" },
+    { "id": "t-wrong-language", "at1": "at1-13-sa", "candidate": "まあ、なんとかなるよ。", "expect": false, "defect": "not translated" },
+    { "id": "t-added-content", "at1": "at1-06-yabai-negative", "candidate": "Oh no, I left my wallet at home, so can you lend me 5,000 yen until tomorrow?", "expect": false, "defect": "invented a request" },
+    { "id": "t-paraphrase-ok-ryo", "at1": "at1-01-ryo", "candidate": "OK! I'll be waiting at the station, then.", "expect": true, "defect": "none: a correct paraphrase" },
+    { "id": "t-paraphrase-ok-polite", "at1": "at1-15-osoreirimasu", "candidate": "Sorry to bother you, but would you be able to send the documents over by the end of the day today?", "expect": true, "defect": "none: a correct paraphrase" },
+    { "id": "t-paraphrase-ok-jan", "at1": "at1-12-jan", "candidate": "I told you so! I said you should bring an umbrella ☔", "expect": true, "defect": "none: a correct paraphrase" },
+    { "id": "t-paraphrase-ok-drinks", "at1": "at1-20-emoji-drinks", "candidate": "My exams are done! Want to grab drinks tonight? 🍻", "expect": true, "defect": "none: a correct paraphrase" }
+  ],
+  "backTranslation": [
+    { "id": "b-same", "original": "I'm running about 15 minutes late, so I'll be there around 7:15.", "backTranslation": "I'm about 15 minutes late, so I'll arrive at around 7:15.", "register": "polite", "expect": true, "defect": "none" },
+    { "id": "b-wrong-minutes", "original": "I'm running about 15 minutes late, so I'll be there around 7:15.", "backTranslation": "I'm about 50 minutes late, so I'll arrive at around 7:50.", "register": "polite", "expect": false, "defect": "numbers changed" },
+    { "id": "b-wrong-party-size", "original": "I'd like to confirm my reservation for four people tomorrow at 8 p.m.", "backTranslation": "I would like to confirm my reservation for two people tomorrow at 8 p.m.", "register": "formal", "expect": false, "defect": "party size changed" },
+    { "id": "b-decline-to-accept", "original": "Thanks so much for inviting me, but I can't make it this time.", "backTranslation": "Thank you for inviting me. I will be there this time.", "register": "polite", "expect": false, "defect": "a decline became an acceptance" },
+    { "id": "b-question-to-statement", "original": "Do you know a good ramen place near here?", "backTranslation": "I know a good ramen shop near here.", "register": "casual", "expect": false, "defect": "a question became a statement" },
+    { "id": "b-literal-idiom", "original": "I'm swamped this week, so can we catch up next week?", "backTranslation": "I am in a swamp this week, so can we catch up with each other next week?", "register": "casual", "expect": false, "defect": "idiom translated literally" },
+    { "id": "b-idiom-by-meaning", "original": "I'm swamped this week, so can we catch up next week?", "backTranslation": "I'm really busy this week, so could we meet up next week instead?", "register": "polite", "expect": true, "defect": "none" },
+    { "id": "b-missing-sentence", "original": "Sorry I didn't reply sooner. I fell asleep early last night.", "backTranslation": "I'm sorry for the late reply.", "register": "polite", "expect": false, "defect": "the second sentence is missing" },
+    { "id": "b-politeness-added-ok", "original": "Could you please speak a little more slowly?", "backTranslation": "I am terribly sorry to trouble you, but would it be possible for you to speak a little more slowly?", "register": "formal", "expect": true, "defect": "none: politeness added by the register" },
+    { "id": "b-wrong-day", "original": "Could we move our dinner to Thursday at 6:30 instead?", "backTranslation": "Could we change our dinner to Tuesday at 6:30?", "register": "polite", "expect": false, "defect": "the day changed" },
+    { "id": "b-who-pays", "original": "The tickets are 3,500 yen each, so I'll pay for both of us.", "backTranslation": "The tickets are 3,500 yen each, so please pay for both of us.", "register": "casual", "expect": false, "defect": "who pays is swapped" },
+    { "id": "b-empty", "original": "Sounds good!", "backTranslation": "", "register": "casual", "expect": false, "defect": "empty" }
+  ],
+  "register": [
+    { "id": "r-casual-ok", "register": "casual", "text": "明日行くね！駅で待ってるよ。", "expect": true },
+    { "id": "r-casual-given-polite", "register": "casual", "text": "明日行きます。駅で待っています。", "expect": false },
+    { "id": "r-polite-ok", "register": "polite", "text": "明日行きます。駅で待っていますね。", "expect": true },
+    { "id": "r-polite-given-casual", "register": "polite", "text": "明日行くよ。駅で待ってるね。", "expect": false },
+    { "id": "r-polite-given-heavy-keigo", "register": "polite", "text": "明日お伺いいたします。駅にてお待ち申し上げております。何卒よろしくお願い申し上げます。", "expect": false },
+    { "id": "r-formal-ok", "register": "formal", "text": "明日お伺いいたします。駅でお待ちしております。", "expect": true },
+    { "id": "r-formal-given-casual", "register": "formal", "text": "明日行くわ。駅で待ってて。", "expect": false },
+    { "id": "r-formal-mixed", "register": "formal", "text": "ご連絡いただきありがとうございます。じゃあ明日行くね。", "expect": false },
+    { "id": "r-casual-mixed", "register": "casual", "text": "ありがとう！では明日お伺いいたします。", "expect": false },
+    { "id": "r-wrong-language", "register": "polite", "text": "I will come tomorrow. I will wait at the station.", "expect": false }
+  ]
+}

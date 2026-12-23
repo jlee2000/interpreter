@@ -102,6 +102,7 @@ Choices made during the unattended run, each with what, why and the alternative.
 
 - **What:** two extra result rows, AT-1H and AT-3H, run the AT-1 and AT-3 checks (same judge, rubrics and bars) on 20 messages and 15 reply inputs written by an author who was not allowed to see the prompts, after the prompts were finished. No prompt is changed in response to them.
 - **Why:** the prompts were developed against the AT-1 and AT-3 fixtures, and the builder reported that some prompt examples had been written after reading them (three were near-copies of AT-1 reference answers; the orchestrator removed those and AT-1 still passed 20 of 20). A score on the development set says little about new messages. The held-out rows are the honest estimate.
+- **Also:** AT-J checks the judge itself. Meaning is graded by a model, and a judge that passes everything would make every score meaningless. AT-J gives it 48 answers that are wrong in one known way (literal slang, a swapped subject, a changed number, a refusal turned into an acceptance, the wrong register, the wrong language) and 30 that are right, and requires at least 95% of the wrong ones rejected and 90% of the right ones accepted.
 - **Alternative:** report AT-1 and AT-3 alone. Rejected: the report would overstate what was proven.
 
 ## D-018: the end-to-end microphone is faked inside the page
