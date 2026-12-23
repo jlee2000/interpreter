@@ -48,14 +48,15 @@ Run started 2026-12-22 (evening, local time).
 | Audio and Standard engine | `src/audio/`, `src/engines/standard/`, AT-4, AT-6 | running |
 | Live engine | `src/live/`, AT-5, AT-6 | running |
 | Shell, PWA, demo mode | `src/app/`, `public/`, `index.html`, `vite.config.ts`, AT-8 spec | running |
-| Settings and history | `src/features/settings/`, `src/features/history/` | running |
+| Settings and history | `src/features/settings/`, `src/features/history/` | done, 80 unit tests, committed |
 | Text screens | `src/features/text/` | running |
-| Conversation screen | `src/features/conversation/` | running |
+| Conversation screen | `src/features/conversation/` | done, 76 unit tests, committed |
 
-Still to assign: end-to-end tests (AT-7, AT-10 smoke) once the modules are integrated.
+| End-to-end tests | `tests/e2e/at7/`, `tests/e2e/at10/`, `tests/e2e/lib/` | running (writes specs now, full run after integration) |
 
 ### Boundary notes for the report
 
+- The conversation builder put a backup copy of its own `controller.ts` in the session scratch directory during mutation checks and deleted it. Outside the project folder; own code only.
 - The audio fixture builder listed `~/Library/Speech/Voices` once (read-only, to look for voices) and wrote two temporary hash files to the session scratch directory, then deleted them. Both are outside the project folder. Nothing was changed outside the project.
 
 ## Milestone 2: Text mode (AT-1, AT-2, AT-3)

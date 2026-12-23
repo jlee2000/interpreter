@@ -78,7 +78,17 @@ Live engine:     frames → coordinator → one or two Live sessions (each has o
 
 Two-way mode on the Live engine runs two sessions on the same microphone stream, one targeting the partner language and one targeting English; a session stays silent for speech already in its target language. Listen mode runs one session targeting English.
 
-If the Live engine reports `live-unavailable` (model not available to the key, socket error, three failed reconnects), the controller starts the Standard engine and shows a banner.
+### The conversation controller (built)
+
+`src/features/conversation/controller.ts` is plain TypeScript with no React; the screen reads it through `useSyncExternalStore`.
+
+- `start()` runs inside the tap: it calls `services.createEngine(kind)` and `engine.start(options)` before any `await`, because iPhone Safari unlocks audio and the microphone only in the tap's own call stack.
+- Engine choice comes from the setting: `standard`, `live` (no fallback) or `auto` (Live first).
+- Automatic fallback: on an `error` event of kind `live-unavailable` under `auto`, whether during start or mid-conversation, the controller waits for the Live engine to stop (so it cannot release the shared microphone after Standard has opened it), then starts the Standard engine with the same options, keeps the rows on screen and shows the fallback banner. It happens at most once per start.
+- Every engine listener is guarded by engine identity, so a late event from an engine that was dropped is ignored.
+- An engine ends a run only with an `error` event; a `stopped` status alone does not.
+- History: one session per start, created when the first row becomes final, saved at most about a second after a change and again on stop. A history failure never affects the conversation.
+- Readings: fetched in the background with `GeminiService.reading` after a row is final, at most once per row text, never delaying the row.
 
 ## Data flow: text (*planned*)
 

@@ -433,7 +433,12 @@ export interface ConversationEngine {
    * and the promise then resolves.
    */
   start(options: EngineStartOptions): Promise<void>;
-  /** Stops capture, playback and sessions. Marks open rows final. Idempotent. */
+  /**
+   * Stops capture, playback and sessions. Marks open rows final. Idempotent.
+   * Before its first `await` it calls `deps.mic.stop()` and `deps.player.flush()`:
+   * the audio parts are shared, so a stop that released the microphone late could
+   * cut off the next engine, which may be started in the very next tap.
+   */
   stop(): Promise<void>;
   setDirection(direction: Direction): void;
   setSpeechOutput(on: boolean): void;
