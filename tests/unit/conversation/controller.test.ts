@@ -8,7 +8,7 @@ import {
   type ConversationController,
   type ConversationControllerOptions,
 } from '../../../src/features/conversation/controller';
-import { createFakeServices, FakeEngine, settle, type FakeServicesOptions } from './fakes';
+import { createFakeServices, FakeEngine, settle, type FakeServices, type FakeServicesOptions } from './fakes';
 
 const JAPANESE = partnerByCode('ja');
 
@@ -20,6 +20,16 @@ function setup(options: FakeServicesOptions = {}, controllerOptions: Conversatio
 
 function rowsOf(controller: ConversationController) {
   return controller.getSnapshot().rows;
+}
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** The originals of every session in the fake store, one array per session, oldest first. */
+async function originalsInStore(fake: FakeServices): Promise<string[][]> {
+  const sessions = await Promise.all((await fake.history.list()).map((summary) => fake.history.get(summary.id)));
+  return sessions.map((session) =>
+    (session?.entries ?? []).map((entry) => (entry.type === 'row' ? entry.row.original : entry.type)),
+  );
 }
 
 beforeEach(() => {
@@ -725,6 +735,146 @@ describe('history', () => {
     expect(first?.id).toBeDefined();
     expect(second?.id).not.toBe(first?.id);
     expect(second?.entries.map((entry) => entry.type === 'row' && entry.row.original)).toEqual(['two']);
+  });
+
+  it('a normal conversation saves one session, updated in place, with every row', async () => {
+    const { fake, controller } = setup({}, { historyDelayMs: 10 });
+    void controller.start();
+    fake.engine(0).row({ original: 'one' });
+    await wait(30);
+    fake.engine(0).row({ original: 'two' });
+    await wait(30);
+    fake.engine(0).row({ original: 'three' });
+    await controller.stop();
+    await settle();
+
+    expect(fake.history.get).toHaveBeenCalled(); // re-saves check first
+    expect(new Set(fake.history.puts.map((session) => session.id)).size).toBe(1);
+    expect(await originalsInStore(fake)).toEqual([['one', 'two', 'three']]);
+  });
+
+  it('does not bring back a session deleted mid-conversation: a new one holds only the new row', async () => {
+    const { fake, controller } = setup({}, { historyDelayMs: 10 });
+    void controller.start();
+    fake.engine(0).row({ original: 'private one' });
+    fake.engine(0).row({ original: 'private two' });
+    await wait(30);
+    const [firstId] = fake.history.puts.map((session) => session.id);
+    expect(await originalsInStore(fake)).toEqual([['private one', 'private two']]);
+
+    await fake.history.delete(firstId!);
+    fake.engine(0).row({ original: 'after delete' });
+    await wait(30);
+
+    expect(await originalsInStore(fake)).toEqual([['after delete']]);
+    const [summary] = await fake.history.list();
+    expect(summary?.id).not.toBe(firstId);
+    // The rows stay on screen: only the saved history was deleted.
+    expect(rowsOf(controller).map((row) => row.original)).toEqual(['private one', 'private two', 'after delete']);
+
+    // The new session goes on as normal.
+    fake.engine(0).row({ original: 'later' });
+    await controller.stop();
+    await settle();
+    expect(await originalsInStore(fake)).toEqual([['after delete', 'later']]);
+  });
+
+  it('after Delete all, stop saves only the rows that were never saved', async () => {
+    const { fake, controller } = setup({}, { historyDelayMs: 10 });
+    void controller.start();
+    fake.engine(0).row({ original: 'private one' });
+    await wait(30);
+    fake.engine(0).row({ original: 'private two', final: false });
+    await fake.history.clear();
+
+    // Stop finalises the open row, which was never saved: it alone may be saved.
+    await controller.stop();
+    await settle();
+    expect(await originalsInStore(fake)).toEqual([['private two']]);
+  });
+
+  it('saves nothing after Delete all then stop', async () => {
+    const { fake, controller } = setup({}, { historyDelayMs: 10 });
+    void controller.start();
+    fake.engine(0).row({ original: 'private one' });
+    fake.engine(0).row({ original: 'private two' });
+    await wait(30);
+    await fake.history.clear();
+    const putsBefore = fake.history.puts.length;
+
+    // A row that is updated again after the deletion counts as already saved.
+    fake.engine(0).row({ id: 'r1', original: 'private one' });
+    await controller.stop();
+    await wait(30);
+    expect(fake.history.puts).toHaveLength(putsBefore);
+    expect(await fake.history.list()).toEqual([]);
+  });
+
+  it('saves nothing when a late reading arrives for a row of a deleted session', async () => {
+    const { fake, controller } = setup({ settings: { showReadings: true } }, { historyDelayMs: 10 });
+    let deliver: (reading: string) => void = () => undefined;
+    fake.gemini.reading.mockImplementation(
+      () =>
+        new Promise<string>((resolve) => {
+          deliver = resolve;
+        }),
+    );
+    void controller.start();
+    fake.engine(0).row({ original: 'private', translation: 'ひみつ' });
+    await controller.stop();
+    await settle();
+    expect(fake.history.puts).toHaveLength(1);
+
+    await fake.history.clear();
+    deliver('himitsu');
+    await wait(30);
+
+    expect(rowsOf(controller)[0]?.reading).toBe('himitsu');
+    expect(fake.history.puts).toHaveLength(1);
+    expect(await fake.history.list()).toEqual([]);
+  });
+
+  it('never runs two saves at once: a save waits for the existence check of the one before', async () => {
+    const { fake, controller } = setup({}, { historyDelayMs: 10 });
+    void controller.start();
+    fake.engine(0).row({ original: 'one' });
+    await wait(30);
+    expect(fake.history.puts).toHaveLength(1);
+
+    let release: () => void = () => undefined;
+    const realGet = fake.history.get.getMockImplementation()!;
+    fake.history.get.mockImplementationOnce(
+      (id) =>
+        new Promise((resolve) => {
+          release = () => resolve(realGet(id));
+        }),
+    );
+    fake.engine(0).row({ original: 'two' });
+    await wait(30); // the second save is now waiting on its existence check
+    fake.engine(0).row({ original: 'three' });
+    await controller.stop(); // asks for a third save while the second is pending
+    await settle();
+    expect(fake.history.get).toHaveBeenCalledTimes(1);
+    expect(fake.history.puts).toHaveLength(1);
+
+    release();
+    await wait(30);
+    expect(fake.history.get).toHaveBeenCalledTimes(2);
+    // The second save reads the rows after its check, so it already holds all three.
+    expect(fake.history.puts.map((session) => session.entries.length)).toEqual([1, 3, 3]);
+    expect(await originalsInStore(fake)).toEqual([['one', 'two', 'three']]);
+  });
+
+  it('treats a failed existence check as deleted and keeps the conversation going', async () => {
+    const { fake, controller, state } = setup({}, { historyDelayMs: 10 });
+    void controller.start();
+    fake.engine(0).row({ original: 'one' });
+    await wait(30);
+    fake.history.get.mockRejectedValueOnce(new Error('store unavailable'));
+    fake.engine(0).row({ original: 'two' });
+    await wait(30);
+    expect(state()).toMatchObject({ running: true, error: null });
+    expect((await originalsInStore(fake)).sort()).toEqual([['one'], ['two']]);
   });
 
   it('records the fallback engine for a session that fell back', async () => {

@@ -167,6 +167,8 @@ export function createMemoryKeyStore(initial: string | null): KeyStore {
 }
 
 export interface MemoryHistory extends HistoryStore {
+  list: Mock<HistoryStore['list']>;
+  get: Mock<HistoryStore['get']>;
   put: Mock<HistoryStore['put']>;
   delete: Mock<HistoryStore['delete']>;
   clear: Mock<HistoryStore['clear']>;
@@ -181,10 +183,10 @@ export function createMemoryHistory(): MemoryHistory {
   const store: MemoryHistory = {
     puts: [],
     failPuts: false,
-    list: vi.fn(async () =>
+    list: vi.fn<HistoryStore['list']>(async () =>
       [...sessions.values()].map(({ entries, ...rest }) => ({ ...rest, entryCount: entries.length })),
     ),
-    get: vi.fn(async (id: string) => sessions.get(id)),
+    get: vi.fn<HistoryStore['get']>(async (id: string) => structuredClone(sessions.get(id))),
     put: vi.fn<HistoryStore['put']>(async (session: HistorySession) => {
       if (store.failPuts) throw new Error('disk full');
       store.puts.push(structuredClone(session));

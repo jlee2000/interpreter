@@ -232,44 +232,121 @@ export function createConversationController(
   // History
   // ---------------------------------------------------------------------------
 
-  function saveQuietly(session: HistorySession): void {
-    const warn = (error: unknown) => {
-      console.warn('Conversation history could not be saved:', error instanceof Error ? error.name : 'unknown');
-    };
+  function warnHistory(what: string, error: unknown): void {
+    console.warn(`Conversation history could not be ${what}:`, error instanceof Error ? error.name : 'unknown');
+  }
+
+  /** Resolves true when the put succeeded. Never rejects, never throws. */
+  function putQuietly(session: HistorySession): Promise<boolean> {
     try {
-      Promise.resolve(services.history.put(session)).catch(warn);
+      return Promise.resolve(services.history.put(session)).then(
+        () => true,
+        (error: unknown) => {
+          warnHistory('saved', error);
+          return false;
+        },
+      );
     } catch (error) {
-      warn(error);
+      warnHistory('saved', error);
+      return Promise.resolve(false);
+    }
+  }
+
+  /**
+   * Resolves true when the session is still in the store. A failed check counts as gone: a
+   * session the user deleted must never come back, and the worst case of a wrong "gone" is that
+   * later rows go into a session of their own. Never rejects, never throws.
+   */
+  function existsQuietly(id: string): Promise<boolean> {
+    try {
+      return Promise.resolve(services.history.get(id)).then(
+        (session) => session !== undefined,
+        (error: unknown) => {
+          warnHistory('checked', error);
+          return false;
+        },
+      );
+    } catch (error) {
+      warnHistory('checked', error);
+      return Promise.resolve(false);
     }
   }
 
   function createRecorder(mode: ConversationMode, partnerLanguage: LanguageCode): SessionRecorder {
-    const members: RowRecord[] = [];
+    /** Rows that belong to the current session, saved or not yet. */
+    let members: RowRecord[] = [];
+    /** Members that went into a successful put under the current id. */
+    const saved = new Set<RowRecord>();
     let id: string | null = null;
     let startedAt = 0;
     let engine: EngineKind | undefined;
     let timer: ReturnType<typeof setTimeout> | null = null;
+    /** A save is between its existence check and the end of its put. */
+    let saving = false;
+    /** Another save was asked for while one was running. */
+    let again = false;
 
-    const save = () => {
-      if (timer !== null) clearTimeout(timer);
-      timer = null;
-      pendingSaves.delete(self);
+    const beginSession = (): boolean => {
+      if (!members.some((member) => member.row.final)) return false;
+      id = newId();
+      startedAt = members[0]?.row.at ?? Date.now();
+      return true;
+    };
+
+    /** One save. Before re-saving a session that was saved before, check that it still exists. */
+    const saveOnce = async (): Promise<void> => {
       if (id === null) return;
-      const rows = members.map((member) => member.row).filter((row) => row.final);
-      const first = rows[0];
-      if (!first) return;
+      if (saved.size > 0 && !(await existsQuietly(id))) {
+        // The user deleted it in History: forget the session and every row it already held,
+        // including rows that have gained a reading since. Rows never saved start a new one.
+        members = members.filter((member) => !saved.has(member));
+        saved.clear();
+        id = null;
+        if (!beginSession()) return;
+      }
+      const included = members.filter((member) => member.row.final);
+      const first = included[0];
+      if (id === null || !first) return;
       const session: HistorySession = {
         id,
         kind: 'conversation',
         startedAt,
         updatedAt: Date.now(),
         partnerLanguage,
-        title: sessionTitle(first),
+        title: sessionTitle(first.row),
         mode,
-        entries: rows.map((row) => ({ type: 'row', row })),
+        entries: included.map((member) => ({ type: 'row', row: member.row })),
       };
       if (engine) session.engine = engine;
-      saveQuietly(session);
+      const savedId = id;
+      // Awaited so the next save's existence check runs after this put has landed.
+      if ((await putQuietly(session)) && id === savedId) {
+        for (const member of included) saved.add(member);
+      }
+    };
+
+    const save = () => {
+      if (timer !== null) clearTimeout(timer);
+      timer = null;
+      pendingSaves.delete(self);
+      if (saving) {
+        // Never two saves at once: run once more when the current one is done.
+        again = true;
+        return;
+      }
+      saving = true;
+      void (async () => {
+        try {
+          do {
+            again = false;
+            await saveOnce();
+          } while (again);
+        } catch (error) {
+          warnHistory('saved', error);
+        } finally {
+          saving = false;
+        }
+      })();
     };
 
     const self: SessionRecorder = {
@@ -278,12 +355,8 @@ export function createConversationController(
         engine = kind;
       },
       changed() {
-        if (id === null) {
-          // The session is created lazily, when its first row becomes final.
-          if (!members.some((member) => member.row.final)) return;
-          id = newId();
-          startedAt = members[0]?.row.at ?? Date.now();
-        }
+        // The session is created lazily, when its first row becomes final.
+        if (id === null && !beginSession()) return;
         if (timer !== null) return;
         timer = setTimeout(save, historyDelayMs);
         pendingSaves.add(self);
