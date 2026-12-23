@@ -7,7 +7,8 @@ import type {
   SettingsStore,
   Unsubscribe,
 } from '../../contracts';
-import { DEFAULT_SETTINGS, HOME_LANGUAGE, PARTNER_LANGUAGES } from '../../config/languages';
+import { DEFAULT_SETTINGS } from '../../config/defaults';
+import { HOME_LANGUAGE, PARTNER_LANGUAGES } from '../../config/languages';
 import { demoContent, type DemoLine } from './content';
 
 /** In-memory stores for demo mode: nothing touches localStorage or IndexedDB. */

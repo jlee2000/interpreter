@@ -24,7 +24,7 @@ A static single-page app: Vite, React and TypeScript, no backend. The browser ta
 | Path | What it holds |
 |---|---|
 | `src/contracts.ts` | Every shared type and interface. Modules depend on this file, not on each other. |
-| `src/config/languages.ts` | The language pair as data: home language, partner languages, registers, reading system, defaults. |
+| `src/config/` | `languages.ts`: the language pair as data (home language, partner languages, registers, reading system). `defaults.ts`: the settings a fresh install starts with, including the default engine. |
 | `src/core/` | Glue shared by all screens: the service container, React context and hooks, navigation context, test IDs, user-facing error wording. |
 | `src/styles/` | Design tokens and shared component classes. |
 | `src/gemini/` | Model config, the SDK transport, and the `GeminiService` (read, reply, back-translate, reading, explain, utterance translation). |
@@ -114,7 +114,7 @@ The worklet is a plain JavaScript file referenced with `new URL('./capture.workl
 
 ```
 tap Start
-  └─ ConversationController picks an engine (settings.engine; `auto` = Live, falling back to Standard)
+  └─ ConversationController picks an engine (settings.engine: `standard` by default; `auto` = Live, falling back to Standard)
        └─ engine.start(): before its first await, unlock the player and speech and start the microphone;
           then acquire the wake lock
 
@@ -170,7 +170,7 @@ Two-way mode on the Live engine runs two sessions on the same microphone stream,
 `src/features/conversation/controller.ts` is plain TypeScript with no React; the screen reads it through `useSyncExternalStore`.
 
 - `start()` runs inside the tap: it calls `services.createEngine(kind)` and `engine.start(options)` before any `await`, because iPhone Safari unlocks audio and the microphone only in the tap's own call stack.
-- Engine choice comes from the setting: `standard`, `live` (no fallback) or `auto` (Live first).
+- Engine choice comes from the setting: `standard` (the default, D-022), `auto` (Live first, falling back to Standard) or `live` (Live with no fallback).
 - Automatic fallback: on an `error` event of kind `live-unavailable` under `auto`, whether during start or mid-conversation, the controller waits for the Live engine to stop (so it cannot release the shared microphone after Standard has opened it), then starts the Standard engine with the same options, keeps the rows on screen and shows the fallback banner. It happens at most once per start.
 - Rows are kept in order of `row.at` (when the utterance began), with arrival order as the tie-breaker. On the Live engine a lagging session can deliver an earlier row after a later one; it is inserted in its place. The row list keeps the view steady when that happens: pinned to the end if the user is at the end, otherwise anchored to the row at the top of the view.
 - Every engine listener is guarded by engine identity, so a late event from an engine that was dropped is ignored.

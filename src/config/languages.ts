@@ -1,4 +1,4 @@
-import type { LanguageCode, LanguageConfig, Settings } from '../contracts';
+import type { LanguageCode, LanguageConfig } from '../contracts';
 
 /**
  * The language pair is configuration. To add a partner language, add an entry to
@@ -58,14 +58,6 @@ export const PARTNER_LANGUAGES: LanguageConfig[] = [
 ];
 
 export const DEFAULT_PARTNER: LanguageCode = 'ja';
-
-export const DEFAULT_SETTINGS: Settings = {
-  partnerLanguage: DEFAULT_PARTNER,
-  register: 'polite',
-  engine: 'auto',
-  speechOutput: true,
-  showReadings: false,
-};
 
 export function partnerByCode(code: LanguageCode): LanguageConfig {
   const found = PARTNER_LANGUAGES.find((language) => language.code === code);

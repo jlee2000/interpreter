@@ -68,6 +68,10 @@ Run started 2026-12-22 (evening, local time).
 - [x] AT-3H: 15 held-out reply inputs in 3 registers. 44 of 45 equivalent, 44 of 45 register-correct.
 - [x] AT-J: judge controls. 48 of 48 wrong answers rejected, 30 of 30 right answers accepted.
 
+### AT-5, the one full run on the final Live code (2026-12-23, about 01:00)
+
+FAIL. Right session 37 of 41; translations 40 of 58 (69%, bar 85%); dialogues 3 of 3; silence 1 of 2; first output median 5.32 s and p90 20.45 s over all 44 plays (3 unanswered; answered only: median 5.28 s, p90 8.55 s); the 10.2-minute run ended connected; forced close recovered in 3.47 s, 0.22 s and 0.19 s (bar 5 s each). Consequence: the default engine is now Standard (D-022). Because the defaults lived in a file that is part of AT-5's cache key, the final sweep streams AT-5 once more.
+
 ### Preliminary sweep (2026-12-23, about 00:15), before the Live audit fixes
 
 AT-1 PASS 20/20; AT-2 PASS 12/12 screenshots, 99.9% characters, 77/78 translations; AT-3 PASS 43/45 and 44/45; AT-4 PASS 51/51 on all three checks; AT-6 PASS 23/23; AT-8 PASS 32/32, 24 screenshots, repository clean afterwards; AT-9 PASS, 1,062 unit tests, 0 findings. AT-5 and AT-7 wait for the last Live changes; AT-10 runs after the final deploy.

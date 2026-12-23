@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { DEFAULT_SETTINGS } from '../../../src/config/languages';
+import { DEFAULT_SETTINGS } from '../../../src/config/defaults';
 import {
   API_KEY_STORAGE_KEY,
   SETTINGS_STORAGE_KEY,
@@ -81,15 +81,16 @@ describe('settings store', () => {
     const store = createSettingsStore();
     const listener = vi.fn();
     store.subscribe(listener);
-    store.set({ engine: 'standard' });
-    expect(store.get().engine).toBe('standard');
+    // A value that differs from the default, so the change is real.
+    store.set({ engine: 'live' });
+    expect(store.get().engine).toBe('live');
     expect(JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY) ?? '{}')).toEqual({
       ...DEFAULT_SETTINGS,
-      engine: 'standard',
+      engine: 'live',
     });
     expect(listener).toHaveBeenCalledTimes(1);
     expect(listener).toHaveBeenCalledWith(store.get());
-    expect(createSettingsStore().get().engine).toBe('standard');
+    expect(createSettingsStore().get().engine).toBe('live');
   });
 
   it('keeps the current value when a patch holds an invalid value', () => {

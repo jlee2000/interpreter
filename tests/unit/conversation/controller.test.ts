@@ -739,7 +739,7 @@ describe('history', () => {
 
   it('saves again on stop, without waiting for the debounce', async () => {
     vi.useFakeTimers();
-    const { fake, controller } = setup({}, { historyDelayMs: 1000 });
+    const { fake, controller } = setup({ settings: { engine: 'live' } }, { historyDelayMs: 1000 });
     void controller.start();
     fake.engine(0).row({ original: 'open row', final: false });
     await controller.stop();

@@ -1,6 +1,6 @@
 import { expect, type Browser, type BrowserContext, type Page, type PlaywrightWorkerArgs, type TestInfo } from '@playwright/test';
 import type { Settings } from '../../../src/contracts';
-import { DEFAULT_SETTINGS } from '../../../src/config/languages';
+import { DEFAULT_SETTINGS } from '../../../src/config/defaults';
 import type { Tab } from '../../../src/core/navigation';
 import { TID } from '../../../src/core/testids';
 import { API_KEY_STORAGE_KEY, SETTINGS_STORAGE_KEY } from '../../../src/features/settings/stores';

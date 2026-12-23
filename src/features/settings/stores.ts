@@ -1,5 +1,6 @@
 import type { EngineChoice, KeyStore, Register, Settings, SettingsStore, Unsubscribe } from '../../contracts';
-import { DEFAULT_SETTINGS, PARTNER_LANGUAGES } from '../../config/languages';
+import { DEFAULT_SETTINGS } from '../../config/defaults';
+import { PARTNER_LANGUAGES } from '../../config/languages';
 
 /**
  * Settings and the API key, both in this browser's localStorage.

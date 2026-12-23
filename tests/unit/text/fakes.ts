@@ -13,7 +13,8 @@ import type {
   SettingsStore,
 } from '../../../src/contracts';
 import { GeminiError } from '../../../src/contracts';
-import { DEFAULT_SETTINGS, HOME_LANGUAGE, PARTNER_LANGUAGES, partnerByCode } from '../../../src/config/languages';
+import { DEFAULT_SETTINGS } from '../../../src/config/defaults';
+import { HOME_LANGUAGE, PARTNER_LANGUAGES, partnerByCode } from '../../../src/config/languages';
 
 export interface Deferred<T> {
   promise: Promise<T>;

@@ -216,10 +216,11 @@ describe('Settings screen: translation and output', () => {
     expect(services.settings.get().register).toBe('formal');
 
     const engine = screen.getByTestId(TID.settingEngine) as HTMLSelectElement;
+    expect(engine.value).toBe('standard'); // the default: see DECISIONS.md, D-022
     expect(within(engine).getAllByRole('option').map((o) => o.textContent)).toEqual([
+      'Standard (recommended)',
       'Live, with automatic fallback',
       'Live only',
-      'Standard',
     ]);
     await user.selectOptions(engine, 'live');
     expect(services.settings.get().engine).toBe('live');

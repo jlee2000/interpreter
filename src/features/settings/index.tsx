@@ -13,19 +13,19 @@ const REGISTER_OPTIONS: Array<{ value: Register; label: string }> = [
 
 const ENGINE_OPTIONS: Array<{ value: EngineChoice; label: string; help: string }> = [
   {
+    value: 'standard',
+    label: 'Standard (recommended)',
+    help: 'Waits for each pause, then translates what was said. The most accurate engine in testing.',
+  },
+  {
     value: 'auto',
     label: 'Live, with automatic fallback',
-    help: 'Streams speech for the quickest translation, and switches to Standard if Live cannot start.',
+    help: 'Shows captions while a person is still speaking. Less accurate in testing, and it can fall behind. Switches to Standard if Live cannot start.',
   },
   {
     value: 'live',
     label: 'Live only',
-    help: 'Streams speech for the quickest translation. If Live cannot start, the conversation stops.',
-  },
-  {
-    value: 'standard',
-    label: 'Standard',
-    help: 'Waits for each pause, then translates what was said. Slower than Live.',
+    help: 'The same streaming engine, without the fallback: if Live cannot start, the conversation stops.',
   },
 ];
 
