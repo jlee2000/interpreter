@@ -490,7 +490,9 @@ a {
   background: var(--surface);
   border-radius: var(--radius) var(--radius) 0 0;
   padding: var(--s4);
-  padding-bottom: calc(var(--s4) + var(--safe-bottom));
+  /* The home-indicator inset is a border, not padding: scrolled content shows through
+     padding inside a scroll container, but never through a border. */
+  border-bottom: var(--safe-bottom) solid var(--surface);
   padding-left: calc(var(--s4) + var(--safe-left));
   padding-right: calc(var(--s4) + var(--safe-right));
 }

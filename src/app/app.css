@@ -1,0 +1,62 @@
+/*
+ * Shell layout. Builds on tokens.css and base.css; colours come from tokens only.
+ * #root is a 100dvh flex column: top region (banners), the screens, then the tab bar.
+ */
+
+.app-shell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Banners and the demo chip sit below the status bar and above the screens. */
+.app-top {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: calc(var(--safe-top) + var(--s2)) calc(var(--s4) + var(--safe-right)) 0 calc(var(--s4) + var(--safe-left));
+  min-width: 0;
+}
+
+/* The top region already clears the safe area, so the screen below must not add it again. */
+.app-shell-with-top .app-screen > .screen {
+  padding-top: 0;
+}
+
+.app-demo {
+  display: flex;
+  justify-content: center;
+}
+
+.app-update {
+  align-items: center;
+}
+
+.app-screens {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Every screen stays mounted; the inactive ones carry the hidden attribute (display: none in base.css). */
+.app-screen {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-tab-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.app-problem .card {
+  margin-top: var(--s4);
+}

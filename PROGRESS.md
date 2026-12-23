@@ -47,7 +47,7 @@ Run started 2026-12-22 (evening, local time).
 | Gemini service | `src/gemini/`, AT-1, AT-2, AT-3 | running |
 | Audio and Standard engine | `src/audio/`, `src/engines/standard/`, AT-4, AT-6 | running |
 | Live engine | `src/live/`, AT-5, AT-6 | running |
-| Shell, PWA, demo mode | `src/app/`, `public/`, `index.html`, `vite.config.ts`, AT-8 spec | running |
+| Shell, PWA, demo mode | `src/app/`, `public/`, `index.html`, `vite.config.ts`, AT-8 spec | done, 52 unit tests, AT-8 29 of 29 after one fix loop (bottom-sheet safe area in `base.css`), committed |
 | Settings and history | `src/features/settings/`, `src/features/history/` | done, 80 unit tests, committed |
 | Text screens | `src/features/text/` | done, 101 unit tests, committed |
 | Conversation screen | `src/features/conversation/` | done, 76 unit tests, committed |
@@ -75,3 +75,4 @@ Run started 2026-12-22 (evening, local time).
 
 | Milestone | Loop | What failed | Who fixed |
 |---|---|---|---|
+| 5 | 1 | AT-8: Explain sheet text intruded into the home-indicator inset (shared `.sheet` style reserved the inset as padding inside a scroll container) | orchestrator, one-line CSS fix proposed by the shell builder |

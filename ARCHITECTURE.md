@@ -35,8 +35,8 @@ A static single-page app: Vite, React and TypeScript, no backend. The browser ta
 | `src/features/text/` | Read and Reply screens. |
 | `src/features/settings/` | Settings screen, settings store, key store. |
 | `src/features/history/` | History screen, IndexedDB store, Markdown export. |
-| `src/app/` | Shell: tab navigation, offline banner, demo mode, service worker registration. |
-| `public/` | Manifest, icons, service worker. |
+| `src/app/` | Shell: tab navigation, offline and update banners, per-screen error boundaries, demo mode (`?demo=1`, `?tab=`), the service worker source (`src/app/sw/`) and its registration (`pwa.ts`). |
+| `public/` | Manifest and icons. `sw.js` is not here: `vite.config.ts` generates it at build time. |
 | `tests/` | `unit/` (Vitest, no network), `at6/` (half-duplex proofs), `at/` (acceptance runners that call the real API through a cache), `e2e/` (Playwright), `fixtures/`, `judges/` (rubrics), `lib/` (cache, judge, harness). |
 | `scripts/` | `verify.ts` (runs the acceptance tests), fixture generators, preflight and research probes. |
 | `docs/` | `gemini-notes.md` (verified API facts with URLs and dates), experiments, screenshots. |
@@ -112,6 +112,20 @@ The screen (`src/features/text/`) is thin React over plain TypeScript controller
 | App shell | Cache Storage (service worker) | Built files only. API calls are never cached. |
 
 Both stores (`src/features/settings/stores.ts`, `src/features/history/store.ts`) keep working in memory when storage is missing, blocked or throws, and the history store also falls back when IndexedDB takes more than 5 seconds to open (it has hung on iOS Safari before). `HistoryStore.persistent` is false in that case and the History screen says so. Two tabs stay in step through the `storage` event. Demo mode builds the same stores with `{ storage: null }` and `{ memoryOnly: true }`, so it writes nothing.
+
+## The shell and the PWA
+
+- `src/app/App.tsx` creates the service container once (the real one, or the demo one for `?demo=1`) and keeps all four screens mounted, hiding the inactive ones, so a running conversation and typed text survive a tab switch. Each screen sits in its own error boundary.
+- **Build id.** Every build gets an id, a UTC timestamp plus the short commit hash (for example `20261223T034202Z-fbe85c5`). `vite.config.ts` exposes it as `import.meta.env.VITE_BUILD_ID` (shown in Settings) and bakes the same id into `sw.js`.
+- **Service worker** (`src/app/sw/worker.ts`, compiled to `dist/sw.js` by a small plugin in `vite.config.ts`; hand-written, D-012). `strategy.ts` is a pure classifier with unit tests:
+  - page navigations: network first with `cache: 'no-store'`; the cached `index.html` is used only when the network fails, so a deploy is picked up on the next load;
+  - hashed files under `assets/`: cache first (their names change when their content does);
+  - manifest and icons: network first with cache fallback;
+  - everything cross-origin, every non-GET request and every WebSocket: not handled at all. Gemini traffic never touches the worker.
+  - `install` precaches the shell and calls `skipWaiting`; `activate` deletes older caches named `interpreter-shell-*` (other sites share the `github.io` origin, so nothing else is touched) and claims clients.
+- **Registration** (`src/app/pwa.ts`): production builds only, `updateViaCache: 'none'`, `update()` on load and whenever the page becomes visible. When a new worker takes control, the shell shows "A new version is ready" with a Reload button. It never reloads by itself, because a conversation may be running.
+- **Icons** are generated once with `npm run icons` (`scripts/gen-icons.ts`, Playwright rendering an SVG) and committed. The build needs no browser.
+- **Demo mode** (`src/app/demo/`): in-memory stores, a canned `GeminiService`, and a scripted engine that follows the same event protocol as the real ones. No network, no microphone, no storage.
 
 ## Test fixtures
 
