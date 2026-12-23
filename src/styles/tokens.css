@@ -1,0 +1,93 @@
+/*
+ * Design tokens. Screens use these variables and the classes in base.css.
+ * Light is the default; dark follows the system setting.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --surface-2: #efede8;
+  --border: #dcd9d1;
+  --overlay: rgb(20 20 18 / 0.45);
+
+  /* Text */
+  --text: #1b1b18;
+  --text-muted: #5f5d57;
+  --text-on-accent: #ffffff;
+
+  /* Accent and states */
+  --accent: #0b6b62;
+  --accent-strong: #08524b;
+  --accent-soft: #dcefec;
+  --live: #c8321f; /* microphone is open */
+  --live-soft: #fbe4df;
+  --warn: #8a5a00;
+  --warn-soft: #fcefcf;
+  --danger: #b42318;
+  --danger-soft: #fbe4e1;
+  --ok: #1d7a3e;
+  --ok-soft: #dff3e5;
+
+  /* Chat sides */
+  --them: #ecebe6;
+  --me: #dcefec;
+
+  /* Type */
+  --font: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Apple SD Gothic Neo',
+    'Segoe UI', 'Noto Sans JP', 'Noto Sans KR', system-ui, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-show: clamp(2rem, 9vw, 3.25rem);
+
+  /* Space and shape */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --tap: 44px; /* smallest tap target */
+  --tabbar-height: 56px;
+
+  /* Safe areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121211;
+    --surface: #1c1c1a;
+    --surface-2: #262623;
+    --border: #3a3935;
+    --overlay: rgb(0 0 0 / 0.6);
+
+    --text: #f1f0ec;
+    --text-muted: #a8a59d;
+    --text-on-accent: #06211e;
+
+    --accent: #4fd1c1;
+    --accent-strong: #7fe0d3;
+    --accent-soft: #173a36;
+    --live: #ff7a66;
+    --live-soft: #46201a;
+    --warn: #f2c166;
+    --warn-soft: #3d3014;
+    --danger: #ff8a7d;
+    --danger-soft: #45201c;
+    --ok: #6fd391;
+    --ok-soft: #173624;
+
+    --them: #2a2a27;
+    --me: #173a36;
+  }
+}
