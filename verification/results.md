@@ -1,6 +1,6 @@
 # Verification results
 
-Written by `npm run verify:deployed` at 2026-12-23T06:35:12.771Z.
+Written by `npm run verify -- --only AT-9` at 2026-12-23T07:02:58.624Z.
 
 | ID | What | Status | Numbers | Evidence |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ Written by `npm run verify:deployed` at 2026-12-23T06:35:12.771Z.
 | AT-6 | Half-duplex | **PASS** | 23 of 23 half-duplex proofs passed across 3 files. | `verification/at6/vitest.log`<br>`verification/at6/vitest.json` |
 | AT-7 | End to end in Chromium with a fake microphone | **PASS** | 15 of 15 browser tests passed. | `verification/at7/playwright.log`<br>`verification/at7/playwright.json` |
 | AT-8 | Layout in WebKit at 390 by 844 | **PASS** | 32 of 32 browser tests passed. 24 screenshots in docs/screens/. | `verification/at8/playwright.log`<br>`verification/at8/playwright.json`<br>`docs/screens/` |
-| AT-9 | Build hygiene | **PASS** | typecheck ok, lint ok, unit tests ok (1081 passed), build ok with 0 warnings; 0 key or personal-information findings across 14 dist files, 357 tracked files and 31 commits. | `verification/at9/typecheck.log`<br>`verification/at9/lint.log`<br>`verification/at9/unit-tests.log`<br>`verification/at9/build.log`<br>`verification/at9/scan.json` |
+| AT-9 | Build hygiene | **PASS** | typecheck ok, lint ok, unit tests ok (1081 passed), build ok with 0 warnings; 0 key or personal-information findings across 14 dist files, 471 tracked files and 34 commits. | `verification/at9/typecheck.log`<br>`verification/at9/lint.log`<br>`verification/at9/unit-tests.log`<br>`verification/at9/build.log`<br>`verification/at9/scan.json` |
 | AT-10 | Deployed site | **PASS** | 7 of 7 URLs answered HTTPS 200 (page, manifest, service worker, icons). Smoke: 3 of 3 browser tests passed. | `verification/at10/probes.json`<br>`verification/at10/playwright.log`<br>`verification/at10/playwright.json` |
 | AT-J | Judge controls | **PASS** | The judge rejected 48 of 48 wrong answers (100%, bar 95%) and accepted 30 of 30 right answers (100%, bar 90%). As expected by rubric: translation 56/56, back-translation 12/12, register 10/10. | `verification/atj/controls.json` |
 

@@ -1,6 +1,6 @@
 # Interpreter
 
-A personal translator between English and one partner language (Japanese by default), built as a web app for iPhone Safari. It has two modes: live conversation, and text. It is a static site with no backend: your browser talks to Google's Gemini API directly.
+A personal translator between English and one partner language (Japanese by default), built as a web app with iPhone Safari in mind. It has two modes: live conversation, and text. It is a static site with no backend: your browser talks to Google's Gemini API directly.
 
 **Try it:** https://jlee2000.github.io/interpreter/
 
@@ -13,7 +13,7 @@ A personal translator between English and one partner language (Japanese by defa
 - **Two-way:** the phone sits between two people. Each speaks their own language. The screen shows each utterance with its translation, and the app speaks the translation.
 - **Listen:** one direction only, partner language to English, as running captions.
 - Two engines. **Standard** (the default) waits for a pause, then transcribes and translates the utterance in one request. **Live** streams audio to Gemini's Live translation model and shows captions while a person is still speaking; it falls back to Standard if it cannot start.
-- While the app is speaking it does not listen, so it does not translate its own voice.
+- In two-way mode, while the app is speaking it does not pass microphone audio to the model, so it does not translate its own voice. Listen mode keeps listening; use headphones there if you turn speech on.
 - A "show to the other person" view puts the latest translation in very large type.
 
 **Text**
@@ -21,11 +21,11 @@ A personal translator between English and one partner language (Japanese by defa
 - **Read:** paste text, or add screenshots of a chat. You get a short gist, then every message in order with who said it, the original, the English, and a note where tone or slang changes the meaning. Tap a message for a word-by-word gloss.
 - **Reply:** type English and get a reply in the partner language in a casual, polite or formal register, with a romanised reading, two alternative phrasings, and a back-translation made by a separate request that sees only the partner-language text, as an independent check on what you are about to send.
 
-**Also:** history kept on the device (export as Markdown, delete one or all), installable to the home screen, works in light and dark.
+**Also:** history kept on the device (export as Markdown, delete one or all), a web app manifest and service worker so it can be added to a home screen, light and dark.
 
 ## What has been verified, and what has not
 
-Everything below was measured on 2026-12-23 by `npm run verify`. Speech tests used 39 audio clips made with computer voices; screenshot tests used 12 synthetic chat screenshots; where meaning had to be graded, a second Gemini model judged it against a written rubric. The numbers, the evidence and the limits of each test are in [`REPORT.md`](REPORT.md) and [`verification/results.md`](verification/results.md).
+Everything below was measured on 2026-12-23 by `npm run verify` (the last row by `npm run verify:deployed`). Speech tests used 39 audio clips made with computer voices; screenshot tests used 12 synthetic chat screenshots; where meaning had to be graded, a second Gemini model judged it against a written rubric. The numbers, the evidence and the limits of each test are in [`REPORT.md`](REPORT.md) and [`verification/results.md`](verification/results.md).
 
 | Test | Result |
 |---|---|
@@ -34,7 +34,7 @@ Everything below was measured on 2026-12-23 by `npm run verify`. Speech tests us
 | Replies (15 inputs in 3 registers) | Pass: 43 of 45 back-translations judged equivalent; 44 of 45 in the requested register |
 | Standard engine on every audio clip | Pass: language, transcript and translation right on 51 of 51 segments; silence produced nothing |
 | **Live engine on every audio clip, in real time** | **Fail: 45 of 58 translations judged correct (77.6%; the bar was 85%). Connection handling passed: a 10-minute conversation stayed connected and a killed connection recovered within 4 seconds** |
-| Half-duplex (the app must not hear itself) | Pass: 23 of 23 proofs |
+| Half-duplex in two-way mode (the app must not hear itself), with simulated speakers | Pass: 23 of 23 proofs |
 | End to end in Chromium with real Gemini calls | Pass: 15 of 15 flows |
 | Layout in WebKit at 390 by 844, light and dark | Pass: 32 of 32 checks |
 | Build hygiene (typecheck, lint, 1,081 unit tests, no secrets or personal data) | Pass |
@@ -42,7 +42,9 @@ Everything below was measured on 2026-12-23 by `npm run verify`. Speech tests us
 
 Because the Live engine missed its bar, the Standard engine is the default. Live can be chosen in Settings.
 
-**Not tested:** any real iPhone, any real microphone, and any human speech. The code is written for iPhone Safari's rules (a tap before audio, its own audio capture and resampling, safe areas, a wake lock), but how it behaves on a phone, including how loud the spoken translation is and whether the app ever hears itself in an echoey room, has not been observed. Only Japanese has been tested; Korean is configured but untested.
+**Built and unit-tested, but not covered by any of the tests above:** the word-by-word gloss, the romanised reading, the alternative phrasings of a reply, Listen mode on the Standard engine, and exporting or deleting history.
+
+**Not tested:** any real iPhone, any real microphone, and any human speech. The code is written for iPhone Safari's rules (a tap before audio, its own audio capture and resampling, safe areas, a wake lock), but how it behaves on a phone has not been observed: whether it installs to the home screen, how loud the spoken translation is, whether the app ever hears itself in an echoey room. Only Japanese has been tested; Korean is configured but untested.
 
 ## Run it yourself
 

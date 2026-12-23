@@ -19,7 +19,9 @@ const ID = 'AT-9';
 const TITLE = 'Build hygiene';
 
 const KEY_SHAPE = /AIza[0-9A-Za-z_-]{35}/g;
-const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
+// A domain label starts with a letter or digit and the last label is alphabetic, as in any
+// real address. That keeps `name@1.2.3` and log fragments such as `Starting@-0.0` out.
+const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
 const ALLOWED_EMAIL_DOMAINS = ['users.noreply.github.com', 'example.com', 'example.org', 'example.net'];
 /** Things that look like an email address but are package specifiers (`name@1.2.3`) or asset names. */
 const NOT_AN_EMAIL = /@\d+\.\d+(\.\d+)?([-+][\w.]+)?$|\.(png|jpg|jpeg|svg|webp|js|ts|css)$/i;

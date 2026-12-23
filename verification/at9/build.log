@@ -12,8 +12,8 @@ dist/assets/capture.worklet-CpKF8kIQ.js     1.80 kB
 dist/sw.js                                  5.63 kB
 dist/assets/index-BU87OVIv.css             19.97 kB │ gzip:  4.74 kB
 dist/assets/rolldown-runtime-Dl_DZoUm.js    0.59 kB │ gzip:  0.35 kB
-dist/assets/index-C5QLMQFJ.js             190.11 kB │ gzip: 61.86 kB
+dist/assets/index-wDCwC89N.js             190.11 kB │ gzip: 61.86 kB
 dist/assets/react-BwYW3HXU.js             217.83 kB │ gzip: 67.88 kB
 dist/assets/gemini-sdk-BSj54mPn.js        434.47 kB │ gzip: 80.98 kB
 
-✓ built in 69ms
+✓ built in 73ms
