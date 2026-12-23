@@ -65,3 +65,33 @@ export function classifyRequest(request: RequestFacts, scope: ScopeFacts): Fetch
   if (path.startsWith('assets/')) return 'asset';
   return 'static';
 }
+
+/** A page posts `{ type: BUILD_ID_REQUEST }` with a MessagePort; the worker answers on the port. */
+export const BUILD_ID_REQUEST = 'interpreter:build-id-request';
+export const BUILD_ID_REPLY = 'interpreter:build-id';
+
+export interface BuildIdReply {
+  type: typeof BUILD_ID_REPLY;
+  buildId: string;
+}
+
+export function isBuildIdRequest(data: unknown): boolean {
+  return typeof data === 'object' && data !== null && (data as { type?: unknown }).type === BUILD_ID_REQUEST;
+}
+
+export function buildIdFromReply(data: unknown): string | null {
+  if (typeof data !== 'object' || data === null) return null;
+  const reply = data as { type?: unknown; buildId?: unknown };
+  return reply.type === BUILD_ID_REPLY && typeof reply.buildId === 'string' ? reply.buildId : null;
+}
+
+/**
+ * After a controller change: does this page run an older build than the worker now in charge?
+ * The worker's own build id decides. The first install and the first launch after a deploy (the
+ * page already came from the network as the new build) are not updates. Only when the worker
+ * cannot say (`null`) does the old rule apply: a page that already had a controller is stale.
+ */
+export function isStalePage(pageBuildId: string, workerBuildId: string | null, pageWasControlled: boolean): boolean {
+  if (workerBuildId === null) return pageWasControlled;
+  return workerBuildId !== pageBuildId;
+}

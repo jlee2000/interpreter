@@ -3,11 +3,11 @@ import { GeminiError } from '../../contracts';
 import { HOME_LANGUAGE, PARTNER_LANGUAGES, partnerByCode } from '../../config/languages';
 import { MODELS } from '../../gemini';
 import { createDemoEngine } from './engine';
-import { createDemoGemini, defaultLatency } from './gemini';
+import { createDemoGemini, seededLatency } from './gemini';
 import { createMemoryHistoryStore, createMemoryKeyStore, createMemorySettingsStore, demoHistory } from './stores';
 
 export interface DemoOptions {
-  /** Milliseconds before each fake Gemini call resolves. Default: 300 to 600. */
+  /** Milliseconds before each fake Gemini call resolves. Default: a repeatable sequence from 300 to 600. */
   latency?: () => number;
   /** Time between scripted conversation rows. Default 2000 ms. */
   rowIntervalMs?: number;
@@ -27,7 +27,7 @@ export function createDemoServices(options: DemoOptions = {}): AppServices {
   const settings = createMemorySettingsStore();
   const keyStore = createMemoryKeyStore(DEMO_KEY);
   const history = createMemoryHistoryStore(demoHistory(options.now));
-  const gemini = createDemoGemini({ latency: options.latency ?? defaultLatency });
+  const gemini = createDemoGemini({ latency: options.latency ?? seededLatency() });
 
   const requireKey = () => {
     if (!keyStore.get()) throw new GeminiError('no-key', 'Add your Gemini API key in Settings first.');

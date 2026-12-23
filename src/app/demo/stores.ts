@@ -101,8 +101,13 @@ function titleOf(text: string): string {
   return trimmed.length > 48 ? `${trimmed.slice(0, 47)}…` : trimmed;
 }
 
-/** Three invented sessions: a six-row conversation, a Read with a reply, and a short Listen session. */
-export function demoHistory(now: number = Date.now()): HistorySession[] {
+/**
+ * Three invented sessions: a six-row conversation, a Read with a reply, and a short Listen session.
+ * Times are whole minutes before `now` (rounded down to the minute), so the list always reads the
+ * same for the same clock: today 2 hours ago, yesterday, and three days ago.
+ */
+export function demoHistory(clock: number = Date.now()): HistorySession[] {
+  const now = Math.floor(clock / MINUTE) * MINUTE;
   const partner = PARTNER_LANGUAGES[0] ?? HOME_LANGUAGE;
   const content = demoContent(partner.code);
 

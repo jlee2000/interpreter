@@ -21,9 +21,16 @@ export interface DemoEngineTiming {
  * every `rowIntervalMs`, a row streams in (three `row` events with `final: false`, then one with
  * `final: true`), followed by `speaking` and back to `listening` when speech output is on. Two-way
  * mode alternates directions (unless a direction is forced); Listen mode is partner to home only.
+ * The script plays once (six lines in two-way, four announcements in Listen); the engine then keeps
+ * listening with nothing more to say, so a screen left running settles into one fixed state.
  * `stop` marks the open row final, emits `stopped` and leaves no timer running.
  */
+/** Makes row ids unique across engines without reading the clock (tests freeze it). */
+let engineSerial = 0;
+
 export function createDemoEngine(kind: EngineKind, timing: DemoEngineTiming = { rowIntervalMs: 2000 }): ConversationEngine {
+  engineSerial += 1;
+  const serial = engineSerial;
   const interval = Math.max(10, timing.rowIntervalMs);
   const step = interval / 10;
 
@@ -59,7 +66,13 @@ export function createDemoEngine(kind: EngineKind, timing: DemoEngineTiming = { 
     timers.add(timer);
   };
 
+  const scriptLength = (start: EngineStartOptions): number => {
+    const content = demoContent(start.partner.code);
+    return start.mode === 'listen' ? content.announcements.length : content.dialogue.length;
+  };
+
   const nextLine = (start: EngineStartOptions): DemoLine | null => {
+    if (rowCount >= scriptLength(start)) return null;
     const content = demoContent(start.partner.code);
     if (start.mode === 'listen') {
       return content.announcements[rowCount % content.announcements.length] ?? null;
@@ -94,7 +107,7 @@ export function createDemoEngine(kind: EngineKind, timing: DemoEngineTiming = { 
     const original = fromPartner ? line.partner : line.home;
     const translation = fromPartner ? line.home : line.partner;
     const row: ConversationRow = {
-      id: `demo-row-${rowCount}-${Date.now().toString(36)}`,
+      id: `demo-row-${serial}-${rowCount}`,
       at: Date.now(),
       sourceLanguage: fromPartner ? start.partner.code : start.home.code,
       targetLanguage: fromPartner ? start.home.code : start.partner.code,
@@ -127,7 +140,7 @@ export function createDemoEngine(kind: EngineKind, timing: DemoEngineTiming = { 
         setStatus('listening');
       }
     }, step * 3);
-    later(streamRow, interval);
+    if (rowCount < scriptLength(start)) later(streamRow, interval);
   };
 
   return {

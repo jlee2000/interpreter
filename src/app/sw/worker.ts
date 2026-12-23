@@ -9,7 +9,15 @@
  * network fails. Gemini traffic is cross-origin and passes straight through.
  */
 import { BASE, BUILD_ID, PRECACHE } from './facts';
-import { cacheNameFor, classifyRequest, staleCaches, type FetchStrategy } from './strategy';
+import {
+  BUILD_ID_REPLY,
+  cacheNameFor,
+  classifyRequest,
+  isBuildIdRequest,
+  staleCaches,
+  type BuildIdReply,
+  type FetchStrategy,
+} from './strategy';
 
 const CACHE = cacheNameFor(BUILD_ID);
 const INDEX_URL = `${BASE}index.html`;
@@ -35,6 +43,13 @@ sw.addEventListener('activate', (event) => {
       await sw.clients.claim();
     })(),
   );
+});
+
+// A page asks which build this worker belongs to, to tell a real update from a first install.
+sw.addEventListener('message', (event) => {
+  if (!isBuildIdRequest(event.data)) return;
+  const reply: BuildIdReply = { type: BUILD_ID_REPLY, buildId: BUILD_ID };
+  event.ports[0]?.postMessage(reply);
 });
 
 sw.addEventListener('fetch', (event) => {

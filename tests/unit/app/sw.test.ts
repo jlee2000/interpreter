@@ -4,7 +4,14 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { classifyRequest, staleCaches, type RequestFacts } from '../../../src/app/sw/strategy';
+import {
+  BUILD_ID_REPLY,
+  BUILD_ID_REQUEST,
+  buildIdFromReply,
+  classifyRequest,
+  staleCaches,
+  type RequestFacts,
+} from '../../../src/app/sw/strategy';
 import { BASE_PATH, isShellOutput, isShellPublicFile, renderServiceWorker } from '../../../vite.config';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -283,6 +290,20 @@ describe('compiled service worker', () => {
     expect(await dispatchFetch(box, { url: `${ORIGIN}/interpreter/`, mode: 'navigate' })).toBe(
       'network:/interpreter/index.html',
     );
+  });
+
+  it('answers a build-id request on the transferred port, and ignores other messages', async () => {
+    const box = load(code);
+    const port = { postMessage: vi.fn() };
+    box.listeners.get('message')?.({ data: { type: BUILD_ID_REQUEST }, ports: [port] });
+    expect(port.postMessage).toHaveBeenCalledWith({ type: BUILD_ID_REPLY, buildId: BUILD });
+    expect(buildIdFromReply(port.postMessage.mock.calls[0]?.[0])).toBe(BUILD);
+
+    port.postMessage.mockClear();
+    box.listeners.get('message')?.({ data: { type: 'something-else' }, ports: [port] });
+    box.listeners.get('message')?.({ data: 'text', ports: [port] });
+    box.listeners.get('message')?.({ data: { type: BUILD_ID_REQUEST }, ports: [] });
+    expect(port.postMessage).not.toHaveBeenCalled();
   });
 
   it('serves hashed assets from the cache first, and other files from the network first', async () => {

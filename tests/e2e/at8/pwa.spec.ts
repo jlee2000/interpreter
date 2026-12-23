@@ -1,10 +1,12 @@
 // The PWA pieces of the built app, in the same WebKit setup as AT-8: manifest, icons, iOS meta
 // tags, and the service worker (reachable, carrying the build id, registering and taking control).
 
+import type { Page } from '@playwright/test';
 import { TID } from '../../../src/core/testids';
-import { expect, test, tid } from './helpers';
+import { startDeployServer } from './deployServer';
+import { expect, STABLE_CONTEXT, test, tid } from './helpers';
 
-test.use({ serviceWorkers: 'allow' });
+test.use({ serviceWorkers: 'allow', ...STABLE_CONTEXT });
 
 function pngSize(bytes: Buffer): { width: number; height: number } {
   expect(bytes.subarray(1, 4).toString('ascii')).toBe('PNG');
@@ -104,4 +106,94 @@ test('the service worker carries the app build id, registers, and controls the p
   expect(caches).toContain(`interpreter-shell-${buildId}`);
   // A first install is not an update: no "new version" notice.
   await expect(page.getByText('A new version is ready.')).toHaveCount(0);
+});
+
+const UPDATE_NOTICE = 'A new version is ready.';
+
+/** Loads the demo from `url`, waits until the service worker controls the page, and returns the build id. */
+async function controlledPage(page: Page, url: string): Promise<string> {
+  await page.goto(url);
+  await expect(tid(page, TID.navConversation)).toBeVisible();
+  const supported = await page.evaluate(() => 'serviceWorker' in navigator);
+  test.skip(!supported, 'This WebKit build has no service worker support');
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  // The first install claims the open page: it becomes controlled without a reload.
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
+  const source = await page.evaluate(() => fetch('sw.js', { cache: 'no-store' }).then((response) => response.text()));
+  return /var BUILD_ID = "([^"]+)"/.exec(source)?.[1] ?? '';
+}
+
+test('the first install of the worker does not show the update notice', async ({ page }) => {
+  await controlledPage(page, './?demo=1');
+  // Give the build-id handshake time to answer before concluding nothing was shown.
+  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 500)));
+  await expect(page.getByText(UPDATE_NOTICE)).toHaveCount(0);
+});
+
+test('an open page that was never reloaded shows the update notice when a new build takes over (audit A-12)', async ({
+  page,
+}) => {
+  const server = await startDeployServer();
+  try {
+    const buildId = await controlledPage(page, `${server.appUrl}?demo=1`);
+    expect(buildId).not.toBe('');
+    await expect(page.getByText(UPDATE_NOTICE)).toHaveCount(0);
+
+    // A deploy: from now on the server answers with the worker of another build. The page keeps
+    // running the old build and is never reloaded.
+    const original = await page.evaluate(() => fetch('sw.js', { cache: 'no-store' }).then((response) => response.text()));
+    const deployed = original.split(buildId).join(`${buildId}-next`);
+    expect(deployed).not.toBe(original);
+    server.deployWorker(deployed);
+
+    // The app checks for a new worker whenever the page becomes visible (a home-screen app resumed).
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+
+    // The new worker installs, deletes the old build's cache, and claims the open page.
+    await expect
+      .poll(() => page.evaluate(() => caches.keys()), { timeout: 20_000 })
+      .toEqual([`interpreter-shell-${buildId}-next`]);
+    await expect(page.getByText(UPDATE_NOTICE)).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('button', { name: 'Reload' })).toBeVisible();
+    // The page did not reload on its own: the old build is still running.
+    expect(await page.evaluate(() => performance.getEntriesByType('navigation').length)).toBe(1);
+  } finally {
+    await page.close();
+    await server.close();
+  }
+});
+
+test('a new worker of the build the page already runs takes control without the notice (first launch after a deploy)', async ({
+  page,
+}) => {
+  const server = await startDeployServer();
+  try {
+    const buildId = await controlledPage(page, `${server.appUrl}?demo=1`);
+    await page.evaluate(() => {
+      const counter = window as unknown as { __controllerChanges: number };
+      counter.__controllerChanges = 0;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        counter.__controllerChanges += 1;
+      });
+    });
+
+    // New bytes, same build id: what a page that came from the network as the new build sees
+    // when the new worker activates. Without asking the worker, this would look like an update.
+    const original = await page.evaluate(() => fetch('sw.js', { cache: 'no-store' }).then((response) => response.text()));
+    server.deployWorker(`${original}\n// same build, new bytes\n`);
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { __controllerChanges: number }).__controllerChanges), {
+        timeout: 20_000,
+      })
+      .toBe(1);
+    // Let the build-id handshake answer, then check nothing was shown.
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 1000)));
+    await expect(page.getByText(UPDATE_NOTICE)).toHaveCount(0);
+    expect(await page.evaluate(() => caches.keys())).toEqual([`interpreter-shell-${buildId}`]);
+  } finally {
+    await page.close();
+    await server.close();
+  }
 });

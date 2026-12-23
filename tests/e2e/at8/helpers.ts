@@ -15,8 +15,33 @@ export const SCHEMES: readonly Scheme[] = ['light', 'dark'];
 /** iPhone 15-class insets in portrait. */
 export const IPHONE_INSETS = { top: 47, bottom: 34, left: 0, right: 0 } as const;
 const INSET_STYLE = `:root{--safe-top:${IPHONE_INSETS.top}px;--safe-bottom:${IPHONE_INSETS.bottom}px;--safe-left:${IPHONE_INSETS.left}px;--safe-right:${IPHONE_INSETS.right}px}`;
+const INSET_STYLE_ID = 'at8-iphone-insets';
+
+/**
+ * Runs in the page before any script: adds the inset override once the document has a head,
+ * before anyone can interact, so every state is reached in iPhone geometry, as on the phone.
+ */
+function simulateInsets({ css, id }: { css: string; id: string }): void {
+  const add = () => {
+    if (document.getElementById(id)) return;
+    const style = document.createElement('style');
+    style.id = id;
+    style.textContent = css;
+    (document.head ?? document.documentElement).appendChild(style);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add, { once: true });
+  else add();
+}
 
 export const MIN_TAP = 44;
+
+/**
+ * Everything that would make a screenshot differ between two runs of the same build is pinned:
+ * the clock (History shows "Today" and times), the locale and the time zone (time formatting).
+ * The instant is 10:30 local time because the time zone is UTC.
+ */
+export const FROZEN_NOW = new Date('2027-01-15T10:30:00Z');
+export const STABLE_CONTEXT = { locale: 'en-US', timezoneId: 'UTC' } as const;
 const GEMINI_HOST = /generativelanguage\.googleapis\.com/;
 
 /** Runs in the page before any script: a getUserMedia that never touches a device. */
@@ -60,7 +85,8 @@ export const test = base.extend<{ guard: Guard }>({
   guard: [
     async ({ page, context, baseURL }, use) => {
       const guard: Guard = { gemini: [], external: [] };
-      const local = new URL(baseURL ?? 'http://localhost:4173/').host;
+      // Any port on the local host is local (pwa.spec.ts runs its own server); a CDN never is.
+      const local = new URL(baseURL ?? 'http://localhost:4173/').hostname;
       await context.addInitScript(stubGetUserMedia);
       await context.route(GEMINI_HOST, async (route) => {
         guard.gemini.push(`${route.request().method()} ${route.request().url()}`);
@@ -72,12 +98,12 @@ export const test = base.extend<{ guard: Guard }>({
       });
       page.on('request', (request) => {
         const url = new URL(request.url());
-        if ((url.protocol === 'http:' || url.protocol === 'https:') && url.host !== local) {
+        if ((url.protocol === 'http:' || url.protocol === 'https:') && url.hostname !== local) {
           guard.external.push(`${request.method()} ${request.url()}`);
         }
       });
       page.on('websocket', (socket) => {
-        if (new URL(socket.url()).host !== local) guard.external.push(`WS ${socket.url()}`);
+        if (new URL(socket.url()).hostname !== local) guard.external.push(`WS ${socket.url()}`);
       });
 
       await use(guard);
@@ -95,8 +121,11 @@ export function tid(page: Page, id: string) {
   return page.getByTestId(id);
 }
 
-/** Opens the built app at /interpreter/ in the given colour scheme. */
+/** Opens the built app at /interpreter/ in the given colour scheme, with the clock frozen. */
 export async function openApp(page: Page, options: { scheme: Scheme; demo?: boolean; tab?: Tab }): Promise<void> {
+  // Date.now() and new Date() return FROZEN_NOW from the first script on; timers keep running.
+  await page.clock.setFixedTime(FROZEN_NOW);
+  await page.addInitScript(simulateInsets, { css: INSET_STYLE, id: INSET_STYLE_ID });
   await page.emulateMedia({ colorScheme: options.scheme });
   const params = new URLSearchParams();
   if (options.demo) params.set('demo', '1');
@@ -106,9 +135,21 @@ export async function openApp(page: Page, options: { scheme: Scheme; demo?: bool
   await expect(tid(page, TID.navConversation)).toBeVisible();
 }
 
-/** Waits for fonts, finite animations and transitions, and two frames. */
+/** Waits until nothing on screen is loading: no visible spinner and no visible busy indicator. */
+export async function waitForQuiet(page: Page): Promise<void> {
+  await expect(page.locator('.spinner:visible'), 'spinners still showing').toHaveCount(0);
+  for (const id of [TID.readBusy, TID.replyBusy, TID.replyBackBusy]) {
+    await expect(page.locator(`[data-testid="${id}"]:visible`), `${id} still showing`).toHaveCount(0);
+  }
+}
+
+/**
+ * Waits for fonts, finite animations and transitions, and for every scroll position to stop
+ * changing (a list that follows its newest row, a smooth scroll), then two more frames.
+ */
 export async function settle(page: Page): Promise<void> {
   await page.evaluate(async () => {
+    const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
     await document.fonts.ready;
     const finite = document.getAnimations().filter((animation) => {
       const timing = animation.effect?.getComputedTiming();
@@ -116,7 +157,24 @@ export async function settle(page: Page): Promise<void> {
     });
     const timeout = new Promise((resolve) => setTimeout(resolve, 2000));
     await Promise.race([Promise.all(finite.map((animation) => animation.finished.catch(() => undefined))), timeout]);
-    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    const positions = () => {
+      const parts: string[] = [];
+      for (const element of document.querySelectorAll('*')) {
+        if (element.scrollTop !== 0 || element.scrollLeft !== 0) parts.push(`${element.scrollTop},${element.scrollLeft}`);
+      }
+      return parts.join('|');
+    };
+    let last = positions();
+    let calm = 0;
+    for (let index = 0; index < 120 && calm < 5; index += 1) {
+      await frame();
+      const now = positions();
+      calm = now === last ? calm + 1 : 0;
+      last = now;
+    }
+    await frame();
+    await frame();
   });
 }
 
@@ -333,26 +391,44 @@ export async function measure(page: Page, insets: { top: number; bottom: number 
 }
 
 /**
- * The four AT-8 checks for one state: overflow and tap targets as rendered, then again with
- * iPhone safe-area insets simulated, plus the safe-area checks, then the screenshot.
- * The screenshot is written before any assertion so a failing state still leaves its picture.
+ * The four AT-8 checks for one state. The state was reached with iPhone insets simulated from
+ * page load (openApp): overflow, tap targets and safe areas are measured and the screenshot is
+ * taken in that geometry. Then the insets are removed and overflow and tap targets are measured
+ * again, as on a device without insets. The screenshot is written before any assertion, so a
+ * failing state still leaves its picture.
  */
 export async function checkState(page: Page, state: string, scheme: Scheme): Promise<void> {
-  await settle(page);
-  const plain = await measure(page, null);
-
-  await page.addStyleTag({ content: INSET_STYLE });
+  await waitForQuiet(page);
+  await page.evaluate(
+    ({ css, id }) => {
+      // In case the page was not opened through openApp.
+      if (document.getElementById(id)) return;
+      const style = document.createElement('style');
+      style.id = id;
+      style.textContent = css;
+      document.head.appendChild(style);
+    },
+    { css: INSET_STYLE, id: INSET_STYLE_ID },
+  );
   await settle(page);
   const iphone = await measure(page, IPHONE_INSETS);
 
   mkdirSync(SCREENS_DIR, { recursive: true });
   // CSS scale (390 by 844) keeps the committed pictures small; the page itself renders at 3x.
+  // `animations: 'disabled'` finishes transitions and resets endless ones (spinners, the listening
+  // pulse) to their first frame. The build id in Settings changes with every build: it is masked.
   await page.screenshot({
     path: join(SCREENS_DIR, `${state}-${scheme}.png`),
     animations: 'disabled',
     caret: 'hide',
     scale: 'css',
+    mask: [tid(page, TID.appVersion)],
+    maskColor: '#808080',
   });
+
+  await page.evaluate((id) => document.getElementById(id)?.remove(), INSET_STYLE_ID);
+  await settle(page);
+  const plain = await measure(page, null);
 
   for (const [label, result] of [
     ['as rendered', plain],

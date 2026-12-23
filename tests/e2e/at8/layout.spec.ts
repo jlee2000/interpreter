@@ -5,21 +5,46 @@
 // Run: npx playwright test --project=at8
 
 import type { Page } from '@playwright/test';
+import { demoContent } from '../../../src/app/demo/content';
+import { DEFAULT_PARTNER } from '../../../src/config/languages';
 import { TID } from '../../../src/core/testids';
-import { checkState, expect, IPHONE_INSETS, measure, openApp, SCHEMES, test, tid, type Scheme } from './helpers';
+import {
+  checkState,
+  expect,
+  IPHONE_INSETS,
+  measure,
+  openApp,
+  SCHEMES,
+  STABLE_CONTEXT,
+  test,
+  tid,
+  type Scheme,
+} from './helpers';
 
 // Service workers are blocked here so request interception is exact (Playwright's advice);
-// the worker itself is covered by pwa.spec.ts.
-test.use({ serviceWorkers: 'block' });
+// the worker itself is covered by pwa.spec.ts. Locale and time zone are pinned so every
+// screenshot is byte-identical from run to run (the clock is frozen in openApp).
+test.use({ serviceWorkers: 'block', ...STABLE_CONTEXT });
+
+// Every state waits for its final form by test ID, never for a length of time.
+const DEMO = demoContent(DEFAULT_PARTNER);
 
 const READ_INPUT = '明日のランチ、まだ大丈夫？\nうん、大丈夫だよ！何時がいい？\n12時半に駅の改札前でどう？';
 const REPLY_INPUT = "Thanks, I'll be there at 12:30.";
 
-async function conversationRunning(page: Page, scheme: Scheme, rows: number) {
+/**
+ * Starts the demo conversation and waits until its script has played out: every row final and
+ * the engine back to listening. The demo engine says nothing more after that, so the screen holds
+ * still while it is measured and photographed, and the conversation is still running.
+ */
+async function conversationRunning(page: Page, scheme: Scheme) {
   await openApp(page, { scheme, demo: true, tab: 'conversation' });
   await tid(page, TID.convStart).click();
   await expect(tid(page, TID.convStart)).toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(() => tid(page, TID.convRow).count(), { timeout: 30_000 }).toBeGreaterThanOrEqual(rows);
+  const rows = DEMO.dialogue.length;
+  await expect(page.locator(`[data-testid="${TID.convRow}"][data-final="true"]`)).toHaveCount(rows, { timeout: 30_000 });
+  await expect(tid(page, TID.convRow)).toHaveCount(rows);
+  await expect(tid(page, TID.convStatus)).toContainText('Listening');
 }
 
 async function readResult(page: Page, scheme: Scheme) {
@@ -29,7 +54,8 @@ async function readResult(page: Page, scheme: Scheme) {
   await tid(page, TID.readSubmit).click();
   await expect(tid(page, TID.readResult)).toBeVisible();
   await expect(tid(page, TID.readGist)).toBeVisible();
-  await expect(tid(page, TID.readMessage)).toHaveCount(5);
+  await expect(tid(page, TID.readMessage)).toHaveCount(DEMO.read.messages.length);
+  await expect(tid(page, TID.readBusy)).toHaveCount(0);
 }
 
 async function historyList(page: Page, scheme: Scheme) {
@@ -52,13 +78,13 @@ const STATES: ReadonlyArray<{ state: string; title: string; reach: (page: Page, 
   {
     state: 'conversation-running',
     title: 'Conversation, running with at least three rows',
-    reach: (page, scheme) => conversationRunning(page, scheme, 3),
+    reach: (page, scheme) => conversationRunning(page, scheme),
   },
   {
     state: 'conversation-show',
     title: 'Conversation, the "show to the other person" view',
     reach: async (page, scheme) => {
-      await conversationRunning(page, scheme, 2);
+      await conversationRunning(page, scheme);
       await tid(page, TID.convShow).click();
       await expect(tid(page, TID.convShowView)).toBeVisible();
       await expect(tid(page, TID.convShowText)).toBeVisible();
@@ -87,7 +113,7 @@ const STATES: ReadonlyArray<{ state: string; title: string; reach: (page: Page, 
       await readResult(page, scheme);
       await tid(page, TID.readMessage).first().getByTestId(TID.readMessageOriginal).click();
       await expect(tid(page, TID.explainSheet)).toBeVisible();
-      await expect.poll(() => tid(page, TID.explainItem).count()).toBeGreaterThanOrEqual(1);
+      await expect(tid(page, TID.explainItem)).toHaveCount(DEMO.explain.items.length);
     },
   },
   {
@@ -100,8 +126,15 @@ const STATES: ReadonlyArray<{ state: string; title: string; reach: (page: Page, 
       await tid(page, TID.replySubmit).click();
       await expect(tid(page, TID.replyResult)).toBeVisible();
       await expect(tid(page, TID.replyText)).not.toBeEmpty();
+      await expect(tid(page, TID.replyBackTranslation)).not.toBeEmpty();
+      await expect(tid(page, TID.replyBackBusy)).toHaveCount(0);
       await tid(page, TID.replyAlternatives).click();
       await expect(tid(page, TID.replyAlternative)).toHaveCount(2);
+      // Each alternative fetches its own back-translation: wait until both have arrived.
+      await expect(tid(page, TID.replyAlternative).filter({ hasText: 'Translating back…' })).toHaveCount(0);
+      await expect(tid(page, TID.replyAlternatives)).toBeEnabled();
+      // Bring the alternatives on screen so the picture shows them.
+      await tid(page, TID.replyAlternative).last().scrollIntoViewIfNeeded();
     },
   },
   {
@@ -117,7 +150,9 @@ const STATES: ReadonlyArray<{ state: string; title: string; reach: (page: Page, 
       await tid(page, TID.historyItem).first().click();
       await expect(tid(page, TID.historyDetail)).toBeVisible();
       await tid(page, TID.historyExport).click();
+      await expect(tid(page, TID.historyExport)).toHaveAttribute('data-exported', 'true');
       await expect(tid(page, TID.historyExportText)).toBeVisible();
+      await expect(tid(page, TID.historyExportText)).not.toHaveValue('');
     },
   },
   {
@@ -129,6 +164,7 @@ const STATES: ReadonlyArray<{ state: string; title: string; reach: (page: Page, 
       // In demo mode the key section explains that no key is needed instead of showing the input.
       await expect(tid(page, TID.keyStatus)).toBeVisible();
       await expect(tid(page, TID.settingPartner)).toBeVisible();
+      await expect(tid(page, TID.appVersion)).not.toBeEmpty(); // masked in the screenshot
     },
   },
   {

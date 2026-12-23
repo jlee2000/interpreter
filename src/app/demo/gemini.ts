@@ -17,7 +17,21 @@ export interface DemoTiming {
   latency: () => number;
 }
 
-export const defaultLatency = (): number => 300 + Math.floor(Math.random() * 300);
+/**
+ * Latencies between 300 and 600 ms that look random but repeat exactly on every page load
+ * (a seeded mulberry32 sequence), so demo-mode screenshots never depend on luck.
+ */
+export function seededLatency(seed = 0x1f2e3d4c): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    const unit = ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    return 300 + Math.floor(unit * 301);
+  };
+}
 
 /** Resolves with a fresh copy of `value()` after the latency, or rejects with `aborted`. */
 function respond<T>(timing: DemoTiming, value: () => T, signal?: AbortSignal): Promise<T> {
@@ -44,7 +58,7 @@ function respond<T>(timing: DemoTiming, value: () => T, signal?: AbortSignal): P
 }
 
 /** A fake `GeminiService`: believable canned answers, no network. */
-export function createDemoGemini(timing: DemoTiming = { latency: defaultLatency }): GeminiService {
+export function createDemoGemini(timing: DemoTiming = { latency: seededLatency() }): GeminiService {
   let utteranceTurn = 0;
 
   const readingOf = (text: string, options: CallOptions): string => {

@@ -4,7 +4,7 @@ import { GeminiError } from '../../../src/contracts';
 import { HOME_LANGUAGE, PARTNER_LANGUAGES } from '../../../src/config/languages';
 import { createDemoServices, DEMO_KEY } from '../../../src/app/demo';
 import { createDemoEngine } from '../../../src/app/demo/engine';
-import { createDemoGemini, defaultLatency } from '../../../src/app/demo/gemini';
+import { createDemoGemini, seededLatency } from '../../../src/app/demo/gemini';
 import { createMemoryHistoryStore } from '../../../src/app/demo/stores';
 
 const partner = PARTNER_LANGUAGES[0] as LanguageConfig;
@@ -81,6 +81,37 @@ describe('demo conversation engine', () => {
     await vi.advanceTimersByTimeAsync(INTERVAL * 10);
     await engine.stop();
     expect(events.length).toBe(count);
+  });
+
+  it('plays its script once, then keeps listening with no timer left, still running', async () => {
+    vi.useFakeTimers();
+    const engine = createDemoEngine('live', { rowIntervalMs: INTERVAL });
+    const events = record(engine);
+    void engine.start(startOptions());
+    await vi.advanceTimersByTimeAsync(INTERVAL * 20);
+    const done = finalRows(events);
+    expect(done.map((row) => row.original)).toHaveLength(6);
+    expect(new Set(done.map((row) => row.id)).size).toBe(6);
+    expect(statuses(events).at(-1)).toBe('listening');
+    expect(vi.getTimerCount()).toBe(0);
+    const count = events.length;
+    await vi.advanceTimersByTimeAsync(INTERVAL * 20);
+    expect(events.length).toBe(count);
+    await engine.stop();
+    expect(events.at(-1)).toEqual({ type: 'status', status: 'stopped' });
+  });
+
+  it('gives rows of different engines different ids without reading the clock', async () => {
+    vi.useFakeTimers({ now: 0 });
+    const ids = new Set<string>();
+    for (const engine of [createDemoEngine('live', { rowIntervalMs: INTERVAL }), createDemoEngine('live', { rowIntervalMs: INTERVAL })]) {
+      const events = record(engine);
+      void engine.start(startOptions());
+      await vi.advanceTimersByTimeAsync(INTERVAL * 2);
+      await engine.stop();
+      for (const row of rows(events)) ids.add(row.id);
+    }
+    expect(ids.size).toBe(4);
   });
 
   it('marks the open row final when stopped mid-row', async () => {
@@ -250,12 +281,16 @@ describe('demo Gemini service', () => {
     await expect(pending).rejects.toBeInstanceOf(GeminiError);
   });
 
-  it('answers in 300 to 600 ms by default', () => {
-    for (let index = 0; index < 200; index += 1) {
-      const ms = defaultLatency();
+  it('answers in 300 to 600 ms by default, in a sequence that repeats on every load', () => {
+    const first = seededLatency();
+    const second = seededLatency();
+    const run = Array.from({ length: 200 }, () => first());
+    expect(Array.from({ length: 200 }, () => second())).toEqual(run);
+    for (const ms of run) {
       expect(ms).toBeGreaterThanOrEqual(300);
       expect(ms).toBeLessThanOrEqual(600);
     }
+    expect(new Set(run).size).toBeGreaterThan(50); // still varied, so it looks like a network
   });
 });
 
@@ -301,6 +336,14 @@ describe('demo services', () => {
     }
     services.keyStore.set('demo');
     expect(() => services.gemini()).not.toThrow();
+  });
+
+  it('seed history on whole minutes before the clock, so the list reads the same for the same clock', async () => {
+    const at = Date.UTC(2027, 0, 15, 10, 30, 0);
+    const a = await createDemoServices({ now: at }).history.list();
+    const b = await createDemoServices({ now: at + 25_000 }).history.list();
+    expect(b).toEqual(a);
+    expect(a.map((summary) => (at - summary.startedAt) / 60_000)).toEqual([120, 27 * 60, (3 * 24 + 5) * 60]);
   });
 
   it('seed history with three sessions: six rows, a Read with a reply, and a short conversation', async () => {
