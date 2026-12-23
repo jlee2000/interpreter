@@ -31,9 +31,44 @@ export interface TransportOptions {
   rateLimitRetryMs?: number;
   /** Longest wait the transport will honour from an API retry hint. */
   maxRetryWaitMs?: number;
+  /** Deadline for one attempt of a request without images. */
+  timeoutMs?: number;
+  /** Extra time per image part, because uploading screenshots on a phone network is slow. */
+  timeoutPerImageMs?: number;
+  /** The longest deadline any request gets. */
+  maxTimeoutMs?: number;
 }
 
-const DEFAULTS = { networkRetryMs: 1_000, rateLimitRetryMs: 2_000, maxRetryWaitMs: 8_000 };
+const DEFAULTS = {
+  networkRetryMs: 1_000,
+  rateLimitRetryMs: 2_000,
+  maxRetryWaitMs: 8_000,
+  timeoutMs: 45_000,
+  timeoutPerImageMs: 15_000,
+  maxTimeoutMs: 120_000,
+};
+
+/** The deadline for one attempt: the base, plus time for each image, within the cap. */
+export function deadlineFor(
+  request: GenerateRequest,
+  settings: Pick<typeof DEFAULTS, 'timeoutMs' | 'timeoutPerImageMs' | 'maxTimeoutMs'> = DEFAULTS,
+): number {
+  const images = request.parts.filter(
+    (part) => 'inlineData' in part && part.inlineData.mimeType.startsWith('image/'),
+  ).length;
+  // The cap never cuts a request below the base deadline.
+  const cap = Math.max(settings.maxTimeoutMs, settings.timeoutMs);
+  return Math.min(settings.timeoutMs + images * settings.timeoutPerImageMs, cap);
+}
+
+/** Timeout errors, so the retry loop can tell them from other network errors and not retry them. */
+const TIMEOUTS = new WeakSet<GeminiError>();
+
+function timeoutError(ms: number): GeminiError {
+  const error = new GeminiError('network', `The request timed out after ${Math.round(ms / 1000)} s.`);
+  TIMEOUTS.add(error);
+  return error;
+}
 
 /** Finish reasons that mean the safety system withheld the answer. */
 const BLOCKING_FINISH = new Set(['SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII', 'IMAGE_SAFETY']);
@@ -116,18 +151,53 @@ export function fromSdkResponse(response: SdkResponseLike): GenerateResponse {
 
 /**
  * A transport over any client shaped like `GoogleGenAI`.
- * One retry after a short delay for network errors and HTTP 5xx, and one for a rate limit
- * (honouring the API's retry hint up to `maxRetryWaitMs`). Nothing else is retried.
+ * Every attempt has a deadline (`deadlineFor`): on expiry the call is aborted and the request
+ * rejects with `network` ("timed out"). The caller's signal still aborts it, as `aborted`.
+ * One retry after a short delay for network errors and HTTP 5xx, but never after a timeout,
+ * and one for a rate limit (honouring the API's retry hint up to `maxRetryWaitMs`).
+ * Nothing else is retried.
  */
 export function createTransport(client: SdkClientLike, options: TransportOptions = {}): GeminiTransport {
-  const settings = { ...DEFAULTS, ...options };
+  // Merged field by field, so an option passed as undefined keeps its default.
+  const settings: typeof DEFAULTS = {
+    networkRetryMs: options.networkRetryMs ?? DEFAULTS.networkRetryMs,
+    rateLimitRetryMs: options.rateLimitRetryMs ?? DEFAULTS.rateLimitRetryMs,
+    maxRetryWaitMs: options.maxRetryWaitMs ?? DEFAULTS.maxRetryWaitMs,
+    timeoutMs: options.timeoutMs ?? DEFAULTS.timeoutMs,
+    timeoutPerImageMs: options.timeoutPerImageMs ?? DEFAULTS.timeoutPerImageMs,
+    maxTimeoutMs: options.maxTimeoutMs ?? DEFAULTS.maxTimeoutMs,
+  };
   const secrets = options.secrets ?? [];
 
   const once = async (request: GenerateRequest, signal?: AbortSignal): Promise<GenerateResponse> => {
     if (signal?.aborted) throw abortedError();
     if (isOffline()) throw new GeminiError('offline', 'The device is offline.');
-    const response = await client.models.generateContent(toSdkParams(request, signal));
-    return fromSdkResponse(response);
+
+    // One controller per attempt, combined by hand with the caller's signal: AbortSignal.any and
+    // AbortSignal.timeout are missing from older iPhone Safari versions.
+    const ms = deadlineFor(request, settings);
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let onCallerAbort: (() => void) | undefined;
+    // Settles only on expiry or on the caller's abort, so a call that ignores its signal still ends.
+    const stop = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        controller.abort();
+        reject(timeoutError(ms));
+      }, ms);
+      onCallerAbort = () => {
+        controller.abort();
+        reject(abortedError());
+      };
+      signal?.addEventListener('abort', onCallerAbort, { once: true });
+    });
+    try {
+      const response = await Promise.race([client.models.generateContent(toSdkParams(request, controller.signal)), stop]);
+      return fromSdkResponse(response);
+    } finally {
+      clearTimeout(timer);
+      if (onCallerAbort) signal?.removeEventListener('abort', onCallerAbort);
+    }
   };
 
   return {
@@ -139,6 +209,8 @@ export function createTransport(client: SdkClientLike, options: TransportOptions
           return await once(request, signal);
         } catch (thrown) {
           if (signal?.aborted) throw abortedError();
+          // A timeout is not retried: a second stall would double the wait.
+          if (thrown instanceof GeminiError && TIMEOUTS.has(thrown)) throw thrown;
           const { error, retryAfterMs } = classifyError(thrown, secrets);
           if (error.kind === 'network' && !networkRetried) {
             networkRetried = true;

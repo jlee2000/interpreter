@@ -12,11 +12,26 @@ import { createTransport } from './transport';
 
 export { MODELS };
 
+/** Deadlines for the SDK transport. Kept out of `GenerateRequest`, so cached test responses keep their keys. */
+export interface SdkTransportOptions {
+  /** Deadline for one attempt of a request without images. Default 45 s. */
+  timeoutMs?: number;
+  /** Extra time per image part. Default 15 s. */
+  timeoutPerImageMs?: number;
+  /** The longest deadline any request gets. Default 120 s. */
+  maxTimeoutMs?: number;
+}
+
 /** The browser and Node transport over the official SDK. */
-export function createSdkTransport(apiKey: string, models: ModelConfig = MODELS): GeminiTransport {
+export function createSdkTransport(
+  apiKey: string,
+  models: ModelConfig = MODELS,
+  options: SdkTransportOptions = {},
+): GeminiTransport {
   // One client per key. v1beta always: SDK 3.12 defaults to v1 (docs/gemini-notes.md, section 8).
+  // The SDK sets no client-side timeout; the transport puts a deadline on every attempt.
   const ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: models.apiVersion } });
-  return createTransport(ai, { secrets: [apiKey] });
+  return createTransport(ai, { ...options, secrets: [apiKey] });
 }
 
 /** The service every feature uses, built on a transport. */

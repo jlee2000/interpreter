@@ -2,7 +2,7 @@ import type { GenerateContentParameters } from '@google/genai';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { GenerateRequest } from '../../../src/contracts';
 import { GeminiError } from '../../../src/contracts';
-import { createTransport, type SdkClientLike, type SdkResponseLike } from '../../../src/gemini/transport';
+import { createTransport, deadlineFor, type SdkClientLike, type SdkResponseLike } from '../../../src/gemini/transport';
 
 /** The SDK client replaced by a fake: what goes in, and how each kind of answer comes out. */
 
@@ -60,7 +60,25 @@ const request: GenerateRequest = {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
+
+/** A client whose call never settles, like a fetch stalled on a weak network. Records the signal it got. */
+function stalledClient() {
+  const signals: Array<AbortSignal | undefined> = [];
+  const client: SdkClientLike = {
+    models: {
+      generateContent(params) {
+        signals.push(params.config?.abortSignal);
+        return new Promise<SdkResponseLike>(() => {});
+      },
+    },
+  };
+  return { client, signals };
+}
+
+const image = (data: string) => ({ inlineData: { mimeType: 'image/png', data } });
+const textOnly: GenerateRequest = { model: 'm', parts: [{ text: 'x' }] };
 
 describe('createSdkTransport', () => {
   it('builds one GoogleGenAI client with the key and the configured API version', async () => {
@@ -94,21 +112,26 @@ describe('request mapping', () => {
     expect(params.contents).toEqual([
       { role: 'user', parts: [{ text: 'hello' }, { inlineData: { mimeType: 'audio/wav', data: 'AAAA' } }] },
     ]);
-    expect(params.config).toEqual({
+    const { abortSignal, ...config } = params.config ?? {};
+    expect(config).toEqual({
       systemInstruction: 'system text',
       responseMimeType: 'application/json',
       responseJsonSchema: request.responseSchema,
       temperature: 0.2,
       thinkingConfig: { thinkingLevel: 'MINIMAL' },
       maxOutputTokens: 64,
-      abortSignal: controller.signal,
     });
+    // The SDK gets the transport's own per-attempt signal, which carries the deadline.
+    expect(abortSignal).toBeInstanceOf(AbortSignal);
+    expect(abortSignal?.aborted).toBe(false);
   });
 
   it('sends no JSON settings when there is no schema', async () => {
     const { client, calls } = fakeClient(ok('plain'));
     await createTransport(client, fast).generate({ model: 'm', parts: [{ text: 'x' }] });
-    expect(calls[0]!.config).toEqual({});
+    const { abortSignal, ...config } = calls[0]!.config ?? {};
+    expect(config).toEqual({});
+    expect(abortSignal).toBeInstanceOf(AbortSignal);
   });
 });
 
@@ -232,5 +255,86 @@ describe('retries', () => {
       await expect(createTransport(client, fast).generate(request)).rejects.toBeInstanceOf(GeminiError);
       expect(calls).toHaveLength(1);
     }
+  });
+});
+
+describe('deadline', () => {
+  it('rejects a call that never settles as network after 45 s, and aborts the call', async () => {
+    vi.useFakeTimers();
+    const { client, signals } = stalledClient();
+    const outcome = createTransport(client, fast)
+      .generate(textOnly)
+      .catch((error: unknown) => error);
+    await vi.advanceTimersByTimeAsync(44_999);
+    expect(signals[0]?.aborted).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    const error = (await outcome) as GeminiError;
+    expect(error).toBeInstanceOf(GeminiError);
+    expect(error.kind).toBe('network');
+    expect(error.message).toMatch(/timed out/);
+    expect(signals[0]?.aborted).toBe(true);
+  });
+
+  it('does not retry after a timeout', async () => {
+    vi.useFakeTimers();
+    const { client, signals } = stalledClient();
+    const outcome = createTransport(client, { networkRetryMs: 0 })
+      .generate(textOnly)
+      .catch((error: unknown) => error);
+    await vi.advanceTimersByTimeAsync(45_000);
+    await expect(outcome).resolves.toMatchObject({ kind: 'network' });
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(signals).toHaveLength(1);
+  });
+
+  it("still maps the caller's abort to aborted, before the deadline", async () => {
+    vi.useFakeTimers();
+    const { client, signals } = stalledClient();
+    const controller = new AbortController();
+    const outcome = createTransport(client, fast)
+      .generate(textOnly, controller.signal)
+      .catch((error: unknown) => error);
+    await vi.advanceTimersByTimeAsync(10_000);
+    controller.abort();
+    await expect(outcome).resolves.toMatchObject({ kind: 'aborted' });
+    expect(signals[0]?.aborted).toBe(true);
+  });
+
+  it('gives a request with images 15 s more per image', async () => {
+    vi.useFakeTimers();
+    const { client } = stalledClient();
+    let settled = false;
+    const outcome = createTransport(client, fast)
+      .generate({ model: 'm', parts: [{ text: 'a' }, image('1'), { text: 'b' }, image('2')] })
+      .catch((error: unknown) => error)
+      .finally(() => (settled = true));
+    await vi.advanceTimersByTimeAsync(74_999);
+    expect(settled).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    await expect(outcome).resolves.toMatchObject({ kind: 'network' });
+  });
+
+  it('computes the deadline from the image parts, within the 120 s cap', () => {
+    expect(deadlineFor(textOnly)).toBe(45_000);
+    expect(deadlineFor({ model: 'm', parts: [{ inlineData: { mimeType: 'audio/wav', data: 'A' } }] })).toBe(45_000);
+    expect(deadlineFor({ model: 'm', parts: [image('1')] })).toBe(60_000);
+    expect(deadlineFor({ model: 'm', parts: Array.from({ length: 10 }, (_, i) => image(String(i))) })).toBe(120_000);
+  });
+
+  it('clears its timer when the call answers in time', async () => {
+    vi.useFakeTimers();
+    const { client } = fakeClient(ok('x'));
+    await expect(createTransport(client, fast).generate(textOnly)).resolves.toMatchObject({ text: 'x' });
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('createSdkTransport takes the deadline as a third option', async () => {
+    vi.useFakeTimers();
+    constructed.generate.mockImplementation(() => new Promise(() => {}));
+    const outcome = createSdkTransport(PLAIN_SECRET, MODELS, { timeoutMs: 1_000 })
+      .generate(textOnly)
+      .catch((error: unknown) => error);
+    await vi.advanceTimersByTimeAsync(1_000);
+    await expect(outcome).resolves.toMatchObject({ kind: 'network', message: expect.stringMatching(/timed out/) });
   });
 });
