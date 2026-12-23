@@ -1,0 +1,138 @@
+/* History screen. Builds on base.css; colours come from tokens.css only. */
+
+.history-day {
+  padding: 0 var(--s1);
+}
+
+.history-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.history-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s1);
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  font-size: var(--text-md);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.history-item:active {
+  background: var(--surface-2);
+}
+
+.history-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.history-item-time {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Two lines at most; long words still wrap instead of pushing the page sideways. */
+.history-item-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+}
+
+.history-back {
+  padding-left: var(--s2);
+  margin-left: calc(-1 * var(--s2));
+}
+
+.history-title {
+  outline: none;
+  overflow-wrap: anywhere;
+}
+
+.history-meta {
+  overflow-wrap: anywhere;
+}
+
+.history-entry {
+  overflow-wrap: anywhere;
+}
+
+.history-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.history-strong {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.history-gist {
+  font-weight: 600;
+}
+
+.history-messages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.history-message {
+  padding: var(--s2) var(--s3);
+  border-radius: var(--radius-sm);
+  background: var(--them);
+  min-width: 0;
+}
+
+.history-message-me {
+  background: var(--me);
+}
+
+.history-note {
+  color: var(--warn);
+}
+
+.history-export-text {
+  min-height: 12rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.history-confirm-actions {
+  display: flex;
+  gap: var(--s3);
+}
+
+.history-confirm-actions > .btn {
+  flex: 1;
+  min-width: 0;
+}

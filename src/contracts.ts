@@ -497,6 +497,8 @@ export type HistorySummary = Omit<HistorySession, 'entries'> & { entryCount: num
 
 /** Sessions saved on this device in IndexedDB. */
 export interface HistoryStore {
+  /** False when IndexedDB could not be used and sessions live in memory only. Absent means true. */
+  readonly persistent?: boolean;
   /** Newest first. */
   list(): Promise<HistorySummary[]>;
   get(id: string): Promise<HistorySession | undefined>;

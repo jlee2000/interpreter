@@ -89,10 +89,12 @@ If the Live engine reports `live-unavailable` (model not available to the key, s
 
 | What | Where | Notes |
 |---|---|---|
-| API key | `localStorage` | This browser only. |
-| Settings | `localStorage` | Merged over defaults from `src/config/languages.ts`. |
-| History | IndexedDB | Sessions with their rows or results. Export as Markdown. Delete one or all. |
+| API key | `localStorage['interpreter.apiKey']` | This browser only. Trimmed on save, never logged, shown masked (first 4 and last 4 characters). |
+| Settings | `localStorage['interpreter.settings.v1']` | JSON, merged over the defaults in `src/config/languages.ts` and validated field by field; an unknown value falls back to the default. |
+| History | IndexedDB database `interpreter`, object store `sessions` keyed by `id`, index `updatedAt`, version 1 | One record per session with its rows or results. Export as Markdown. Delete one or all. |
 | App shell | Cache Storage (service worker) | Built files only. API calls are never cached. |
+
+Both stores (`src/features/settings/stores.ts`, `src/features/history/store.ts`) keep working in memory when storage is missing, blocked or throws, and the history store also falls back when IndexedDB takes more than 5 seconds to open (it has hung on iOS Safari before). `HistoryStore.persistent` is false in that case and the History screen says so. Two tabs stay in step through the `storage` event. Demo mode builds the same stores with `{ storage: null }` and `{ memoryOnly: true }`, so it writes nothing.
 
 ## Test fixtures
 

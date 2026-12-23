@@ -1,0 +1,68 @@
+/* Settings screen. Builds on base.css; colours come from tokens.css only. */
+
+.settings-key-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s3);
+  min-width: 0;
+}
+
+.settings-key-masked {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--text-md);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.settings-key-actions {
+  display: flex;
+  gap: var(--s2);
+  flex: none;
+}
+
+.settings-key-entry {
+  display: flex;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.settings-key-entry > .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-key-entry > .btn {
+  flex: none;
+}
+
+.settings-status {
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.settings-status.muted {
+  display: flex;
+  gap: var(--s2);
+  min-height: var(--tap);
+  align-items: center;
+}
+
+/* Label and explanation on the left, switch on the right. */
+.settings-switch-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: var(--tap);
+  min-width: 0;
+}
+
+.settings-switch-row label {
+  display: block;
+  font-weight: 600;
+}
+
+.settings .field > label {
+  font-weight: 600;
+}
