@@ -49,7 +49,7 @@ Run started 2026-12-22 (evening, local time).
 | Live engine | `src/live/`, AT-5, AT-6 | running |
 | Shell, PWA, demo mode | `src/app/`, `public/`, `index.html`, `vite.config.ts`, AT-8 spec | running |
 | Settings and history | `src/features/settings/`, `src/features/history/` | done, 80 unit tests, committed |
-| Text screens | `src/features/text/` | running |
+| Text screens | `src/features/text/` | done, 101 unit tests, committed |
 | Conversation screen | `src/features/conversation/` | done, 76 unit tests, committed |
 
 | End-to-end tests | `tests/e2e/at7/`, `tests/e2e/at10/`, `tests/e2e/lib/` | running (writes specs now, full run after integration) |

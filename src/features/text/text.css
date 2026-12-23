@@ -1,0 +1,334 @@
+/*
+ * Text mode. Builds on tokens.css and base.css; every class here starts with `text-`.
+ * Mobile first at 390 px: nothing may push the page sideways, tap targets are at least var(--tap).
+ */
+
+/* ---------- Read: input ---------- */
+
+.text-dropzone {
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.text-dropzone[data-dragover='true'] {
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+  background: var(--accent-soft);
+}
+
+/* The file input is visually hidden; the label around it is the tap target. */
+.text-file-label {
+  position: relative;
+  cursor: pointer;
+}
+
+.text-file-label:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Drag and drop only makes sense with a mouse. */
+.text-drop-hint {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text-drop-hint {
+    display: block;
+  }
+}
+
+.text-thumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.text-thumb {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.text-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.text-thumb-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* 44 px tap target; the visible circle inside it is smaller so it covers less of the picture. */
+.text-thumb-remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.text-thumb-remove > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
+.text-ignored-note {
+  padding-left: var(--s2);
+  border-left: 3px solid var(--warn);
+}
+
+.text-busy {
+  padding-top: var(--s2);
+  padding-bottom: var(--s2);
+}
+
+/* ---------- Read: result, laid out like a chat ---------- */
+
+.text-gist {
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+.text-thread {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.text-msg {
+  display: flex;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.text-msg[data-side='me'] {
+  justify-content: flex-end;
+}
+
+.text-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  max-width: 85%;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: var(--s2) var(--s3);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--them);
+  color: var(--text);
+  font-size: var(--text-md);
+  text-align: left;
+  cursor: pointer;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.text-bubble[data-speaker='them'] {
+  border-bottom-left-radius: 4px;
+}
+
+.text-bubble[data-speaker='me'] {
+  background: var(--me);
+  border-bottom-right-radius: 4px;
+}
+
+.text-bubble[data-speaker='unknown'] {
+  width: 100%;
+  max-width: 100%;
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.text-bubble > span {
+  display: block;
+  min-width: 0;
+}
+
+.text-msg-who {
+  font-weight: 600;
+}
+
+.text-msg-english {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.text-msg-note {
+  margin-top: var(--s1);
+  padding: var(--s1) var(--s2);
+  border-left: 3px solid var(--warn);
+  border-radius: 4px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: var(--text-sm);
+}
+
+.text-msg-note-label {
+  font-weight: 700;
+}
+
+/* ---------- Explain sheet ---------- */
+
+.text-explain-original {
+  font-size: var(--text-lg);
+}
+
+.text-gloss {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.text-gloss-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+
+.text-gloss-surface {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+/* ---------- Reply ---------- */
+
+.text-context {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+  padding-left: var(--s3);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.text-context-text {
+  overflow-wrap: anywhere;
+}
+
+.text-reply-text {
+  font-size: var(--text-xl);
+  line-height: 1.4;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.text-reply-reading {
+  font-size: var(--text-sm);
+}
+
+.text-reading-toggle {
+  gap: var(--s2);
+}
+
+.text-inline-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+  color: var(--danger);
+}
+
+.text-alts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.text-alt-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.text-alt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--text-md);
+  text-align: left;
+  cursor: pointer;
+}
+
+.text-alt > span {
+  display: block;
+  min-width: 0;
+}
+
+.text-alt-text {
+  font-size: var(--text-lg);
+}
+
+.text-alt-use {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-dropzone {
+    transition: none;
+  }
+}

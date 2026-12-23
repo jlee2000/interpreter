@@ -90,10 +90,17 @@ Two-way mode on the Live engine runs two sessions on the same microphone stream,
 - History: one session per start, created when the first row becomes final, saved at most about a second after a change and again on stop. A history failure never affects the conversation.
 - Readings: fetched in the background with `GeminiService.reading` after a row is final, at most once per row text, never delaying the row.
 
-## Data flow: text (*planned*)
+## Data flow: text
 
-- **Read:** pasted text or screenshots → one structured-output call → gist plus an ordered list of messages (speaker, original, English, optional note).
-- **Reply:** English in → reply in the partner language at the chosen register. Then two independent calls that never delay the reply: a reading (romaji), and a back-translation that is given only the partner-language text, so it checks what would actually be sent.
+The screen (`src/features/text/`) is thin React over plain TypeScript controllers (`read-controller.ts`, `reply-controller.ts`), cached per service container so typed text, results and requests in flight survive a tab switch. Every request holds a "latest only" ticket (`latest.ts`): a late answer to an older request is dropped, never shown.
+
+- **Read:** pasted text or screenshots → one structured-output call → gist plus an ordered list of messages (speaker, original, English, optional note). When both text and images are present, the images win and the screen says the text was ignored.
+- **Images** (`images.ts`): each file is decoded, drawn to a canvas, scaled so the longer side is at most 2048 px (never enlarged), and exported as PNG under about 3 MB or else JPEG at quality 0.9. Up to six per request. Before sending, the largest PNGs are re-encoded as JPEG until the whole request fits in 19 MB of base64 (the API limit is 20 MB).
+- **Reply:** English in → reply in the partner language at the chosen register. The reply is shown at once. Then two independent calls that never delay it: a reading (romaji), and a back-translation.
+- **Back-translation independence:** the call is `backTranslate(replyText, { partner })` and nothing else. It never sees the English input or the thread, so it reports what the partner-language text actually says. A unit test pins the exact arguments.
+- **Alternatives:** two other phrasings, each with its own independent back-translation; tapping one swaps it with the main reply.
+- **Explain:** tapping a message opens a word-by-word gloss, cached per message.
+- **History** (`history.ts`): one text session per Read result, with replies made in that thread appended to it; replies without a thread share a session until 30 minutes pass. Writes are queued and never block the screen.
 
 ## Storage
 
