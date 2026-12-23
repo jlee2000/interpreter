@@ -1,0 +1,79 @@
+[
+  {
+    "id": "thread-labelled-dinner",
+    "pasted": "[18:02] 相手: 今日の夜ごはん、何食べたい？\n[18:03] 自分: うーん、パスタとかどう？\n[18:05] 相手: いいね！駅前のイタリアンにする？\n[18:05] 自分: あそこ月曜定休じゃなかったっけ\n[18:07] 相手: あ、ほんとだ…じゃあ家で作ろっか\n[18:08] 自分: 賛成！帰りにスーパー寄ってくね",
+    "messages": [
+      {
+        "speaker": "them",
+        "text": "今日の夜ごはん、何食べたい？",
+        "referenceEnglish": "What do you want to eat for dinner tonight?"
+      },
+      {
+        "speaker": "me",
+        "text": "うーん、パスタとかどう？",
+        "referenceEnglish": "Hmm, how about pasta or something?"
+      },
+      {
+        "speaker": "them",
+        "text": "いいね！駅前のイタリアンにする？",
+        "referenceEnglish": "Sounds good! Shall we go to the Italian place by the station?"
+      },
+      {
+        "speaker": "me",
+        "text": "あそこ月曜定休じゃなかったっけ",
+        "referenceEnglish": "Isn't that place closed on Mondays?"
+      },
+      {
+        "speaker": "them",
+        "text": "あ、ほんとだ…じゃあ家で作ろっか",
+        "referenceEnglish": "Oh, you're right... Shall we cook at home then?"
+      },
+      {
+        "speaker": "me",
+        "text": "賛成！帰りにスーパー寄ってくね",
+        "referenceEnglish": "Agreed! I'll stop by the supermarket on my way home."
+      }
+    ]
+  },
+  {
+    "id": "thread-unlabelled-moving",
+    "pasted": "来週の土曜、引っ越しの手伝い頼める？\n何時から？\n朝9時からお願いしたいです\n了解、車出そうか？\nえ、助かる！ガソリン代は払うね\nいいよいいよ、その代わり昼ごはんおごって笑\nもちろん！",
+    "messages": [
+      {
+        "speaker": "unknown",
+        "text": "来週の土曜、引っ越しの手伝い頼める？",
+        "referenceEnglish": "Could I ask you to help me move next Saturday?"
+      },
+      {
+        "speaker": "unknown",
+        "text": "何時から？",
+        "referenceEnglish": "From what time?"
+      },
+      {
+        "speaker": "unknown",
+        "text": "朝9時からお願いしたいです",
+        "referenceEnglish": "I'd like you to come from 9 in the morning, if that's okay."
+      },
+      {
+        "speaker": "unknown",
+        "text": "了解、車出そうか？",
+        "referenceEnglish": "Sure. Want me to bring my car?"
+      },
+      {
+        "speaker": "unknown",
+        "text": "え、助かる！ガソリン代は払うね",
+        "referenceEnglish": "Oh, that would be a huge help! I'll pay for the gas."
+      },
+      {
+        "speaker": "unknown",
+        "text": "いいよいいよ、その代わり昼ごはんおごって笑",
+        "referenceEnglish": "Don't worry about it. Just buy me lunch instead, lol."
+      },
+      {
+        "speaker": "unknown",
+        "text": "もちろん！",
+        "referenceEnglish": "Of course!"
+      }
+    ]
+  }
+]

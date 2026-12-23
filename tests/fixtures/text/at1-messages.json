@@ -1,0 +1,142 @@
+[
+  {
+    "id": "at1-01-ryo",
+    "text": "りょ！じゃあ駅で待ってるね",
+    "referenceEnglish": "Got it! I'll wait for you at the station then.",
+    "features": ["slang", "abbreviation", "particle", "dropped-subject"],
+    "mustConvey": "りょ is a casual abbreviation of 了解 meaning 'got it', and the sender will be the one waiting at the station."
+  },
+  {
+    "id": "at1-02-azasu",
+    "text": "昨日はほんとにあざす！めっちゃ助かった🙏",
+    "referenceEnglish": "Thanks so much for yesterday! You really helped me out 🙏",
+    "features": ["slang", "abbreviation", "emoji"],
+    "mustConvey": "あざす is slangy, clipped thanks: the sender is thanking the reader for helping them yesterday, and 🙏 means gratitude."
+  },
+  {
+    "id": "at1-03-sorena",
+    "text": "それな。まじでそれ",
+    "referenceEnglish": "I know, right? So true.",
+    "features": ["slang", "literal-misleading"],
+    "mustConvey": "それな is strong agreement ('so true'), not a reference to some object called 'that'."
+  },
+  {
+    "id": "at1-04-wanchan",
+    "text": "ワンチャン終電間に合うかも",
+    "referenceEnglish": "I might still make the last train.",
+    "features": ["slang", "dropped-subject", "literal-misleading"],
+    "mustConvey": "ワンチャン means 'there's a chance', not 'one chance', and it is the sender who might catch the last train."
+  },
+  {
+    "id": "at1-05-yabai-positive",
+    "text": "このケーキやばい、毎日食べたい😍",
+    "referenceEnglish": "This cake is insanely good, I want to eat it every day 😍",
+    "features": ["slang", "yabai-positive", "emoji"],
+    "mustConvey": "やばい here is enthusiastic praise (amazing), not danger or something bad."
+  },
+  {
+    "id": "at1-06-yabai-negative",
+    "text": "やばい、財布家に忘れた…",
+    "referenceEnglish": "Oh no, I left my wallet at home...",
+    "features": ["slang", "yabai-negative", "dropped-subject"],
+    "mustConvey": "やばい here signals trouble ('oh no'), and it is the sender, not the reader, who forgot their wallet at home."
+  },
+  {
+    "id": "at1-07-kusa",
+    "text": "部長の話長すぎて草",
+    "referenceEnglish": "The department head's talk went on so long, lol.",
+    "features": ["slang", "internet-slang", "literal-misleading"],
+    "mustConvey": "草 is internet slang for laughing ('lol'), not grass; the sender finds the boss's long talk funny."
+  },
+  {
+    "id": "at1-08-iketara-iku",
+    "text": "明日の飲み会、行けたら行くw",
+    "referenceEnglish": "As for tomorrow's drinks, I'll go if I can lol",
+    "features": ["slang", "internet-slang", "indirect-refusal", "literal-misleading"],
+    "mustConvey": "行けたら行く is a well-known soft no: the sender will probably not come, and the w marks a joking tone."
+  },
+  {
+    "id": "at1-09-aiteru",
+    "text": "今日の夜って空いてる？",
+    "referenceEnglish": "Are you free tonight?",
+    "features": ["particle", "dropped-subject", "casual"],
+    "mustConvey": "The sender is asking whether the reader is free this evening, with the subject 'you' left unstated."
+  },
+  {
+    "id": "at1-10-yone",
+    "text": "それ、昨日言ったよね？",
+    "referenceEnglish": "I told you that yesterday, didn't I?",
+    "features": ["particle", "dropped-subject"],
+    "mustConvey": "よね seeks confirmation with mild reproach: the sender believes they already told the reader this yesterday."
+  },
+  {
+    "id": "at1-11-kke",
+    "text": "あれ、集合って10時だっけ？",
+    "referenceEnglish": "Wait, were we meeting at 10?",
+    "features": ["particle", "numbers", "time"],
+    "mustConvey": "っけ shows the sender is trying to remember and checking whether the meeting time is 10 o'clock."
+  },
+  {
+    "id": "at1-12-jan",
+    "text": "だから言ったじゃん、傘持っていきなって☔",
+    "referenceEnglish": "See, I told you to take an umbrella ☔",
+    "features": ["particle", "emoji", "casual"],
+    "mustConvey": "じゃん gives an 'I told you so' tone: the sender had told the reader to take an umbrella, and it rained."
+  },
+  {
+    "id": "at1-13-sa",
+    "text": "まあ、なんとかなるさ",
+    "referenceEnglish": "Well, it'll work out somehow.",
+    "features": ["particle", "casual"],
+    "mustConvey": "さ gives a relaxed, reassuring tone: the sender is saying things will be fine."
+  },
+  {
+    "id": "at1-14-kana",
+    "text": "今日ちょっと遅れるかな、先に始めてていいよ",
+    "referenceEnglish": "I might be a little late today, so go ahead and start without me.",
+    "features": ["particle", "dropped-subject", "casual"],
+    "mustConvey": "かな softens the statement: the sender will probably be a little late and asks the others to start without them."
+  },
+  {
+    "id": "at1-15-osoreirimasu",
+    "text": "恐れ入りますが、資料を本日中にお送りいただけますか。",
+    "referenceEnglish": "I'm sorry to trouble you, but could you send me the documents by the end of today?",
+    "features": ["polite", "humble", "keigo", "request"],
+    "mustConvey": "A very polite request asking the reader to send the documents by the end of today."
+  },
+  {
+    "id": "at1-16-yoroshiku",
+    "text": "ご連絡ありがとうございます。来週の打ち合わせは火曜日の14時で大丈夫です。よろしくお願いいたします。",
+    "referenceEnglish": "Thank you for getting in touch. Tuesday at 2 p.m. works for next week's meeting. I look forward to it.",
+    "features": ["polite", "humble", "keigo", "numbers", "time", "literal-misleading"],
+    "mustConvey": "The sender confirms next week's meeting for Tuesday at 2 p.m., and よろしくお願いいたします is a polite closing ('I look forward to it'), not a literal plea to be treated well."
+  },
+  {
+    "id": "at1-17-chotto",
+    "text": "その日はちょっと…",
+    "referenceEnglish": "That day is a bit... (difficult for me).",
+    "features": ["indirect-refusal", "literal-misleading"],
+    "mustConvey": "This is a polite refusal: the sender cannot make that day, even though the sentence is left unfinished."
+  },
+  {
+    "id": "at1-18-muzukashii",
+    "text": "ご提案ありがとうございます。ただ、今回は難しいかもしれません。",
+    "referenceEnglish": "Thank you for the proposal. However, I'm afraid it won't be possible this time.",
+    "features": ["polite", "indirect-refusal", "literal-misleading"],
+    "mustConvey": "This is a polite refusal of the proposal, not a statement that it would merely be difficult."
+  },
+  {
+    "id": "at1-19-booking-numbers",
+    "text": "12/24の19時に3人で予約しといた！1人4,000円くらいだって",
+    "referenceEnglish": "I booked a table for three at 7 p.m. on December 24! They said it's about 4,000 yen per person.",
+    "features": ["numbers", "date", "time", "price", "dropped-subject", "casual"],
+    "mustConvey": "The sender booked a table for three people at 7 p.m. on December 24, costing about 4,000 yen per person."
+  },
+  {
+    "id": "at1-20-emoji-drinks",
+    "text": "テスト終わった〜！今夜🍻どう？",
+    "referenceEnglish": "Exams are finally over! How about drinks 🍻 tonight?",
+    "features": ["emoji", "emoji-as-word", "casual"],
+    "mustConvey": "The 🍻 emoji stands in for 'drinks': the sender is inviting the reader out for drinks tonight now that exams are over."
+  }
+]

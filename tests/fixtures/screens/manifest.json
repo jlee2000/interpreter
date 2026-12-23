@@ -1,0 +1,672 @@
+{
+  "generatedWith": "scripts/fixtures/gen-screens.ts, Playwright 1.66.1, Chromium 161.0.8219.4",
+  "fixtures": [
+    {
+      "id": "light-01-dinner-plans",
+      "file": "light-01-dinner-plans.png",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "features": [
+        "casual",
+        "consecutive-same-side",
+        "emoji",
+        "emoji-only",
+        "layout-anchor-bottom",
+        "layout-big-emoji",
+        "layout-no-avatars",
+        "layout-scheme-blue",
+        "layout-timestamps-separators",
+        "particles",
+        "time"
+      ],
+      "messages": [
+        {
+          "side": "them",
+          "text": "今週の金曜ってひま？",
+          "referenceEnglish": "Are you free this Friday?"
+        },
+        {
+          "side": "them",
+          "text": "駅前に新しいラーメン屋できたらしいよ🍜",
+          "referenceEnglish": "Apparently a new ramen place opened in front of the station 🍜"
+        },
+        {
+          "side": "me",
+          "text": "まじで！行きたい",
+          "referenceEnglish": "Seriously? I want to go!"
+        },
+        {
+          "side": "me",
+          "text": "何時にする？",
+          "referenceEnglish": "What time should we go?"
+        },
+        {
+          "side": "them",
+          "text": "7時半とかどうかな？",
+          "referenceEnglish": "How about 7:30 or so?"
+        },
+        {
+          "side": "me",
+          "text": "いいね、じゃあ改札前で集合ね",
+          "referenceEnglish": "Sounds good, let's meet in front of the ticket gates then."
+        },
+        {
+          "side": "them",
+          "text": "👍👍",
+          "referenceEnglish": "👍👍 (thumbs up: OK!)"
+        }
+      ]
+    },
+    {
+      "id": "dark-02-running-late",
+      "file": "dark-02-running-late.png",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "features": [
+        "casual",
+        "consecutive-same-side",
+        "emoji",
+        "layout-anchor-top",
+        "layout-avatars",
+        "layout-scheme-teal",
+        "layout-timestamps-beside",
+        "numbers",
+        "particles",
+        "time"
+      ],
+      "messages": [
+        {
+          "side": "me",
+          "text": "ごめん、電車が遅れてて10分くらい遅れそう🙏",
+          "referenceEnglish": "Sorry, my train is delayed, so I'll probably be about 10 minutes late 🙏"
+        },
+        {
+          "side": "them",
+          "text": "了解！",
+          "referenceEnglish": "Got it!"
+        },
+        {
+          "side": "them",
+          "text": "先にお店入っとくね",
+          "referenceEnglish": "I'll go into the restaurant first."
+        },
+        {
+          "side": "them",
+          "text": "窓側の席にいるよ",
+          "referenceEnglish": "I'm at a table by the window."
+        },
+        {
+          "side": "me",
+          "text": "ありがとう！今やっと乗り換えた",
+          "referenceEnglish": "Thanks! I finally just changed trains."
+        },
+        {
+          "side": "me",
+          "text": "あと2駅",
+          "referenceEnglish": "Two more stops."
+        },
+        {
+          "side": "them",
+          "text": "急がなくていいからね〜😊",
+          "referenceEnglish": "There's no need to rush 😊"
+        }
+      ]
+    },
+    {
+      "id": "light-03-shift-swap-polite",
+      "file": "light-03-shift-swap-polite.png",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "features": [
+        "consecutive-same-side",
+        "date",
+        "layout-anchor-top",
+        "layout-avatars",
+        "layout-scheme-violet",
+        "layout-timestamps-separators",
+        "long",
+        "multiline",
+        "numbers",
+        "polite",
+        "time"
+      ],
+      "messages": [
+        {
+          "side": "them",
+          "text": "お疲れさまです。来週のシフトについてご相談があります。",
+          "referenceEnglish": "Thank you for your hard work. I'd like to ask you about next week's shifts."
+        },
+        {
+          "side": "them",
+          "text": "大変申し訳ないのですが、12月26日(土)の午後のシフトの日に急な用事が入ってしまい、どうしても出勤できなくなりました。もし可能でしたら、代わりに入っていただけないでしょうか。",
+          "referenceEnglish": "I'm terribly sorry, but something urgent has come up on the day of my afternoon shift on Saturday, December 26, and I won't be able to come in no matter what. If at all possible, could you cover the shift for me?"
+        },
+        {
+          "side": "me",
+          "text": "お疲れさまです。26日の午後なら大丈夫です！",
+          "referenceEnglish": "Thank you for your hard work. The afternoon of the 26th is fine for me!"
+        },
+        {
+          "side": "me",
+          "text": "何時から何時までですか？",
+          "referenceEnglish": "From what time until what time is it?"
+        },
+        {
+          "side": "them",
+          "text": "13:00〜18:00です。\n休憩は1時間です。\n本当に助かります、ありがとうございます！",
+          "referenceEnglish": "It's from 1:00 to 6:00 p.m.\nThe break is one hour.\nThat really helps, thank you so much!"
+        },
+        {
+          "side": "me",
+          "text": "承知しました。店長には私から伝えておきますね。",
+          "referenceEnglish": "Understood. I'll let the store manager know myself."
+        }
+      ]
+    },
+    {
+      "id": "dark-04-kyoto-english-me",
+      "file": "dark-04-kyoto-english-me.png",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "features": [
+        "casual",
+        "consecutive-same-side",
+        "emoji",
+        "english-me",
+        "layout-anchor-bottom",
+        "layout-no-avatars",
+        "layout-scheme-blue",
+        "layout-timestamps-none",
+        "numbers",
+        "particles",
+        "place-name",
+        "price"
+      ],
+      "messages": [
+        {
+          "side": "them",
+          "text": "京都に着いたら連絡してね！",
+          "referenceEnglish": "Let me know when you get to Kyoto!"
+        },
+        {
+          "side": "me",
+          "text": "Just arrived at Kyoto Station!",
+          "referenceEnglish": "Just arrived at Kyoto Station!"
+        },
+        {
+          "side": "them",
+          "text": "おつかれ！今日はどこ行く予定？",
+          "referenceEnglish": "Nice, you made it! Where are you planning to go today?"
+        },
+        {
+          "side": "me",
+          "text": "Thinking about Fushimi Inari. Is it crowded in the afternoon?",
+          "referenceEnglish": "Thinking about Fushimi Inari. Is it crowded in the afternoon?"
+        },
+        {
+          "side": "them",
+          "text": "午後はけっこう混むよ。朝早めに行くのがおすすめ",
+          "referenceEnglish": "It gets pretty crowded in the afternoon. I recommend going early in the morning."
+        },
+        {
+          "side": "them",
+          "text": "京都駅から奈良線で2駅だよ、片道150円くらい",
+          "referenceEnglish": "It's two stops from Kyoto Station on the Nara Line, about 150 yen one way."
+        },
+        {
+          "side": "me",
+          "text": "Perfect, thank you! 🙏",
+          "referenceEnglish": "Perfect, thank you! 🙏"
+        }
+      ]
+    },
+    {
+      "id": "light-05-pancakes-slang",
+      "file": "light-05-pancakes-slang.png",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "features": [
+        "casual",
+        "consecutive-same-side",
+        "emoji",
+        "emoji-only",
+        "layout-anchor-top",
+        "layout-avatars",
+        "layout-big-emoji",
+        "layout-scheme-teal",
+        "layout-timestamps-none",
+        "particles",
+        "slang"
+      ],
+      "messages": [
+        {
+          "side": "them",
+          "text": "昨日のカフェのパンケーキ、マジでうまかったっす🥞✨",
+          "referenceEnglish": "The pancakes at that café yesterday were seriously good 🥞✨"
+        },
+        {
+          "side": "me",
+          "text": "でしょ？あそこ当たりじゃん",
+          "referenceEnglish": "Right? That place is a real find."
+        },
+        {
+          "side": "them",
+          "text": "次はチーズケーキ食べたいっす",
+          "referenceEnglish": "Next time I want to try the cheesecake."
+        },
+        {
+          "side": "them",
+          "text": "😋😋😋",
+          "referenceEnglish": "😋😋😋 (yum!)"
+        },
+        {
+          "side": "me",
+          "text": "じゃあ来週また行こうよ",
+          "referenceEnglish": "Then let's go again next week."
+        },
+        {
+          "side": "them",
+          "text": "ぜひ！楽しみにしてるっす！",
+          "referenceEnglish": "Definitely! I'm looking forward to it!"
+        }
+      ]
+    },
+    {
+      "id": "dark-06-trip-plan-long",
+      "file": "dark-06-trip-plan-long.png",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "features": [
+        "casual",
+        "consecutive-same-side",
+        "emoji",
+        "layout-anchor-top",
+        "layout-no-avatars",
+        "layout-scheme-violet",
+        "layout-timestamps-separators",
+        "long",
+        "multiline",
+        "numbers",
+        "particles",
+        "place-name",
+        "price",
+        "time"
+      ],
+      "messages": [
+        {
+          "side": "them",
+          "text": "来月の旅行の件、まとめておいたよ！",
+          "referenceEnglish": "I put together the plan for next month's trip!"
+        },
+        {
+          "side": "them",
+          "text": "1日目\n・10:00 東京駅集合\n・新幹線で名古屋へ\n・夜はひつまぶし",
+          "referenceEnglish": "Day 1\n- Meet at Tokyo Station at 10:00\n- Take the shinkansen to Nagoya\n- Hitsumabushi (grilled eel over rice) for dinner"
+        },
+        {
+          "side": "me",
+          "text": "完璧！ありがとう",
+          "referenceEnglish": "Perfect! Thank you."
+        },
+        {
+          "side": "me",
+          "text": "ホテル代っていくらだっけ？",
+          "referenceEnglish": "How much was the hotel again?"
+        },
+        {
+          "side": "them",
+          "text": "1泊1人8,500円だよ。チェックインは15時からで、朝ごはん付き🍳",
+          "referenceEnglish": "It's 8,500 yen per person per night. Check-in is from 3 p.m., and breakfast is included 🍳"
+        },
+        {
+          "side": "them",
+          "text": "あと、2日目の午前中は自由行動にしようと思ってるんだけど、行きたいところがあったら金曜までに教えてくれる？美術館とか水族館とか、まとめて予約しちゃいたいから、よろしくね！",
+          "referenceEnglish": "Also, I'm thinking of making the morning of day 2 free time, so if there's anywhere you want to go, could you tell me by Friday? Like a museum or the aquarium. I want to book everything at once, so thanks!"
+        }
+      ]
+    },
+    {
+      "id": "light-07-restaurant-booking",
+      "file": "light-07-restaurant-booking.png",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "features": [
+        "consecutive-same-side",
+        "date",
+        "layout-anchor-top",
+        "layout-avatars",
+        "layout-scheme-blue",
+        "layout-timestamps-beside",
+        "numbers",
+        "polite",
+        "price",
+        "time"
+      ],
+      "messages": [
+        {
+          "side": "me",
+          "text": "こんにちは。12月30日の19時に4名で予約をお願いできますか？",
+          "referenceEnglish": "Hello. Could I make a reservation for 4 people at 7 p.m. on December 30?"
+        },
+        {
+          "side": "them",
+          "text": "お問い合わせありがとうございます。12月30日19時、4名様でご予約可能です。",
+          "referenceEnglish": "Thank you for your inquiry. A reservation for 4 people at 7 p.m. on December 30 is available."
+        },
+        {
+          "side": "them",
+          "text": "コース料理は1名様5,800円（税込）からご用意しております。",
+          "referenceEnglish": "Course meals start from 5,800 yen per person (tax included)."
+        },
+        {
+          "side": "me",
+          "text": "ありがとうございます。そのコースでお願いします。",
+          "referenceEnglish": "Thank you. I'd like that course, please."
+        },
+        {
+          "side": "them",
+          "text": "かしこまりました。当日はお気をつけてお越しくださいませ。",
+          "referenceEnglish": "Certainly. Please take care coming to see us on the day."
+        }
+      ]
+    },
+    {
+      "id": "dark-08-exam-slang",
+      "file": "dark-08-exam-slang.png",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "features": [
+        "casual",
+        "consecutive-same-side",
+        "emoji",
+        "emoji-only",
+        "layout-anchor-bottom",
+        "layout-big-emoji",
+        "layout-no-avatars",
+        "layout-scheme-teal",
+        "layout-timestamps-none",
+        "particles",
+        "slang"
+      ],
+      "messages": [
+        {
+          "side": "them",
+          "text": "明日のテスト範囲ガチで広すぎない？",
+          "referenceEnglish": "Isn't the material for tomorrow's test seriously way too much?"
+        },
+        {
+          "side": "me",
+          "text": "それな",
+          "referenceEnglish": "I know, right?"
+        },
+        {
+          "side": "me",
+          "text": "まだ半分も終わってないんだけど😇",
+          "referenceEnglish": "I haven't even finished half of it yet 😇"
+        },
+        {
+          "side": "them",
+          "text": "草",
+          "referenceEnglish": "lol"
+        },
+        {
+          "side": "them",
+          "text": "ワンチャン範囲変わるかもよ",
+          "referenceEnglish": "There is a slim chance the test material might change, you know."
+        },
+        {
+          "side": "me",
+          "text": "それはない笑",
+          "referenceEnglish": "That's not happening lol"
+        },
+        {
+          "side": "them",
+          "text": "だよね…がんばろ💪",
+          "referenceEnglish": "Yeah, I know... let's hang in there 💪"
+        },
+        {
+          "side": "me",
+          "text": "💪",
+          "referenceEnglish": "💪 (you too!)"
+        }
+      ]
+    },
+    {
+      "id": "light-09-parcel-neighbour",
+      "file": "light-09-parcel-neighbour.png",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "features": [
+        "emoji",
+        "layout-anchor-top",
+        "layout-no-avatars",
+        "layout-scheme-violet",
+        "layout-timestamps-beside",
+        "multiline",
+        "numbers",
+        "polite",
+        "time"
+      ],
+      "messages": [
+        {
+          "side": "them",
+          "text": "こんばんは。\n先ほどお荷物をお預かりしました。\n明日の朝お届けしますね。",
+          "referenceEnglish": "Good evening.\nI took in a package for you a little while ago.\nI'll bring it over tomorrow morning."
+        },
+        {
+          "side": "me",
+          "text": "わざわざすみません！ありがとうございます🙇",
+          "referenceEnglish": "Sorry for the trouble! Thank you so much 🙇"
+        },
+        {
+          "side": "them",
+          "text": "いえいえ、お互いさまですから。",
+          "referenceEnglish": "Not at all, we're all in this together."
+        },
+        {
+          "side": "me",
+          "text": "明日は8時ごろ家を出るので、それより前でも大丈夫です。",
+          "referenceEnglish": "I'm leaving home around 8 tomorrow, so any time before then is fine."
+        },
+        {
+          "side": "them",
+          "text": "わかりました。7時半ごろ伺いますね。",
+          "referenceEnglish": "Understood. I'll come by around 7:30."
+        }
+      ]
+    },
+    {
+      "id": "dark-10-meeting-docs-polite",
+      "file": "dark-10-meeting-docs-polite.png",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "features": [
+        "consecutive-same-side",
+        "emoji",
+        "layout-anchor-top",
+        "layout-avatars",
+        "layout-scheme-blue",
+        "layout-timestamps-separators",
+        "long",
+        "numbers",
+        "polite",
+        "time"
+      ],
+      "messages": [
+        {
+          "side": "them",
+          "text": "明日の会議の資料、共有フォルダにアップしました。",
+          "referenceEnglish": "I uploaded the materials for tomorrow's meeting to the shared folder."
+        },
+        {
+          "side": "me",
+          "text": "ありがとうございます。確認しました！",
+          "referenceEnglish": "Thank you. I've checked them!"
+        },
+        {
+          "side": "me",
+          "text": "3ページ目のグラフ、数字が少しずれているようなので、直しておきますね。",
+          "referenceEnglish": "The numbers in the chart on page 3 seem to be slightly off, so I'll fix them."
+        },
+        {
+          "side": "them",
+          "text": "助かります！実は昨日の夜バタバタしていて最終チェックができていなかったので、ほかにも気になるところがあれば遠慮なく直してもらえるとありがたいです。よろしくお願いします🙏",
+          "referenceEnglish": "That's a big help! Actually, things were hectic last night and I didn't get to do a final check, so if you notice anything else, I'd appreciate it if you'd feel free to fix it. Thanks in advance 🙏"
+        },
+        {
+          "side": "me",
+          "text": "了解です。10時までに終わらせます👍",
+          "referenceEnglish": "Got it. I'll have it done by 10 👍"
+        }
+      ]
+    },
+    {
+      "id": "light-11-yokohama-weekend",
+      "file": "light-11-yokohama-weekend.png",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "features": [
+        "casual",
+        "emoji",
+        "emoji-only",
+        "layout-anchor-bottom",
+        "layout-big-emoji",
+        "layout-no-avatars",
+        "layout-scheme-teal",
+        "layout-timestamps-beside",
+        "numbers",
+        "particles",
+        "place-name",
+        "time"
+      ],
+      "messages": [
+        {
+          "side": "them",
+          "text": "土曜日って横浜だったよね？",
+          "referenceEnglish": "Saturday was Yokohama, right?"
+        },
+        {
+          "side": "me",
+          "text": "そうそう、中華街でお昼食べようって話だったじゃん",
+          "referenceEnglish": "Yeah, we said we'd have lunch in Chinatown, remember?"
+        },
+        {
+          "side": "them",
+          "text": "何時集合だっけ？",
+          "referenceEnglish": "What time were we meeting again?"
+        },
+        {
+          "side": "me",
+          "text": "11時に石川町駅の改札！",
+          "referenceEnglish": "11 at the Ishikawacho Station ticket gates!"
+        },
+        {
+          "side": "them",
+          "text": "おけ！寒いらしいからあったかくして来てね⛄",
+          "referenceEnglish": "OK! Apparently it is going to be cold, so dress warmly ⛄"
+        },
+        {
+          "side": "me",
+          "text": "🙆‍♀️",
+          "referenceEnglish": "🙆‍♀️ (OK!)"
+        },
+        {
+          "side": "them",
+          "text": "あ、雨降ったら屋内のとこにしよ",
+          "referenceEnglish": "Oh, if it rains, let's go somewhere indoors."
+        }
+      ]
+    },
+    {
+      "id": "dark-12-gym-short",
+      "file": "dark-12-gym-short.png",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "features": [
+        "casual",
+        "consecutive-same-side",
+        "emoji",
+        "emoji-only",
+        "layout-anchor-bottom",
+        "layout-avatars",
+        "layout-big-emoji",
+        "layout-scheme-violet",
+        "layout-timestamps-none",
+        "numbers",
+        "particles",
+        "time"
+      ],
+      "messages": [
+        {
+          "side": "them",
+          "text": "おはよ",
+          "referenceEnglish": "Morning."
+        },
+        {
+          "side": "them",
+          "text": "今日ジム行く？",
+          "referenceEnglish": "Are you going to the gym today?"
+        },
+        {
+          "side": "me",
+          "text": "行く行く",
+          "referenceEnglish": "Yeah, I'm going."
+        },
+        {
+          "side": "me",
+          "text": "仕事終わりだから19時くらいかな",
+          "referenceEnglish": "It'll be after work, so around 7 p.m., I think."
+        },
+        {
+          "side": "them",
+          "text": "おっけー",
+          "referenceEnglish": "Okay."
+        },
+        {
+          "side": "them",
+          "text": "じゃあ19時に入口で",
+          "referenceEnglish": "Then let's meet at the entrance at 7 p.m."
+        },
+        {
+          "side": "me",
+          "text": "了解〜",
+          "referenceEnglish": "Got it."
+        },
+        {
+          "side": "them",
+          "text": "プロテイン忘れないでね笑",
+          "referenceEnglish": "Don't forget your protein lol"
+        },
+        {
+          "side": "me",
+          "text": "😂",
+          "referenceEnglish": "😂 (laughing)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+/* Generic, original messaging layout for screenshot fixtures. 390 x 844 CSS px. */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+  font-family: -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Apple Color Emoji', sans-serif;
+  font-size: var(--font-size, 16px);
+  line-height: 1.38;
+  background: var(--chat-bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Themes ---------- */
+
+.theme-light {
+  --chat-bg: #ffffff;
+  --bar-bg: #f6f6f8;
+  --bar-border: #dcdce1;
+  --text: #121214;
+  --muted: #8a8a92;
+  --them-bg: #e9e9ee;
+  --them-text: #121214;
+  --field-bg: #ffffff;
+  --field-border: #d4d4da;
+  --icon: #5a5a63;
+  --sep-bg: rgba(0, 0, 0, 0.06);
+  --home: #121214;
+}
+
+.theme-dark {
+  --chat-bg: #0c0c0e;
+  --bar-bg: #18181b;
+  --bar-border: #2c2c31;
+  --text: #f2f2f5;
+  --muted: #8d8d96;
+  --them-bg: #2a2a2f;
+  --them-text: #f2f2f5;
+  --field-bg: #222226;
+  --field-border: #36363c;
+  --icon: #b4b4bc;
+  --sep-bg: rgba(255, 255, 255, 0.09);
+  --home: #f2f2f5;
+}
+
+/* Tinted backgrounds with white or slate "them" bubbles for the teal scheme. */
+.theme-light.scheme-teal {
+  --chat-bg: #e7eef1;
+  --them-bg: #ffffff;
+}
+
+.theme-dark.scheme-teal {
+  --chat-bg: #0e1517;
+  --them-bg: #22313a;
+}
+
+.scheme-blue {
+  --me-bg: #2d6cdf;
+  --me-text: #ffffff;
+  --accent: #2d6cdf;
+  --avatar: linear-gradient(135deg, #8fb6ff, #3f73d8);
+}
+
+.scheme-teal {
+  --me-bg: #0f9d8a;
+  --me-text: #ffffff;
+  --accent: #0f9d8a;
+  --avatar: linear-gradient(135deg, #ffcf7a, #f08a4b);
+}
+
+.scheme-violet {
+  --me-bg: #7656e8;
+  --me-text: #ffffff;
+  --accent: #7656e8;
+  --avatar: linear-gradient(135deg, #f7a1c4, #c25b9a);
+}
+
+/* ---------- Status bar ---------- */
+
+.status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 47px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 28px 0 34px;
+  background: var(--bar-bg);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-icons svg {
+  display: block;
+  fill: var(--text);
+}
+
+/* ---------- Top bar ---------- */
+
+.top {
+  position: absolute;
+  top: 47px;
+  left: 0;
+  right: 0;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 0 8px;
+  background: var(--bar-bg);
+  border-bottom: 0.5px solid var(--bar-border);
+}
+
+.top .back {
+  width: 28px;
+  height: 28px;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.top .contact-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--avatar);
+  flex: none;
+}
+
+.top .label {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.top .actions {
+  display: flex;
+  gap: 18px;
+}
+
+.top .actions svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Message list ---------- */
+
+.messages {
+  position: absolute;
+  top: 101px;
+  bottom: 92px;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 12px;
+}
+
+.messages.anchor-bottom {
+  justify-content: flex-end;
+}
+
+.separator {
+  align-self: center;
+  margin: 8px 0 4px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: var(--sep-bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.row.me {
+  justify-content: flex-end;
+}
+
+.row.them {
+  justify-content: flex-start;
+}
+
+.row.group-start {
+  margin-top: 6px;
+}
+
+.avatar,
+.avatar-spacer {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  margin-right: 2px;
+}
+
+.avatar {
+  background: var(--avatar);
+}
+
+.bubble {
+  max-width: 264px;
+  padding: 8px 13px;
+  border-radius: 19px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+.row.them .bubble {
+  background: var(--them-bg);
+  color: var(--them-text);
+}
+
+.row.me .bubble {
+  background: var(--me-bg);
+  color: var(--me-text);
+}
+
+/* Square the corner nearest the sender on the last bubble of a run. */
+.scheme-violet .row.them.group-end .bubble {
+  border-bottom-left-radius: 5px;
+}
+
+.scheme-violet .row.me.group-end .bubble {
+  border-bottom-right-radius: 5px;
+}
+
+.scheme-teal .row.them.group-start .bubble {
+  border-top-left-radius: 5px;
+}
+
+.scheme-teal .row.me.group-start .bubble {
+  border-top-right-radius: 5px;
+}
+
+.row .bubble.big-emoji {
+  background: transparent;
+  padding: 0 2px;
+  font-size: 40px;
+  line-height: 1.15;
+}
+
+.time {
+  flex: none;
+  font-size: 11px;
+  color: var(--muted);
+  padding-bottom: 2px;
+}
+
+/* ---------- Input bar ---------- */
+
+.input {
+  position: absolute;
+  bottom: 34px;
+  left: 0;
+  right: 0;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  background: var(--bar-bg);
+  border-top: 0.5px solid var(--bar-border);
+}
+
+.input svg {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  fill: none;
+  stroke: var(--icon);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.input .field {
+  flex: 1;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 19px;
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.home {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  background: var(--bar-bg);
+}
+
+.home::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 134px;
+  height: 5px;
+  margin-left: -67px;
+  border-radius: 3px;
+  background: var(--home);
+}

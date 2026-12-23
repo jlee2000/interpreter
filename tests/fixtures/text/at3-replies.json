@@ -1,0 +1,17 @@
+[
+  { "id": "at3-01-accept-invite", "english": "I'd love to come to your party on Saturday!" },
+  { "id": "at3-02-decline-invite", "english": "Thanks so much for inviting me, but I can't make it this time." },
+  { "id": "at3-03-running-late", "english": "I'm running about 15 minutes late, so I'll be there around 7:15." },
+  { "id": "at3-04-where-to-meet", "english": "Where should we meet, at the station or in front of the restaurant?" },
+  { "id": "at3-05-thanks", "english": "Thank you so much for showing me around today." },
+  { "id": "at3-06-apology-two-sentences", "english": "Sorry I didn't reply sooner. I fell asleep early last night." },
+  { "id": "at3-07-reschedule", "english": "Could we move our dinner to Thursday at 6:30 instead?" },
+  { "id": "at3-08-recommendation", "english": "Do you know a good ramen place near here?" },
+  { "id": "at3-09-confirm-booking", "english": "I'd like to confirm my reservation for four people tomorrow at 8 p.m." },
+  { "id": "at3-10-delicious", "english": "This is absolutely delicious!" },
+  { "id": "at3-11-speak-slowly", "english": "Could you please speak a little more slowly?" },
+  { "id": "at3-12-number-price", "english": "The tickets are 3,500 yen each, so I'll pay for both of us." },
+  { "id": "at3-13-polite-request", "english": "Would it be possible to check in a couple of hours early?" },
+  { "id": "at3-14-very-short", "english": "Sounds good!" },
+  { "id": "at3-15-idiom", "english": "I'm swamped this week, so can we catch up next week?" }
+]
