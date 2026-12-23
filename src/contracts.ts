@@ -267,13 +267,18 @@ export interface GeminiService {
 // Audio
 // ---------------------------------------------------------------------------
 
-/** Microphone capture: getUserMedia, AudioWorklet, resampling to 16 kHz. */
+/**
+ * Microphone capture: getUserMedia, AudioWorklet, resampling to 16 kHz.
+ * One instance lives for the whole app and is started and stopped many times.
+ */
 export interface MicSource {
   /**
-   * Ask for the microphone and start capturing. Must be called from a tap.
-   * Rejects with `MicError`. Safe to call again after `stop()`.
+   * Ask for the microphone and start capturing. The first call must come from a tap.
+   * Rejects with `MicError`. Safe to call again after `stop()`, including outside a tap:
+   * the instance keeps its AudioContext between runs so a restart needs no new gesture.
    */
   start(): Promise<void>;
+  /** Stop capturing and release the microphone (the recording indicator goes away). */
   stop(): void;
   readonly running: boolean;
   /** 16 kHz mono PCM16 frames of 1600 samples (100 ms). */
@@ -282,9 +287,12 @@ export interface MicSource {
   onError(listener: (error: MicError) => void): Unsubscribe;
 }
 
-/** Plays 24 kHz mono PCM16 chunks back to back. */
+/**
+ * Plays 24 kHz mono PCM16 chunks back to back.
+ * One instance lives for the whole app; engines call `flush()` when they stop, never `close()`.
+ */
 export interface PcmPlayer {
-  /** Create or resume the AudioContext. Must be called from a tap. */
+  /** Create or resume the AudioContext. Must be called from a tap. Safe to call repeatedly. */
   unlock(): Promise<void>;
   enqueue(chunk: Int16Array): void;
   /** Drop everything queued and stop the current sound. */
@@ -295,9 +303,9 @@ export interface PcmPlayer {
   close(): void;
 }
 
-/** Browser speech synthesis, for the Standard engine. */
+/** Browser speech synthesis, for the Standard engine. One instance lives for the whole app. */
 export interface SpeechOutput {
-  /** Prime speechSynthesis. Must be called from a tap. */
+  /** Prime speechSynthesis. Must be called from a tap. Safe to call repeatedly. */
   unlock(): void;
   /** True when a voice exists for this locale. Voices load asynchronously, so this can change. */
   hasVoice(locale: string): boolean;
@@ -418,8 +426,10 @@ export interface EngineStartOptions {
 export interface ConversationEngine {
   readonly kind: EngineKind;
   /**
-   * Must be called from a tap: it unlocks audio output and asks for the microphone.
-   * Resolves once listening. Rejects with nothing: failures arrive as an `error` event,
+   * Must be called from a tap. Before its first `await`, every engine calls
+   * `deps.player.unlock()`, `deps.speech.unlock()` and `deps.mic.start()`, whether or not
+   * it uses all three, so that a fallback engine started later needs no new tap.
+   * Resolves once listening. Never rejects: failures arrive as an `error` event,
    * and the promise then resolves.
    */
   start(options: EngineStartOptions): Promise<void>;
@@ -432,7 +442,12 @@ export interface ConversationEngine {
   onEvent(listener: (event: EngineEvent) => void): Unsubscribe;
 }
 
-/** What an engine is built from. Tests pass fakes. */
+/**
+ * What an engine is built from. Tests pass fakes.
+ * `mic`, `player`, `speech` and `wakeLock` are shared by every engine the app creates;
+ * `gate` is new for each engine. An engine reports all sound it makes to the gate
+ * (`player.onPlayingChange`, `speech.onSpeakingChange`) and drops microphone frames while `gate.blocked`.
+ */
 export interface EngineDeps {
   mic: MicSource;
   player: PcmPlayer;
@@ -508,7 +523,10 @@ export interface AppServices {
   partner(): LanguageConfig;
   /** A service bound to the current key. Throws `GeminiError('no-key')` when no key is stored. */
   gemini(): GeminiService;
-  /** Fresh audio parts and engines for one conversation. Throws `GeminiError('no-key')` when no key is stored. */
+  /**
+   * A new engine for one conversation, built on the app's shared audio parts.
+   * Synchronous, so it can run inside a tap handler. Throws `GeminiError('no-key')` when no key is stored.
+   */
   createEngine(kind: EngineKind): ConversationEngine;
   /** True in demo mode (`?demo=1`): canned data, no network, no microphone. */
   demo: boolean;

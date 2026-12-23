@@ -38,6 +38,21 @@ export function createAppServices(): AppServices {
     return bound.service;
   };
 
+  // The audio parts are created once and shared by every engine. On iPhone Safari an
+  // AudioContext and speechSynthesis are unlocked by a tap; keeping the same instances
+  // means the automatic fallback from Live to Standard needs no second tap.
+  type SharedAudio = Pick<EngineDeps, 'mic' | 'player' | 'speech' | 'wakeLock'>;
+  let shared: SharedAudio | null = null;
+  const audio = (): SharedAudio => {
+    shared ??= {
+      mic: createMicSource(),
+      player: createPcmPlayer(),
+      speech: createSpeechOutput(),
+      wakeLock: createWakeLock(),
+    };
+    return shared;
+  };
+
   return {
     settings,
     keyStore,
@@ -49,13 +64,9 @@ export function createAppServices(): AppServices {
     gemini,
     createEngine(kind: EngineKind) {
       const apiKey = requireKey();
-      // Fresh audio parts for every conversation: nothing is shared between runs.
       const deps: EngineDeps = {
-        mic: createMicSource(),
-        player: createPcmPlayer(),
-        speech: createSpeechOutput(),
+        ...audio(),
         gate: createHalfDuplexGate(),
-        wakeLock: createWakeLock(),
         gemini: gemini(),
         apiKey,
         models: MODELS,
