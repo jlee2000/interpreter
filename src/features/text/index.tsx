@@ -9,7 +9,7 @@ import { ReplyPanel } from './ReplyPanel';
 import './text.css';
 
 /**
- * Text mode: Read (pasted text or chat screenshots) and Reply (English in, partner language out).
+ * Text mode: Read (pasted text or chat screenshots) and Reply (home language in, partner language out).
  * Both panels stay mounted so nothing typed is lost when switching; the logic lives in the
  * controllers (plain TypeScript), and these components only render their state.
  */

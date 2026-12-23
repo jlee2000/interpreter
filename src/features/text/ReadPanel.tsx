@@ -1,6 +1,6 @@
 import { useId, useRef, useState, useSyncExternalStore, type ClipboardEvent, type DragEvent } from 'react';
-import type { Speaker } from '../../contracts';
-import { usePartner } from '../../core/services';
+import type { LanguageConfig, Speaker } from '../../contracts';
+import { usePartner, useServices } from '../../core/services';
 import { TID } from '../../core/testids';
 import { ErrorBanner } from './ErrorBanner';
 import { MAX_IMAGES } from './images';
@@ -33,6 +33,7 @@ interface ReadPanelProps {
 export function ReadPanel({ controller, active, canSubmit, onReplyToThis }: ReadPanelProps) {
   const state = useSyncExternalStore(controller.store.subscribe, controller.store.get);
   const partner = usePartner();
+  const { home } = useServices();
   const inputId = useId();
   const [dragOver, setDragOver] = useState(false);
   const dragDepth = useRef(0);
@@ -93,7 +94,7 @@ export function ReadPanel({ controller, active, canSubmit, onReplyToThis }: Read
           data-testid={TID.readInput}
           rows={5}
           value={state.text}
-          placeholder={`Paste messages in ${partner.name} or English, or add screenshots`}
+          placeholder={`Paste messages in ${partner.name} or ${home.name}, or add screenshots`}
           onChange={(event) => controller.setText(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === 'Enter' && (event.metaKey || event.ctrlKey) && !submitDisabled) {
@@ -195,7 +196,12 @@ export function ReadPanel({ controller, active, canSubmit, onReplyToThis }: Read
       </div>
 
       {state.result && (
-        <ReadResultSection result={state.result} onOpen={controller.openExplain} onReplyToThis={onReplyToThis} />
+        <ReadResultSection
+          result={state.result}
+          home={home}
+          onOpen={controller.openExplain}
+          onReplyToThis={onReplyToThis}
+        />
       )}
     </div>
   );
@@ -203,10 +209,12 @@ export function ReadPanel({ controller, active, canSubmit, onReplyToThis }: Read
 
 function ReadResultSection({
   result,
+  home,
   onOpen,
   onReplyToThis,
 }: {
   result: ReadResultView;
+  home: LanguageConfig;
   onOpen: (index: number) => void;
   onReplyToThis: () => void;
 }) {
@@ -215,7 +223,7 @@ function ReadResultSection({
     <div className="stack" data-testid={TID.readResult}>
       <div className="card stack-sm text-gist">
         <p className="label">Gist</p>
-        <p className="prose" data-testid={TID.readGist}>
+        <p className="prose" lang={home.code} data-testid={TID.readGist}>
           {gist}
         </p>
       </div>
@@ -236,11 +244,11 @@ function ReadResultSection({
                   <span className="prose text-msg-original" lang={result.partner.code} data-testid={TID.readMessageOriginal}>
                     {message.original}
                   </span>
-                  <span className="prose text-msg-english" lang="en" data-testid={TID.readMessageEnglish}>
+                  <span className="prose text-msg-english" lang={home.code} data-testid={TID.readMessageEnglish}>
                     {message.english}
                   </span>
                   {message.note && (
-                    <span className="prose text-msg-note" data-testid={TID.readMessageNote}>
+                    <span className="prose text-msg-note" lang={home.code} data-testid={TID.readMessageNote}>
                       <span className="text-msg-note-label">Note: </span>
                       {message.note}
                     </span>

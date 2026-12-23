@@ -27,7 +27,7 @@ export interface ReplyVariant {
 
 export interface ReplyContext {
   messages: ThreadMessage[];
-  /** History session of the Read result, so replies land in the same session. */
+  /** Thread id from `TextHistory.recordRead`, so replies land in the Read result's session. */
   sessionId: string | null;
 }
 

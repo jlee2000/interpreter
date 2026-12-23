@@ -34,6 +34,7 @@ export interface ReadResultView {
   /** The partner language the request was made with. */
   partner: LanguageConfig;
   input: 'text' | 'screenshots';
+  /** Thread id from `TextHistory.recordRead`, so replies in this thread land in its session. */
   sessionId: string;
 }
 

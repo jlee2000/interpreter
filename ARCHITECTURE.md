@@ -164,6 +164,8 @@ The screen (`src/features/text/`) is thin React over plain TypeScript controller
 | History | IndexedDB database `interpreter`, object store `sessions` keyed by `id`, index `updatedAt`, version 1 | One record per session with its rows or results. Export as Markdown. Delete one or all. |
 | App shell | Cache Storage (service worker) | Built files only. API calls are never cached. |
 
+**Deleting history is final.** The conversation recorder and the text history each keep their current session in memory and save it as a whole. Before re-saving a session that has already been saved once, each checks that it still exists in the store. If the user has deleted it, the session and everything already saved in it are forgotten, and only genuinely new rows or replies start a fresh session. A late reading or back-translation for a deleted entry saves nothing.
+
 Both stores (`src/features/settings/stores.ts`, `src/features/history/store.ts`) keep working in memory when storage is missing, blocked or throws, and the history store also falls back when IndexedDB takes more than 5 seconds to open (it has hung on iOS Safari before). `HistoryStore.persistent` is false in that case and the History screen says so. Two tabs stay in step through the `storage` event. Demo mode builds the same stores with `{ storage: null }` and `{ memoryOnly: true }`, so it writes nothing.
 
 ## The shell and the PWA

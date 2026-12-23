@@ -7,6 +7,7 @@ import { GeminiError } from '../../../src/contracts';
 import { GEMINI_ERROR_TEXT } from '../../../src/core/messages';
 import { TID } from '../../../src/core/testids';
 import { prepareImage, type PreparedImage } from '../../../src/features/text/images';
+import { HOME_LANGUAGE } from '../../../src/config/languages';
 import { createFakeServices, JA, SAMPLE_READ } from './fakes';
 import { renderText, settle } from './render';
 
@@ -444,7 +445,50 @@ describe('Text screen: Reply', () => {
   });
 });
 
+describe('Text screen: languages come from configuration', () => {
+  it('marks home-language text with the home code and names it from config', async () => {
+    const fakes = createFakeServices();
+    fakes.services.home = { ...HOME_LANGUAGE, code: 'en-GB', name: 'British English' };
+    const user = userEvent.setup();
+    renderText(fakes.services);
+    expect((byId(TID.readInput) as HTMLTextAreaElement).placeholder).toContain('or British English');
+    await user.type(byId(TID.readInput), 'x');
+    await user.click(byId(TID.readSubmit));
+    await settle(() => fakes.gemini.resolve('readText', SAMPLE_READ));
+    expect(byId(TID.readGist).getAttribute('lang')).toBe('en-GB');
+    for (const english of allById(TID.readMessageEnglish)) expect(english.getAttribute('lang')).toBe('en-GB');
+    expect(byId(TID.readMessageNote).getAttribute('lang')).toBe('en-GB');
+
+    await user.click(byId(TID.textTabReply));
+    const input = byId(TID.replyInput) as HTMLTextAreaElement;
+    expect(input.getAttribute('lang')).toBe('en-GB');
+    expect(input.placeholder).toBe('Type your reply in British English');
+    expect(screen.getByText('Your reply in British English')).toBeTruthy();
+    await user.type(input, 'Hi');
+    await user.click(byId(TID.replySubmit));
+    await settle(() => fakes.gemini.resolve('writeReply', 'やあ'));
+    await settle(() => fakes.gemini.resolve('backTranslate', 'Hey'));
+    expect(byId(TID.replyBackTranslation).getAttribute('lang')).toBe('en-GB');
+    expect(byId(TID.replyText).getAttribute('lang')).toBe('ja');
+  });
+});
+
 describe('Text screen: history', () => {
+  it('a back-translation that arrives after the session was deleted saves nothing', async () => {
+    const ctx = setup();
+    await ctx.user.click(byId(TID.textTabReply));
+    await ctx.user.type(byId(TID.replyInput), 'Good morning');
+    await ctx.user.click(byId(TID.replySubmit));
+    await settle(() => ctx.gemini.resolve('writeReply', 'おはよう'));
+    await waitFor(() => expect(ctx.history.sessions.size).toBe(1));
+    await ctx.history.clear(); // History "Delete all"
+    await settle(() => ctx.gemini.resolve('backTranslate', 'Good morning'));
+    await settle();
+    expect(byId(TID.replyBackTranslation).textContent).toBe('Good morning');
+    expect(ctx.history.sessions.size).toBe(0);
+    expect(ctx.history.put).toHaveBeenCalledTimes(1);
+  });
+
   it('saves a Read session, appends the thread reply, and updates it with the back-translation', async () => {
     const ctx = setup();
     await readSample(ctx);

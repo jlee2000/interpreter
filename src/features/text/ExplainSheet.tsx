@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useSyncExternalStore } from 'react';
+import { useServices } from '../../core/services';
 import { TID } from '../../core/testids';
 import { ErrorBanner } from './ErrorBanner';
 import type { ExplainView, ReadController } from './read-controller';
@@ -31,6 +32,7 @@ function Sheet({
   lang: string;
   onClose: () => void;
 }) {
+  const { home } = useServices();
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -83,8 +85,8 @@ function Sheet({
                     {item.surface}
                   </span>
                   {item.reading && <span className="prose small muted text-gloss-reading">{item.reading}</span>}
-                  <span className="prose text-gloss-meaning">{item.meaning}</span>
-                  {item.note && <span className="prose tiny muted text-gloss-note">{item.note}</span>}
+                  <span className="prose text-gloss-meaning" lang={home.code}>{item.meaning}</span>
+                  {item.note && <span className="prose tiny muted text-gloss-note" lang={home.code}>{item.note}</span>}
                 </li>
               ))}
             </ul>

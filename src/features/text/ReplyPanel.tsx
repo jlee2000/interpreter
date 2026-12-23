@@ -1,6 +1,6 @@
 import { useId, useSyncExternalStore, type ReactNode } from 'react';
 import type { Register } from '../../contracts';
-import { usePartner } from '../../core/services';
+import { usePartner, useServices } from '../../core/services';
 import { TID } from '../../core/testids';
 import { ErrorBanner, InlineError } from './ErrorBanner';
 import type { Async, ReplyController, ReplyResultView, ReplyState } from './reply-controller';
@@ -20,6 +20,7 @@ interface ReplyPanelProps {
 export function ReplyPanel({ controller, active, canSubmit }: ReplyPanelProps) {
   const state = useSyncExternalStore(controller.store.subscribe, controller.store.get);
   const partner = usePartner();
+  const { home } = useServices();
   const inputId = useId();
   const registerLabelId = useId();
   const submitDisabled = !canSubmit || state.busy || !state.english.trim();
@@ -45,16 +46,16 @@ export function ReplyPanel({ controller, active, canSubmit }: ReplyPanelProps) {
           </div>
         )}
         <label htmlFor={inputId} className="label">
-          Your reply in English
+          Your reply in {home.name}
         </label>
         <textarea
           id={inputId}
           className="textarea"
           data-testid={TID.replyInput}
-          lang="en"
+          lang={home.code}
           rows={4}
           value={state.english}
-          placeholder="Type your reply in English"
+          placeholder={`Type your reply in ${home.name}`}
           onChange={(event) => controller.setEnglish(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === 'Enter' && (event.metaKey || event.ctrlKey) && !submitDisabled) {
@@ -106,7 +107,15 @@ export function ReplyPanel({ controller, active, canSubmit }: ReplyPanelProps) {
         {active && state.error && <ErrorBanner error={state.error} />}
       </div>
 
-      {state.result && <ReplyResultSection state={state} result={state.result} controller={controller} canSubmit={canSubmit} />}
+      {state.result && (
+        <ReplyResultSection
+          state={state}
+          result={state.result}
+          homeCode={home.code}
+          controller={controller}
+          canSubmit={canSubmit}
+        />
+      )}
     </div>
   );
 }
@@ -114,11 +123,13 @@ export function ReplyPanel({ controller, active, canSubmit }: ReplyPanelProps) {
 function ReplyResultSection({
   state,
   result,
+  homeCode,
   controller,
   canSubmit,
 }: {
   state: ReplyState;
   result: ReplyResultView;
+  homeCode: string;
   controller: ReplyController;
   canSubmit: boolean;
 }) {
@@ -190,7 +201,7 @@ function ReplyResultSection({
           loadingText="Translating back…"
           onRetry={() => controller.retryBack(main.key)}
           render={(back) => (
-            <p className="prose" lang="en" data-testid={TID.replyBackTranslation}>
+            <p className="prose" lang={homeCode} data-testid={TID.replyBackTranslation}>
               {back}
             </p>
           )}
@@ -231,7 +242,7 @@ function ReplyResultSection({
                   <span className="prose text-alt-text" lang={result.partner.code}>
                     {alt.text}
                   </span>
-                  <span className="prose small muted text-alt-back" lang="en">
+                  <span className="prose small muted text-alt-back" lang={homeCode}>
                     {alt.back.status === 'done'
                       ? alt.back.value
                       : alt.back.status === 'error'
