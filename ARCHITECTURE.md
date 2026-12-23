@@ -94,12 +94,28 @@ If the Live engine reports `live-unavailable` (model not available to the key, s
 | History | IndexedDB | Sessions with their rows or results. Export as Markdown. Delete one or all. |
 | App shell | Cache Storage (service worker) | Built files only. API calls are never cached. |
 
+## Test fixtures
+
+All fixture content is invented. Generators are deterministic and their outputs are committed, because they depend on macOS voices and fonts (D-013).
+
+| Fixtures | Generator | What it makes |
+|---|---|---|
+| `tests/fixtures/audio/` | `npm run fixtures:audio` (`scripts/fixtures/gen-audio.ts`) | 39 WAV files, 16 kHz mono 16-bit with a 44-byte header, from `say` and `afconvert`: 16 utterances per language, three alternating dialogues with one-second gaps, two noisy utterances, two silence files. `manifest.json` gives each segment's text, accepted transcript spellings, reference translation and position. |
+| `tests/fixtures/screens/` | `npm run fixtures:screens` (`scripts/fixtures/gen-screens.ts`) | 12 chat screenshots (6 light, 6 dark) at 390 by 844 CSS px, scale 3, rendered with Playwright from the templates in `scripts/fixtures/screens/`. `manifest.json` lists every bubble: side, exact text, reference English. |
+| `tests/fixtures/text/` | written by hand | 20 chat messages for AT-1, 15 English inputs for AT-3, two pasted threads. |
+
+The shapes of all manifests are in `tests/lib/types.ts`.
+
 ## Build, deploy and tests
 
 - `npm run build` typechecks and builds to `dist/` with base path `/interpreter/` (`vite.config.ts`).
 - `.github/workflows/deploy.yml` builds on every push to `main` and deploys `dist/` to GitHub Pages.
-- `npm run verify` runs the acceptance tests in order and writes `verification/results.json` and `verification/results.md`.
-- Real API responses are cached under `tests/.cache/` (git-ignored), keyed by a hash of the request, so reruns cost nothing.
+- `npm run verify` (`scripts/verify.ts`) runs AT-1 to AT-9 one after another and writes `verification/results.json`, `verification/results.md` and `verification/usage.json`. `npm run verify -- --only AT-4,AT-6` reruns some and merges them in. `npm run verify:deployed` runs AT-10 against the live site.
+- Each acceptance test is a module `tests/at/atN.ts` exporting `run(ctx)`. `tests/lib/at.ts` gives it the app's own `GeminiService` on a cached transport, a judge, and an evidence writer.
+- Real API responses are cached under `tests/.cache/` (git-ignored), keyed by a hash of the request, so reruns cost nothing. `VERIFY_FRESH=1` ignores the cache. `tests/.cache/usage.jsonl` logs every real call for the usage report.
+- Meaning is graded by a judge model with written rubrics in `tests/judges/`; everything that can be checked exactly (counts, order, sides, original text, language) is checked exactly.
+- Evidence written under `verification/` is scrubbed of the key, the project path and the home directory before it is saved, because it is committed.
+- Browser tests are Playwright projects in `playwright.config.ts`: `at7` (Chromium, fake microphone, real API), `at8` (WebKit at 390 by 844, demo mode), `at10` (the deployed site). Traces, videos and screenshots-on-failure are off because `at7` holds the real key in the page.
 
 ## What to be careful about
 

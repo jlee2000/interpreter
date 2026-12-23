@@ -12,6 +12,7 @@ test-results/
 playwright-report/
 coverage/
 tests/.cache/
+tests/fixtures/audio/.tmp/
 
 # Local and OS files
 *.local

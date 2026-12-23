@@ -33,12 +33,30 @@ Run started 2026-12-22 (evening, local time).
 
 ## Milestone 1: foundations
 
-- [ ] Researcher: `docs/gemini-notes.md`
-- [ ] `src/contracts.ts`
-- [ ] App scaffold (Vite, React, TypeScript), lint, typecheck, unit test harness
-- [ ] Response cache
-- [ ] Fixture generators and fixtures (audio, screenshots, text sets)
-- [ ] `npm run verify` skeleton
+- [x] Researcher: `docs/gemini-notes.md` (8 experiments, about 6.5 session-minutes of Live streaming)
+- [x] `src/contracts.ts`, `src/config/languages.ts`, `src/core/` (container, context, navigation, test IDs, error wording), `src/styles/`
+- [x] App scaffold (Vite, React, TypeScript), lint, typecheck, unit test harness, typed stubs for every module
+- [x] Response cache, usage log, judge and rubrics (`tests/lib/`, `tests/judges/`)
+- [x] Fixtures: 39 audio files, 12 chat screenshots, text sets (all committed)
+- [x] `npm run verify` with runners for AT-6 to AT-10; AT-1 to AT-5 runners come from their builders
+
+### Builders launched after Milestone 1 (all in parallel, one directory each)
+
+| Builder | Owns | Status |
+|---|---|---|
+| Gemini service | `src/gemini/`, AT-1, AT-2, AT-3 | running |
+| Audio and Standard engine | `src/audio/`, `src/engines/standard/`, AT-4, AT-6 | running |
+| Live engine | `src/live/`, AT-5, AT-6 | running |
+| Shell, PWA, demo mode | `src/app/`, `public/`, `index.html`, `vite.config.ts`, AT-8 spec | running |
+| Settings and history | `src/features/settings/`, `src/features/history/` | running |
+| Text screens | `src/features/text/` | running |
+| Conversation screen | `src/features/conversation/` | running |
+
+Still to assign: end-to-end tests (AT-7, AT-10 smoke) once the modules are integrated.
+
+### Boundary notes for the report
+
+- The audio fixture builder listed `~/Library/Speech/Voices` once (read-only, to look for voices) and wrote two temporary hash files to the session scratch directory, then deleted them. Both are outside the project folder. Nothing was changed outside the project.
 
 ## Milestone 2: Text mode (AT-1, AT-2, AT-3)
 

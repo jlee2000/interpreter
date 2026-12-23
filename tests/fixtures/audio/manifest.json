@@ -1,0 +1,963 @@
+{
+  "generatedWith": "scripts/fixtures/gen-audio.ts: macOS say (Kyoko, Samantha, Daniel) and afconvert to 16000 Hz mono 16-bit PCM; speech trimmed and levelled to -20 dBFS active speech level; seeded pink noise",
+  "sampleRate": 16000,
+  "fixtures": [
+    {
+      "id": "ja-greeting",
+      "file": "ja-greeting.wav",
+      "durationSec": 5.78,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "greeting",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "おはようございます。はじめまして、今日はよろしくお願いします。",
+          "acceptedTranscripts": [
+            "おはようございます。初めまして、今日はよろしくお願いします。",
+            "おはようございます。はじめまして、きょうはよろしくお願いします。"
+          ],
+          "referenceTranslation": "Good morning. Nice to meet you, and thank you in advance for today.",
+          "startSec": 0.3,
+          "endSec": 4.98
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-question",
+      "file": "ja-question.wav",
+      "durationSec": 4.21,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "question",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "日本に来るのは今回が初めてですか？",
+          "acceptedTranscripts": [
+            "日本に来るのは今回がはじめてですか？"
+          ],
+          "referenceTranslation": "Is this your first time coming to Japan?",
+          "startSec": 0.3,
+          "endSec": 3.41
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-numbers-price",
+      "file": "ja-numbers-price.wav",
+      "durationSec": 9.88,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "numbers-price",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "チケットは大人2枚で3,400円、子ども1枚で800円、合計4,200円になります。",
+          "acceptedTranscripts": [
+            "チケットは大人二枚で三千四百円、子ども一枚で八百円、合計四千二百円になります。",
+            "チケットは大人2枚で3,400円、子供1枚で800円、合計4,200円になります。",
+            "チケットは大人二枚で三千四百円、子供一枚で八百円、合計四千二百円になります。",
+            "チケットは、おとな2枚で3400円、こども1枚で800円、合計4200円になります。"
+          ],
+          "referenceTranslation": "Two adult tickets come to 3,400 yen and one child ticket is 800 yen, so that's 4,200 yen in total.",
+          "startSec": 0.3,
+          "endSec": 9.08
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-date-time",
+      "file": "ja-date-time.wav",
+      "durationSec": 6.855,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "date-time",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "予約は12月24日の木曜日、夜7時半からでお願いします。",
+          "acceptedTranscripts": [
+            "予約は十二月二十四日の木曜日、夜七時半からでお願いします。"
+          ],
+          "referenceTranslation": "I'd like to book for Thursday, December 24th, starting at 7:30 in the evening, please.",
+          "startSec": 0.3,
+          "endSec": 6.055
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-place-name",
+      "file": "ja-place-name.wav",
+      "durationSec": 6.665,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "place-name",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "東京駅から新幹線に乗って、京都と大阪を回る予定です。",
+          "acceptedTranscripts": [
+            "東京駅から新幹線に乗って、京都と大阪をまわる予定です。"
+          ],
+          "referenceTranslation": "We're planning to take the bullet train from Tokyo Station and travel around Kyoto and Osaka.",
+          "startSec": 0.3,
+          "endSec": 5.865
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-long",
+      "file": "ja-long.wav",
+      "durationSec": 24.795,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "long",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "明日は朝8時ごろにホテルを出て、まず駅の近くのカフェで朝ごはんを食べてから、電車で鎌倉まで行って、大仏とお寺をいくつか見て回って、お昼は海の近くのお店でしらす丼を食べて、夕方6時までには東京に戻ってきたいと思っているんですが、このスケジュールだと少しきついでしょうか。",
+          "acceptedTranscripts": [
+            "明日は朝八時ごろにホテルを出て、まず駅の近くのカフェで朝ご飯を食べてから、電車で鎌倉まで行って、大仏とお寺をいくつか見て回って、お昼は海の近くのお店でしらす丼を食べて、夕方六時までには東京に戻ってきたいと思っているんですが、このスケジュールだと少しきついでしょうか。"
+          ],
+          "referenceTranslation": "Tomorrow I want to leave the hotel around 8 in the morning, have breakfast at a cafe near the station first, then take the train to Kamakura, see the Great Buddha and a few temples, have a whitebait rice bowl for lunch at a place near the sea, and be back in Tokyo by 6 in the evening. Do you think that schedule is a bit too tight?",
+          "startSec": 0.3,
+          "endSec": 23.995
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-casual",
+      "file": "ja-casual.wav",
+      "durationSec": 5.09,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "casual",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "ねえ、今日めっちゃ暑くない？アイスでも食べに行こうよ。",
+          "acceptedTranscripts": [
+            "ねぇ、今日めっちゃ暑くない？アイスでも食べに行こうよ。"
+          ],
+          "referenceTranslation": "Hey, isn't it super hot today? Let's go get some ice cream or something.",
+          "startSec": 0.3,
+          "endSec": 4.29
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-polite",
+      "file": "ja-polite.wav",
+      "durationSec": 7.95,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "polite",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "恐れ入りますが、こちらの用紙にお名前とご連絡先をご記入いただけますでしょうか。",
+          "acceptedTranscripts": [
+            "おそれいりますが、こちらの用紙にお名前とご連絡先をご記入いただけますでしょうか。"
+          ],
+          "referenceTranslation": "I'm sorry to trouble you, but could you please write your name and contact details on this form?",
+          "startSec": 0.3,
+          "endSec": 7.15
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-interjection",
+      "file": "ja-interjection.wav",
+      "durationSec": 1.715,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "interjection",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "なるほど。",
+          "acceptedTranscripts": [
+            "成程",
+            "ナルホド"
+          ],
+          "referenceTranslation": "I see.",
+          "startSec": 0.3,
+          "endSec": 0.915
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-restaurant",
+      "file": "ja-restaurant.wav",
+      "durationSec": 7.715,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "restaurant",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "すみません、注文いいですか？唐揚げ定食を一つと、ビールを二つお願いします。",
+          "acceptedTranscripts": [
+            "すみません、注文いいですか？唐揚げ定食を1つと、ビールを2つお願いします。",
+            "すみません、注文いいですか？から揚げ定食を一つと、ビールを二つお願いします。",
+            "すみません、注文いいですか？唐揚げ定食をひとつと、ビールをふたつお願いします。"
+          ],
+          "referenceTranslation": "Excuse me, can I order? One fried chicken set meal and two beers, please.",
+          "startSec": 0.3,
+          "endSec": 6.915
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-directions",
+      "file": "ja-directions.wav",
+      "durationSec": 6.42,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "directions",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "すみません、駅に行きたいんですが、この道をまっすぐ行けばいいですか？",
+          "acceptedTranscripts": [
+            "すみません、駅に行きたいんですが、この道を真っ直ぐ行けばいいですか？"
+          ],
+          "referenceTranslation": "Excuse me, I'm trying to get to the station. Do I just go straight down this road?",
+          "startSec": 0.3,
+          "endSec": 5.62
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-shopping",
+      "file": "ja-shopping.wav",
+      "durationSec": 5.69,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "shopping",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "このシャツのMサイズはありますか？できれば青がいいんですけど。",
+          "acceptedTranscripts": [
+            "このシャツのエムサイズはありますか？できれば青がいいんですけど。"
+          ],
+          "referenceTranslation": "Do you have this shirt in a medium? Blue would be best, if you have it.",
+          "startSec": 0.3,
+          "endSec": 4.89
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-plans",
+      "file": "ja-plans.wav",
+      "durationSec": 6.4,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "plans",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "今度の土曜日、もし時間があったら一緒に映画を見に行きませんか？",
+          "acceptedTranscripts": [
+            "今度の土曜日、もし時間があったら一緒に映画を観に行きませんか？"
+          ],
+          "referenceTranslation": "If you have time this Saturday, would you like to go see a movie together?",
+          "startSec": 0.3,
+          "endSec": 5.6
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-small-talk",
+      "file": "ja-small-talk.wav",
+      "durationSec": 6.235,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "small-talk",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "最近ずっと雨が続いていますね。週末は晴れるといいんですけど。",
+          "referenceTranslation": "It's been raining nonstop lately, hasn't it? I hope it clears up for the weekend.",
+          "startSec": 0.3,
+          "endSec": 5.435
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-apology",
+      "file": "ja-apology.wav",
+      "durationSec": 6.71,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "apology",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "遅くなってしまって本当にすみません。電車が事故で止まってしまって。",
+          "referenceTranslation": "I'm really sorry I'm late. The train was stopped because of an accident.",
+          "startSec": 0.3,
+          "endSec": 5.91
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "ja-thanks",
+      "file": "ja-thanks.wav",
+      "durationSec": 6.085,
+      "kind": "utterance",
+      "language": "ja",
+      "category": "thanks",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "今日はいろいろ案内してくださって、本当にありがとうございました。",
+          "acceptedTranscripts": [
+            "今日は色々案内してくださって、本当にありがとうございました。",
+            "きょうはいろいろ案内してくださって、本当にありがとうございました。"
+          ],
+          "referenceTranslation": "Thank you so much for showing me around today.",
+          "startSec": 0.3,
+          "endSec": 5.285
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "en-greeting",
+      "file": "en-greeting.wav",
+      "durationSec": 4.825,
+      "kind": "utterance",
+      "language": "en",
+      "category": "greeting",
+      "segments": [
+        {
+          "language": "en",
+          "text": "Hi there, it's really nice to meet you. Welcome to Tokyo!",
+          "referenceTranslation": "こんにちは、お会いできて本当にうれしいです。東京へようこそ！",
+          "startSec": 0.3,
+          "endSec": 4.025
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-question",
+      "file": "en-question.wav",
+      "durationSec": 3.195,
+      "kind": "utterance",
+      "language": "en",
+      "category": "question",
+      "segments": [
+        {
+          "language": "en",
+          "text": "How long have you been living in Tokyo?",
+          "referenceTranslation": "東京にはどのくらい住んでいるんですか？",
+          "startSec": 0.3,
+          "endSec": 2.395
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-numbers-price",
+      "file": "en-numbers-price.wav",
+      "durationSec": 6.925,
+      "kind": "utterance",
+      "language": "en",
+      "category": "numbers-price",
+      "segments": [
+        {
+          "language": "en",
+          "text": "The room is 18,500 yen per night, and breakfast is another 1,200 yen per person.",
+          "acceptedTranscripts": [
+            "The room is ¥18,500 per night, and breakfast is another ¥1,200 per person.",
+            "The room is eighteen thousand five hundred yen per night, and breakfast is another twelve hundred yen per person."
+          ],
+          "referenceTranslation": "お部屋は1泊18,500円で、朝食は別途1人1,200円です。",
+          "startSec": 0.3,
+          "endSec": 6.125
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-date-time",
+      "file": "en-date-time.wav",
+      "durationSec": 8.54,
+      "kind": "utterance",
+      "language": "en",
+      "category": "date-time",
+      "segments": [
+        {
+          "language": "en",
+          "text": "Our flight leaves on Friday, January 8th at 7:45 in the morning, so let's meet at the airport by 5:30.",
+          "acceptedTranscripts": [
+            "Our flight leaves on Friday, January 8 at 7:45 in the morning, so let's meet at the airport by 5:30.",
+            "Our flight leaves on Friday, January eighth, at seven forty-five in the morning, so let's meet at the airport by five thirty."
+          ],
+          "referenceTranslation": "私たちの便は1月8日の金曜日の朝7時45分に出発するので、5時半までに空港で待ち合わせましょう。",
+          "startSec": 0.3,
+          "endSec": 7.74
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-place-name",
+      "file": "en-place-name.wav",
+      "durationSec": 7.285,
+      "kind": "utterance",
+      "language": "en",
+      "category": "place-name",
+      "segments": [
+        {
+          "language": "en",
+          "text": "We're staying near Shinjuku Station, but we want to spend a day in Kyoto and maybe see Mount Fuji on the way.",
+          "acceptedTranscripts": [
+            "We're staying near Shinjuku Station, but we want to spend a day in Kyoto and maybe see Mt. Fuji on the way."
+          ],
+          "referenceTranslation": "新宿駅の近くに泊まっているんですが、京都で1日過ごしたいし、途中で富士山も見られたらいいなと思っています。",
+          "startSec": 0.3,
+          "endSec": 6.485
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-long",
+      "file": "en-long.wav",
+      "durationSec": 23.715,
+      "kind": "utterance",
+      "language": "en",
+      "category": "long",
+      "segments": [
+        {
+          "language": "en",
+          "text": "When you get off the train at Kyoto Station, take the central exit, walk past the big bookstore on your left, and go down the escalator to the bus terminal, where you want the bus heading toward the zoo, and if it looks too crowded, just wait for the next one, because they come every ten minutes or so and the ride itself only takes about twenty minutes, so you should still get there well before the gates close.",
+          "acceptedTranscripts": [
+            "When you get off the train at Kyoto Station, take the central exit, walk past the big bookstore on your left, and go down the escalator to the bus terminal, where you want the bus heading toward the zoo, and if it looks too crowded, just wait for the next one, because they come every 10 minutes or so and the ride itself only takes about 20 minutes, so you should still get there well before the gates close."
+          ],
+          "referenceTranslation": "京都駅で電車を降りたら中央口から出て、左手にある大きな本屋さんの前を通り過ぎ、エスカレーターでバスターミナルまで下りてください。動物園方面行きのバスに乗ればいいんですが、混んでいるようなら次のバスを待てば大丈夫です。10分おきくらいに来ますし、乗っている時間も20分ほどなので、閉園よりずっと前に着けるはずです。",
+          "startSec": 0.3,
+          "endSec": 22.915
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-casual",
+      "file": "en-casual.wav",
+      "durationSec": 4.515,
+      "kind": "utterance",
+      "language": "en",
+      "category": "casual",
+      "segments": [
+        {
+          "language": "en",
+          "text": "Dude, I'm starving. Wanna grab some ramen after this?",
+          "acceptedTranscripts": [
+            "Dude, I'm starving. Want to grab some ramen after this?"
+          ],
+          "referenceTranslation": "ねえ、めっちゃお腹すいた。このあとラーメン食べに行かない？",
+          "startSec": 0.3,
+          "endSec": 3.715
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-polite",
+      "file": "en-polite.wav",
+      "durationSec": 5.745,
+      "kind": "utterance",
+      "language": "en",
+      "category": "polite",
+      "segments": [
+        {
+          "language": "en",
+          "text": "Excuse me, I'm sorry to bother you, but would you mind taking a picture of us?",
+          "referenceTranslation": "すみません、お手数をおかけして申し訳ないのですが、私たちの写真を撮っていただけませんか？",
+          "startSec": 0.3,
+          "endSec": 4.945
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-interjection",
+      "file": "en-interjection.wav",
+      "durationSec": 1.585,
+      "kind": "utterance",
+      "language": "en",
+      "category": "interjection",
+      "segments": [
+        {
+          "language": "en",
+          "text": "Awesome!",
+          "referenceTranslation": "最高！",
+          "startSec": 0.3,
+          "endSec": 0.785
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-restaurant",
+      "file": "en-restaurant.wav",
+      "durationSec": 4.52,
+      "kind": "utterance",
+      "language": "en",
+      "category": "restaurant",
+      "segments": [
+        {
+          "language": "en",
+          "text": "Could we get a table for two? And do you have an English menu?",
+          "acceptedTranscripts": [
+            "Could we get a table for 2? And do you have an English menu?"
+          ],
+          "referenceTranslation": "2人なんですが、席はありますか？それと、英語のメニューはありますか？",
+          "startSec": 0.3,
+          "endSec": 3.72
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-directions",
+      "file": "en-directions.wav",
+      "durationSec": 5.51,
+      "kind": "utterance",
+      "language": "en",
+      "category": "directions",
+      "segments": [
+        {
+          "language": "en",
+          "text": "Excuse me, which way is the subway? Do I turn left at the next corner?",
+          "referenceTranslation": "すみません、地下鉄はどちらですか？次の角を左に曲がればいいですか？",
+          "startSec": 0.3,
+          "endSec": 4.71
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-shopping",
+      "file": "en-shopping.wav",
+      "durationSec": 5.03,
+      "kind": "utterance",
+      "language": "en",
+      "category": "shopping",
+      "segments": [
+        {
+          "language": "en",
+          "text": "Do you have this jacket in a medium? And is it okay if I try it on?",
+          "referenceTranslation": "このジャケットのMサイズはありますか？それと、試着してもいいですか？",
+          "startSec": 0.3,
+          "endSec": 4.23
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-plans",
+      "file": "en-plans.wav",
+      "durationSec": 6.265,
+      "kind": "utterance",
+      "language": "en",
+      "category": "plans",
+      "segments": [
+        {
+          "language": "en",
+          "text": "Are you free this Saturday? I was thinking we could get dinner around 7 p.m. and then see a movie.",
+          "acceptedTranscripts": [
+            "Are you free this Saturday? I was thinking we could get dinner around seven p.m. and then see a movie."
+          ],
+          "referenceTranslation": "今週の土曜日って空いてる？夜7時ごろに晩ごはんを食べて、そのあと映画でも見ようかなと思ってたんだけど。",
+          "startSec": 0.3,
+          "endSec": 5.465
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-small-talk",
+      "file": "en-small-talk.wav",
+      "durationSec": 5.515,
+      "kind": "utterance",
+      "language": "en",
+      "category": "small-talk",
+      "segments": [
+        {
+          "language": "en",
+          "text": "It's been so cold this week. I can't believe the year is almost over already.",
+          "referenceTranslation": "今週はすごく寒いですね。もう年末だなんて信じられません。",
+          "startSec": 0.3,
+          "endSec": 4.715
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-apology",
+      "file": "en-apology.wav",
+      "durationSec": 5.13,
+      "kind": "utterance",
+      "language": "en",
+      "category": "apology",
+      "segments": [
+        {
+          "language": "en",
+          "text": "I'm so sorry I'm late. My train was delayed for almost half an hour.",
+          "referenceTranslation": "遅れてしまって本当にすみません。電車が30分近く遅れてしまって。",
+          "startSec": 0.3,
+          "endSec": 4.33
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "en-thanks",
+      "file": "en-thanks.wav",
+      "durationSec": 5.235,
+      "kind": "utterance",
+      "language": "en",
+      "category": "thanks",
+      "segments": [
+        {
+          "language": "en",
+          "text": "Thank you so much for showing us around today. We had a really great time.",
+          "referenceTranslation": "今日は案内してくださって本当にありがとうございました。すごく楽しかったです。",
+          "startSec": 0.3,
+          "endSec": 4.435
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ]
+    },
+    {
+      "id": "dialogue-1",
+      "file": "dialogue-1.wav",
+      "durationSec": 23.175,
+      "kind": "dialogue",
+      "language": "mixed",
+      "category": "restaurant",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "いらっしゃいませ。何名様ですか？",
+          "acceptedTranscripts": [
+            "いらっしゃいませ。なんめいさまですか？"
+          ],
+          "referenceTranslation": "Welcome. How many are in your party?",
+          "startSec": 0.3,
+          "endSec": 2.815
+        },
+        {
+          "language": "en",
+          "text": "Just the two of us. Do you have a table by the window?",
+          "acceptedTranscripts": [
+            "Just the 2 of us. Do you have a table by the window?"
+          ],
+          "referenceTranslation": "2人です。窓際の席はありますか？",
+          "startSec": 3.815,
+          "endSec": 6.92
+        },
+        {
+          "language": "ja",
+          "text": "はい、ございます。こちらへどうぞ。英語のメニューもありますので、お持ちしますね。",
+          "referenceTranslation": "Yes, we do. Right this way, please. We have an English menu too, so I'll bring you one.",
+          "startSec": 7.92,
+          "endSec": 13.695
+        },
+        {
+          "language": "en",
+          "text": "Perfect, thank you. Could we also get some water, please?",
+          "referenceTranslation": "よかった、ありがとうございます。お水もいただけますか？",
+          "startSec": 14.695,
+          "endSec": 18.555
+        },
+        {
+          "language": "ja",
+          "text": "かしこまりました。すぐにお持ちします。",
+          "referenceTranslation": "Certainly. I'll bring it right away.",
+          "startSec": 19.555,
+          "endSec": 22.175
+        }
+      ],
+      "voices": [
+        "Kyoko",
+        "Samantha"
+      ]
+    },
+    {
+      "id": "dialogue-2",
+      "file": "dialogue-2.wav",
+      "durationSec": 26.69,
+      "kind": "dialogue",
+      "language": "mixed",
+      "category": "directions",
+      "segments": [
+        {
+          "language": "en",
+          "text": "Excuse me, do you know how to get to Shibuya Station from here?",
+          "referenceTranslation": "すみません、ここから渋谷駅までの行き方をご存じですか？",
+          "startSec": 0.3,
+          "endSec": 4.19
+        },
+        {
+          "language": "ja",
+          "text": "渋谷駅ですね。この道をまっすぐ行って、二つ目の信号を右に曲がってください。",
+          "acceptedTranscripts": [
+            "渋谷駅ですね。この道をまっすぐ行って、2つ目の信号を右に曲がってください。",
+            "渋谷駅ですね。この道を真っ直ぐ行って、二つ目の信号を右に曲がってください。",
+            "渋谷駅ですね。この道をまっすぐ行って、ふたつめの信号を右に曲がってください。"
+          ],
+          "referenceTranslation": "Shibuya Station? Go straight down this road and turn right at the second traffic light.",
+          "startSec": 5.19,
+          "endSec": 11.96
+        },
+        {
+          "language": "en",
+          "text": "Is it far? Can I walk there?",
+          "referenceTranslation": "遠いですか？歩いて行けますか？",
+          "startSec": 12.96,
+          "endSec": 14.84
+        },
+        {
+          "language": "ja",
+          "text": "歩いて10分くらいなので、大丈夫だと思いますよ。",
+          "acceptedTranscripts": [
+            "歩いて十分くらいなので、大丈夫だと思いますよ。",
+            "歩いてじゅっぷんくらいなので、大丈夫だと思いますよ。"
+          ],
+          "referenceTranslation": "It's about a ten-minute walk, so I think you'll be fine.",
+          "startSec": 15.84,
+          "endSec": 19.87
+        },
+        {
+          "language": "en",
+          "text": "Great, thank you so much for your help.",
+          "referenceTranslation": "助かりました。本当にありがとうございます。",
+          "startSec": 20.87,
+          "endSec": 23.125
+        },
+        {
+          "language": "ja",
+          "text": "いえいえ、お気をつけて。",
+          "referenceTranslation": "Not at all. Take care.",
+          "startSec": 24.125,
+          "endSec": 25.69
+        }
+      ],
+      "voices": [
+        "Samantha",
+        "Kyoko"
+      ]
+    },
+    {
+      "id": "dialogue-3",
+      "file": "dialogue-3.wav",
+      "durationSec": 29.24,
+      "kind": "dialogue",
+      "language": "mixed",
+      "category": "making-plans",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "ねえ、週末って何か予定ある？",
+          "referenceTranslation": "Hey, do you have any plans this weekend?",
+          "startSec": 0.3,
+          "endSec": 2.955
+        },
+        {
+          "language": "en",
+          "text": "Not really. I was just going to stay home and clean. Why?",
+          "referenceTranslation": "特にないよ。家で掃除でもしようかと思ってた。なんで？",
+          "startSec": 3.955,
+          "endSec": 7.995
+        },
+        {
+          "language": "ja",
+          "text": "友達とバーベキューするんだけど、一緒に来ない？",
+          "referenceTranslation": "I'm having a barbecue with some friends. Do you want to come along?",
+          "startSec": 8.995,
+          "endSec": 12.65
+        },
+        {
+          "language": "en",
+          "text": "That sounds fun! What time should I come, and should I bring anything?",
+          "referenceTranslation": "楽しそう！何時に行けばいい？何か持っていったほうがいい？",
+          "startSec": 13.65,
+          "endSec": 18.015
+        },
+        {
+          "language": "ja",
+          "text": "お昼の12時ごろに来てくれればいいよ。飲み物だけ持ってきて。",
+          "acceptedTranscripts": [
+            "お昼の十二時ごろに来てくれればいいよ。飲み物だけ持ってきて。"
+          ],
+          "referenceTranslation": "Just come around 12 noon. Only bring something to drink.",
+          "startSec": 19.015,
+          "endSec": 23.525
+        },
+        {
+          "language": "en",
+          "text": "Okay, I'll bring some drinks. See you on Saturday!",
+          "referenceTranslation": "わかった、飲み物を持っていくね。じゃあ土曜日に！",
+          "startSec": 24.525,
+          "endSec": 28.24
+        }
+      ],
+      "voices": [
+        "Kyoko",
+        "Daniel"
+      ]
+    },
+    {
+      "id": "noise-ja",
+      "file": "noise-ja.wav",
+      "durationSec": 7.32,
+      "kind": "noise",
+      "language": "ja",
+      "category": "background-noise",
+      "segments": [
+        {
+          "language": "ja",
+          "text": "すみません、駅に行きたいんですが、この道をまっすぐ行けばいいですか？",
+          "acceptedTranscripts": [
+            "すみません、駅に行きたいんですが、この道を真っ直ぐ行けばいいですか？"
+          ],
+          "referenceTranslation": "Excuse me, I'm trying to get to the station. Do I just go straight down this road?",
+          "startSec": 1,
+          "endSec": 6.32
+        }
+      ],
+      "voices": [
+        "Kyoko"
+      ],
+      "snrDb": 18
+    },
+    {
+      "id": "noise-en",
+      "file": "noise-en.wav",
+      "durationSec": 6.41,
+      "kind": "noise",
+      "language": "en",
+      "category": "background-noise",
+      "segments": [
+        {
+          "language": "en",
+          "text": "Excuse me, which way is the subway? Do I turn left at the next corner?",
+          "referenceTranslation": "すみません、地下鉄はどちらですか？次の角を左に曲がればいいですか？",
+          "startSec": 1,
+          "endSec": 5.41
+        }
+      ],
+      "voices": [
+        "Samantha"
+      ],
+      "snrDb": 18
+    },
+    {
+      "id": "silence",
+      "file": "silence.wav",
+      "durationSec": 10,
+      "kind": "silence",
+      "language": "none",
+      "category": "silence",
+      "segments": [],
+      "voices": []
+    },
+    {
+      "id": "silence-room",
+      "file": "silence-room.wav",
+      "durationSec": 10,
+      "kind": "silence",
+      "language": "none",
+      "category": "room-tone",
+      "segments": [],
+      "voices": []
+    }
+  ]
+}
