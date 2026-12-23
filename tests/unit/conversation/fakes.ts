@@ -27,6 +27,9 @@ import { DEFAULT_SETTINGS, HOME_LANGUAGE, PARTNER_LANGUAGES, partnerByCode } fro
 
 type Listener = (event: EngineEvent) => void;
 
+/** Start times handed out by every fake engine, so rows from later engines begin later. */
+let fakeClock = 1_700_000_000_000;
+
 export class FakeEngine implements ConversationEngine {
   readonly kind: EngineKind;
   readonly calls: Array<{ method: string; args: unknown[] }> = [];
@@ -39,6 +42,7 @@ export class FakeEngine implements ConversationEngine {
   /** Every listener ever registered, including unsubscribed ones. */
   private readonly everyListener: Listener[] = [];
   private rowCounter = 0;
+  private readonly startTimes = new Map<string, number>();
 
   constructor(kind: EngineKind) {
     this.kind = kind;
@@ -93,12 +97,22 @@ export class FakeEngine implements ConversationEngine {
     this.emit({ type: 'status', status });
   }
 
-  /** Emit a row. Defaults: home to partner, final, a fresh id. Returns the row sent. */
+  /**
+   * Emit a row. Defaults: home to partner, final, a fresh id. Returns the row sent.
+   * Like a real engine, `at` comes from one clock shared by every engine and stays the same for
+   * later updates of the same id, unless the patch sets it.
+   */
   row(patch: Partial<ConversationRow> = {}): ConversationRow {
     this.rowCounter += 1;
+    const id = patch.id ?? `r${this.rowCounter}`;
+    let at = this.startTimes.get(id);
+    if (at === undefined) {
+      fakeClock += 1;
+      at = fakeClock;
+    }
     const row: ConversationRow = {
-      id: `r${this.rowCounter}`,
-      at: 1_700_000_000_000 + this.rowCounter,
+      id,
+      at,
       sourceLanguage: 'en',
       targetLanguage: 'ja',
       original: `hello ${this.rowCounter}`,
@@ -106,6 +120,7 @@ export class FakeEngine implements ConversationEngine {
       final: true,
       ...patch,
     };
+    this.startTimes.set(id, row.at);
     this.emit({ type: 'row', row });
     return row;
   }

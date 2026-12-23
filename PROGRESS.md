@@ -56,6 +56,8 @@ Run started 2026-12-22 (evening, local time).
 
 ### Boundary notes for the report
 
+- Blocked action: during cleanup, one `rm` run by the conversation builder was refused by the safety check because its target was a shell variable. Nothing was deleted by it; the builder then removed its three temporary backup files by literal path.
+
 - The end-to-end builder ran one diagnostic Playwright test outside the command sandbox (inside the project folder) while investigating why Chromium's audio capture hangs. A macOS microphone permission prompt for the test browser may have appeared on screen.
 - The conversation builder put a backup copy of its own `controller.ts` in the session scratch directory during mutation checks and deleted it. Outside the project folder; own code only.
 - The audio fixture builder listed `~/Library/Speech/Voices` once (read-only, to look for voices) and wrote two temporary hash files to the session scratch directory, then deleted them. Both are outside the project folder. Nothing was changed outside the project.

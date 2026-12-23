@@ -14,13 +14,17 @@ export function partnerSide(row: ConversationRow, partnerCode: LanguageCode): st
   return null;
 }
 
-/** The newest row translated into the partner language that has some translation yet. */
+/**
+ * The latest row by start time (`at`) translated into the partner language that has some
+ * translation yet. On equal `at` the later one in the list wins. Does not rely on list order.
+ */
 export function latestToPartner(rows: readonly ConversationRow[], partnerCode: LanguageCode): ConversationRow | null {
-  for (let index = rows.length - 1; index >= 0; index -= 1) {
-    const row = rows[index];
-    if (row && row.targetLanguage === partnerCode && row.translation.trim() !== '') return row;
+  let latest: ConversationRow | null = null;
+  for (const row of rows) {
+    if (row.targetLanguage !== partnerCode || row.translation.trim() === '') continue;
+    if (latest === null || !(row.at < latest.at)) latest = row;
   }
-  return null;
+  return latest;
 }
 
 export const STATUS_TEXT: Record<EngineStatus, string> = {

@@ -14,13 +14,38 @@ interface RowListProps {
   empty: ReactNode;
 }
 
+/** The first row at least partly visible at the top of the list, and how far its top is from the list's top. */
+interface Anchor {
+  id: string;
+  offset: number;
+}
+
+function rowElements(list: HTMLElement): HTMLElement[] {
+  return Array.from(list.querySelectorAll<HTMLElement>('[data-row-id]'));
+}
+
+function findAnchor(list: HTMLElement): Anchor | null {
+  const top = list.getBoundingClientRect().top;
+  for (const element of rowElements(list)) {
+    const rect = element.getBoundingClientRect();
+    if (rect.bottom > top) return { id: element.dataset.rowId ?? '', offset: rect.top - top };
+  }
+  return null;
+}
+
 /**
- * The scrolling body of the conversation screen. Follows the newest row unless the user has
- * scrolled up, in which case a "Jump to latest" button appears.
+ * The scrolling body of the conversation screen.
+ *
+ * Rows are ordered by when they began, so a late row can be inserted above the bottom.
+ * - At the end of the list: stay pinned to the end, so the newest row stays in view.
+ * - Scrolled up: keep the row at the top of the view where it is (manual scroll anchoring;
+ *   Safari has no native scroll anchoring, and it is switched off in the CSS so it never
+ *   doubles up elsewhere), and show "Jump to latest".
  */
 export function RowList({ rows, partnerCode, showReadings, empty }: RowListProps) {
   const listRef = useRef<HTMLDivElement>(null);
   const followRef = useRef(true);
+  const anchorRef = useRef<Anchor | null>(null);
   const [awayFromEnd, setAwayFromEnd] = useState(false);
 
   useLayoutEffect(() => {
@@ -28,10 +53,22 @@ export function RowList({ rows, partnerCode, showReadings, empty }: RowListProps
     if (!list) return;
     if (rows.length === 0) {
       followRef.current = true;
+      anchorRef.current = null;
       setAwayFromEnd(false);
       return;
     }
-    if (followRef.current) list.scrollTop = list.scrollHeight;
+    if (followRef.current) {
+      list.scrollTop = list.scrollHeight;
+    } else {
+      const anchor = anchorRef.current;
+      const element = anchor ? rowElements(list).find((candidate) => candidate.dataset.rowId === anchor.id) : null;
+      if (anchor && element) {
+        const offset = element.getBoundingClientRect().top - list.getBoundingClientRect().top;
+        if (offset !== anchor.offset) list.scrollTop += offset - anchor.offset;
+      }
+    }
+    // Only needed while scrolled up; following the end needs no anchor.
+    anchorRef.current = followRef.current ? null : findAnchor(list);
   }, [rows]);
 
   const onScroll = () => {
@@ -39,6 +76,7 @@ export function RowList({ rows, partnerCode, showReadings, empty }: RowListProps
     if (!list) return;
     const atEnd = list.scrollHeight - list.scrollTop - list.clientHeight <= END_SLACK;
     followRef.current = atEnd;
+    anchorRef.current = atEnd ? null : findAnchor(list);
     setAwayFromEnd(!atEnd);
   };
 
@@ -95,6 +133,7 @@ const Row = memo(function Row({ row, partnerCode, showReadings }: RowProps) {
     <article
       className={classes.join(' ')}
       data-testid={TID.convRow}
+      data-row-id={row.id}
       data-source={row.sourceLanguage}
       data-target={row.targetLanguage}
       data-final={String(row.final)}

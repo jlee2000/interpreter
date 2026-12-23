@@ -160,10 +160,22 @@ interface Run {
 
 interface RowRecord {
   row: ConversationRow;
+  /** Arrival order: breaks ties between rows with the same `at`. */
+  seq: number;
   partner: LanguageConfig;
   session: SessionRecorder;
   /** Partner-language text a reading was requested for (or supplied by the engine). */
   readingFor?: string;
+}
+
+/** A row's time for ordering. A missing or broken `at` sorts after every real one. */
+function orderTime(record: RowRecord): number {
+  return Number.isFinite(record.row.at) ? record.row.at : Number.MAX_SAFE_INTEGER;
+}
+
+/** Rows are ordered by when they began (`at`), then by arrival, so the order is stable. */
+function compareRecords(a: RowRecord, b: RowRecord): number {
+  return orderTime(a) - orderTime(b) || a.seq - b.seq;
 }
 
 /** Collects the rows of one history session and saves them. */
@@ -215,8 +227,9 @@ export function createConversationController(
   let twoWayDirection: Direction = 'auto';
   let noticeTimer: ReturnType<typeof setTimeout> | null = null;
 
-  // Rows on screen.
+  // Rows on screen, sorted with compareRecords.
   let records: RowRecord[] = [];
+  let rowSeq = 0;
   const byId = new Map<string, RowRecord>();
   /** `${engine token}:${engine row id}` to the record, so ids from different engines never collide. */
   const bySource = new Map<string, RowRecord>();
@@ -278,7 +291,8 @@ export function createConversationController(
     /** Members that went into a successful put under the current id. */
     const saved = new Set<RowRecord>();
     let id: string | null = null;
-    let startedAt = 0;
+    /** When the session began, used only when no saved row has a usable `at`. */
+    let begunAt = 0;
     let engine: EngineKind | undefined;
     let timer: ReturnType<typeof setTimeout> | null = null;
     /** A save is between its existence check and the end of its put. */
@@ -289,7 +303,7 @@ export function createConversationController(
     const beginSession = (): boolean => {
       if (!members.some((member) => member.row.final)) return false;
       id = newId();
-      startedAt = members[0]?.row.at ?? Date.now();
+      begunAt = Date.now();
       return true;
     };
 
@@ -304,13 +318,14 @@ export function createConversationController(
         id = null;
         if (!beginSession()) return;
       }
-      const included = members.filter((member) => member.row.final);
+      // Saved in the same order as on screen.
+      const included = members.filter((member) => member.row.final).sort(compareRecords);
       const first = included[0];
       if (id === null || !first) return;
       const session: HistorySession = {
         id,
         kind: 'conversation',
-        startedAt,
+        startedAt: Number.isFinite(first.row.at) ? first.row.at : begunAt,
         updatedAt: Date.now(),
         partnerLanguage,
         title: sessionTitle(first.row),
@@ -380,6 +395,13 @@ export function createConversationController(
     setState({ rows: records.map((record) => record.row) });
   }
 
+  /** Insert in order. Rows nearly always arrive last, so search from the end. */
+  function place(record: RowRecord): void {
+    let index = records.length;
+    while (index > 0 && compareRecords(records[index - 1] as RowRecord, record) > 0) index -= 1;
+    records.splice(index, 0, record);
+  }
+
   function uniqueRowId(id: string): string {
     const base = id || 'row';
     let candidate = base;
@@ -402,11 +424,12 @@ export function createConversationController(
       const partner = run?.options.partner ?? state.partner;
       recorder ??= createRecorder(run?.options.mode ?? state.mode, partner.code);
       const row: ConversationRow = { ...incoming, id: uniqueRowId(incoming.id) };
-      record = { row, partner, session: recorder };
+      rowSeq += 1;
+      record = { row, seq: rowSeq, partner, session: recorder };
       if (row.reading) record.readingFor = trimmedPartnerSide(row, partner);
       bySource.set(sourceKey, record);
       byId.set(row.id, record);
-      records.push(record);
+      place(record);
       recorder.add(record, bound.engine.kind);
     } else {
       const previous = record.row;
@@ -421,6 +444,11 @@ export function createConversationController(
         delete next.reading;
       }
       record.row = next;
+      if (!Object.is(next.at, previous.at)) {
+        // Only a changed start time moves a row.
+        records = records.filter((other) => other !== record);
+        place(record);
+      }
     }
     commitRows();
     if (record.row.final) {

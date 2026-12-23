@@ -260,6 +260,21 @@ describe('ConversationScreen', () => {
     expect(document.activeElement).toBe(byId(TID.convShow));
   });
 
+  it('shows the latest row by start time, not the last to arrive, and lists rows in that order', async () => {
+    const { fake, user } = renderScreen();
+    await user.click(byId(TID.convStart));
+    act(() => {
+      fake.engine(0).row({ id: 'late-start', at: 2000, original: 'Later', translation: 'あとで' });
+      // A lagging session delivers a row that began earlier, after the other one.
+      fake.engine(0).row({ id: 'early-start', at: 1000, original: 'Earlier', translation: 'さきに' });
+    });
+    const originals = screen.getAllByTestId(TID.convRowOriginal).map((element) => element.textContent);
+    expect(originals).toEqual(['Earlier', 'Later']);
+
+    await user.click(byId(TID.convShow));
+    expect(byId(TID.convShowText).textContent).toBe('あとで');
+  });
+
   it('closes the Show view with Escape', async () => {
     const { fake, user } = renderScreen();
     await user.click(byId(TID.convStart));

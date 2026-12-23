@@ -170,6 +170,7 @@ Two-way mode on the Live engine runs two sessions on the same microphone stream,
 - `start()` runs inside the tap: it calls `services.createEngine(kind)` and `engine.start(options)` before any `await`, because iPhone Safari unlocks audio and the microphone only in the tap's own call stack.
 - Engine choice comes from the setting: `standard`, `live` (no fallback) or `auto` (Live first).
 - Automatic fallback: on an `error` event of kind `live-unavailable` under `auto`, whether during start or mid-conversation, the controller waits for the Live engine to stop (so it cannot release the shared microphone after Standard has opened it), then starts the Standard engine with the same options, keeps the rows on screen and shows the fallback banner. It happens at most once per start.
+- Rows are kept in order of `row.at` (when the utterance began), with arrival order as the tie-breaker. On the Live engine a lagging session can deliver an earlier row after a later one; it is inserted in its place. The row list keeps the view steady when that happens: pinned to the end if the user is at the end, otherwise anchored to the row at the top of the view.
 - Every engine listener is guarded by engine identity, so a late event from an engine that was dropped is ignored.
 - An engine ends a run only with an `error` event; a `stopped` status alone does not.
 - History: one session per start, created when the first row becomes final, saved at most about a second after a change and again on stop. A history failure never affects the conversation.

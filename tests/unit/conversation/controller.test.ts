@@ -330,6 +330,62 @@ describe('events', () => {
     ]);
   });
 
+  it('orders rows by when they began: a late row with an earlier at lands in its place', () => {
+    const { fake, controller } = setup();
+    void controller.start();
+    const engine = fake.engine(0);
+    engine.row({ id: 'a', at: 1000, original: 'first' });
+    engine.row({ id: 'c', at: 3000, original: 'third' });
+    engine.row({ id: 'b', at: 2000, original: 'second, from a lagging session' });
+    engine.row({ id: 'z', at: 500, original: 'earliest' });
+    expect(rowsOf(controller).map((row) => row.id)).toEqual(['z', 'a', 'b', 'c']);
+  });
+
+  it('keeps arrival order for rows with the same at', () => {
+    const { fake, controller } = setup();
+    void controller.start();
+    const engine = fake.engine(0);
+    engine.row({ id: 'x', at: 1000 });
+    engine.row({ id: 'late', at: 2000 });
+    engine.row({ id: 'y', at: 1000 });
+    engine.row({ id: 'w', at: 1000 });
+    expect(rowsOf(controller).map((row) => row.id)).toEqual(['x', 'y', 'w', 'late']);
+  });
+
+  it('does not move a row on update unless its at changed', () => {
+    const { fake, controller } = setup();
+    void controller.start();
+    const engine = fake.engine(0);
+    engine.row({ id: 'a', at: 1000, original: 'a', final: false });
+    engine.row({ id: 'b', at: 1000, original: 'b', final: false });
+    engine.row({ id: 'c', at: 2000, original: 'c', final: false });
+
+    engine.row({ id: 'a', at: 1000, original: 'a grows', final: true });
+    engine.row({ id: 'b', at: 1000, original: 'b grows', final: true });
+    expect(rowsOf(controller).map((row) => row.original)).toEqual(['a grows', 'b grows', 'c']);
+
+    // A corrected start time moves the row; equal times still follow arrival order.
+    engine.row({ id: 'a', at: 2000, original: 'a moved' });
+    expect(rowsOf(controller).map((row) => row.id)).toEqual(['b', 'a', 'c']);
+    engine.row({ id: 'c', at: 500, original: 'c moved' });
+    expect(rowsOf(controller).map((row) => row.id)).toEqual(['c', 'b', 'a']);
+  });
+
+  it('keeps order across a stop and a new start, and finalising on stop does not reorder', async () => {
+    const { fake, controller } = setup();
+    void controller.start();
+    fake.engine(0).row({ id: 'p', at: 1000, final: false });
+    fake.engine(0).row({ id: 'q', at: 900, final: false });
+    await controller.stop();
+    expect(rowsOf(controller).map((row) => [row.id, row.final])).toEqual([
+      ['q', true],
+      ['p', true],
+    ]);
+    void controller.start();
+    fake.engine(1).row({ id: 'r', at: 5000 });
+    expect(rowsOf(controller).map((row) => row.id)).toEqual(['q', 'p', 'r']);
+  });
+
   it('keeps rows from a new start apart from earlier rows with the same engine ids', async () => {
     const { fake, controller } = setup();
     void controller.start();
@@ -875,6 +931,24 @@ describe('history', () => {
     await wait(30);
     expect(state()).toMatchObject({ running: true, error: null });
     expect((await originalsInStore(fake)).sort()).toEqual([['one'], ['two']]);
+  });
+
+  it('saves rows in the same order as on screen, starting when the earliest row began', async () => {
+    const { fake, controller } = setup({}, { historyDelayMs: 10 });
+    void controller.start();
+    const engine = fake.engine(0);
+    engine.row({ id: 'b', at: 2000, original: 'second' });
+    await wait(30);
+    engine.row({ id: 'a', at: 1000, original: 'first, arrived late' });
+    engine.row({ id: 'c', at: 3000, original: 'third' });
+    await controller.stop();
+    await settle();
+
+    expect(await originalsInStore(fake)).toEqual([['first, arrived late', 'second', 'third']]);
+    const last = fake.history.puts.at(-1);
+    expect(last?.startedAt).toBe(1000);
+    expect(last?.title).toBe('first, arrived late');
+    expect(rowsOf(controller).map((row) => row.original)).toEqual(['first, arrived late', 'second', 'third']);
   });
 
   it('records the fallback engine for a session that fell back', async () => {
